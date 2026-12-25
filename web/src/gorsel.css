@@ -1,0 +1,34 @@
+/* Konu görselleri (ders ekranı ve video ortak) */
+.gorsel { --g-ana: #17408b; --g-acik: #e8eefa; --g-iyi: #17734b; --g-iyi-acik: #e2f3ea; --g-uyari: #b3401a; --g-uyari-acik: #fbe9e1; --g-cizgi: #d4dbe8; color: #17202e; }
+.gorsel ul, .gorsel ol, .gorsel dl, .gorsel dd, .gorsel p, .gorsel figure { margin: 0; padding: 0; list-style: none; }
+.g-akis { display: flex; flex-wrap: wrap; gap: 0.9em; }
+.g-akis li { flex: 1 1 9em; display: flex; flex-direction: column; gap: 0.45em; padding: 0.9em 1em; border-radius: 10px; background: var(--g-acik); font-weight: 600; line-height: 1.35; }
+.g-akis i { font-style: normal; font-weight: 800; color: var(--g-ana); font-size: 1.25em; line-height: 1; }
+.g-karsi { display: grid; grid-template-columns: repeat(auto-fit, minmax(14em, 1fr)); gap: 1em; }
+.g-sutun { padding: 1em 1.1em; border-radius: 10px; background: var(--g-uyari-acik); }
+.g-sutun.sag { background: var(--g-iyi-acik); }
+.g-sutun > b { display: block; margin-bottom: 0.5em; color: var(--g-uyari); font-size: 1.06em; }
+.g-sutun.sag > b { color: var(--g-iyi); }
+.g-sutun li { padding: 0.4em 0; border-top: 1px solid rgba(23, 32, 46, 0.12); line-height: 1.4; }
+.g-liste { display: grid; gap: 0.6em; }
+.g-liste > div { display: grid; grid-template-columns: minmax(7em, 11em) 1fr; gap: 1em; padding: 0.75em 1em; border-radius: 10px; background: #f3f6fc; align-items: baseline; }
+.g-liste dt { font-weight: 750; color: var(--g-ana); }
+.g-liste dd { line-height: 1.4; }
+.g-olcek { display: grid; gap: 0.75em; }
+.g-olcek > div { display: grid; grid-template-columns: 1fr auto; gap: 0.25em 1em; align-items: center; }
+.g-olcek span { grid-column: 1 / -1; font-weight: 600; }
+.g-olcek em { display: block; height: 1.3em; border-radius: 5px; background: var(--g-ana); }
+.g-olcek b { font-variant-numeric: tabular-nums; }
+.g-konusma { display: flex; flex-direction: column; gap: 0.7em; }
+.g-konusma p { align-self: flex-start; max-width: 82%; padding: 0.75em 1em; border-radius: 14px 14px 14px 4px; background: #eef0f4; line-height: 1.45; }
+.g-konusma p.iki { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--g-acik); }
+.g-konusma b { display: block; font-size: 0.82em; color: var(--g-ana); }
+.g-formul { display: grid; gap: 0.5em; padding: 1.1em; border-radius: 10px; background: var(--g-acik); text-align: center; }
+.g-formul strong { font-size: 1.3em; line-height: 1.3; }
+.g-formul span { font-variant-numeric: tabular-nums; }
+.g-tablo { width: 100%; border-collapse: collapse; }
+.g-tablo th { text-align: left; padding: 0.55em 0.8em; background: var(--g-ana); color: #fff; font-size: 0.92em; letter-spacing: 0; text-transform: none; white-space: normal; }
+.g-tablo td { padding: 0.55em 0.8em; border-bottom: 1px solid var(--g-cizgi); vertical-align: top; }
+.g-svg img { display: block; width: 100%; max-height: 24em; object-fit: contain; }
+.g-svg figcaption { margin-top: 0.4em; font-size: 0.9em; color: #5d6878; text-align: center; }
+@media (max-width: 640px) { .g-liste > div { grid-template-columns: 1fr; gap: 0.2em; } .g-konusma p { max-width: 94%; } .gorsel { overflow-x: auto; } }

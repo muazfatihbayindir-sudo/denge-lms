@@ -1,0 +1,23 @@
+name: denge-lms
+services:
+  lms:
+    build: .
+    image: denge-lms:latest
+    init: true
+    restart: unless-stopped
+    # Yalnız sunucunun kendisi ulaşır; dışarıya Caddy açar.
+    ports: ["127.0.0.1:${LMS_PORT:-3100}:3100"]
+    environment:
+      LMS_PROXY: loopback, uniquelocal
+      TZ: Europe/Istanbul
+    volumes: ["./veri:/veri"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/api/ben').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      start_interval: 2s
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }

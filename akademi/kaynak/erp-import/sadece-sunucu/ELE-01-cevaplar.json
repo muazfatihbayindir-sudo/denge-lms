@@ -1,0 +1,370 @@
+{
+  "id": "ELE-01",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "m1-pre-01": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Elektronik, elektriksel sinyallerin ve enerjinin devrelerle işlenmesidir.",
+      "critical": false,
+      "topic": "01.01"
+    },
+    "m1-pre-02": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "1 A = 1 C/s.",
+      "critical": false,
+      "topic": "01.02"
+    },
+    "m1-pre-03": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Faraday indüksiyon kanunu.",
+      "critical": false,
+      "topic": "01.03"
+    },
+    "m1-pre-04": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Hz saniyedeki çevrimdir.",
+      "critical": false,
+      "topic": "01.04"
+    },
+    "m1-pre-05": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "I=V/R=0,1 A.",
+      "critical": false,
+      "topic": "01.05"
+    },
+    "m1-pre-06": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "AC yön değiştirir; sabit DC sabit polaritelidir.",
+      "critical": false,
+      "topic": "01.06"
+    },
+    "m1-pre-07": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Aynı güç için akım düşebilir.",
+      "critical": false,
+      "topic": "01.07"
+    },
+    "m1-pre-08": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Stator motorun sabit kısmıdır.",
+      "critical": false,
+      "topic": "01.08"
+    },
+    "m1-pre-09": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Yardımcı sargıyla faz farklılığı kalkış torku sağlar.",
+      "critical": false,
+      "topic": "01.10"
+    },
+    "m1-pre-10": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Direnç ölçümü güvenli enerjisiz koşul gerektirir.",
+      "critical": true,
+      "topic": "01.12"
+    },
+    "m1-post-01": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Faraday’ın 1831 çalışması jeneratör ve trafonun temelidir.",
+      "critical": false,
+      "topic": "01.01"
+    },
+    "m1-post-02": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Maxwell denklemleri elektromanyetik alanların birleşik açıklamasıdır.",
+      "critical": false,
+      "topic": "01.01"
+    },
+    "m1-post-03": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "I=Q/t=3/2=1,5 A.",
+      "critical": false,
+      "topic": "01.02"
+    },
+    "m1-post-04": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "R=ρℓ/A.",
+      "critical": false,
+      "topic": "01.02"
+    },
+    "m1-post-05": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "NΔΦ/Δt=200×0,001/0,05=4 V.",
+      "critical": false,
+      "topic": "01.03"
+    },
+    "m1-post-06": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Faraday denklemindeki eksi işareti bu yönü ifade eder.",
+      "critical": false,
+      "topic": "01.03"
+    },
+    "m1-post-07": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "3×10⁸/3×10⁸≈1 m.",
+      "critical": false,
+      "topic": "01.04"
+    },
+    "m1-post-08": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Frekans bir teknik-ekonomik ve tarihsel standartlaşma sonucudur.",
+      "critical": false,
+      "topic": "01.04"
+    },
+    "m1-post-09": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "P=25/100=0,25 W.",
+      "critical": false,
+      "topic": "01.05"
+    },
+    "m1-post-10": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Seri dirençler toplanır.",
+      "critical": false,
+      "topic": "01.05"
+    },
+    "m1-post-11": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Kirchhoff akım yasası: 5−2=3.",
+      "critical": false,
+      "topic": "01.05"
+    },
+    "m1-post-12": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "T=1/60 s≈16,67 ms.",
+      "critical": false,
+      "topic": "01.06"
+    },
+    "m1-post-13": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "20/√2≈14,14 V.",
+      "critical": false,
+      "topic": "01.06"
+    },
+    "m1-post-14": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "I²R nedeniyle 100/400=1/4.",
+      "critical": false,
+      "topic": "01.07"
+    },
+    "m1-post-15": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "√3×400×10×0,8≈5543 W.",
+      "critical": false,
+      "topic": "01.07"
+    },
+    "m1-post-16": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Vs=12/4=3 V.",
+      "critical": false,
+      "topic": "01.07"
+    },
+    "m1-post-17": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "120×60/4=1800 rpm.",
+      "critical": false,
+      "topic": "01.08"
+    },
+    "m1-post-18": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Kafes rotor çubuk ve uç halkalarından oluşur.",
+      "critical": false,
+      "topic": "01.08"
+    },
+    "m1-post-19": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "(1500−1425)/1500=0,05.",
+      "critical": false,
+      "topic": "01.09"
+    },
+    "m1-post-20": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "fr=0,04×50=2 Hz.",
+      "critical": false,
+      "topic": "01.09"
+    },
+    "m1-post-21": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "9550×1,5/1500=9,55 N·m.",
+      "critical": false,
+      "topic": "01.09"
+    },
+    "m1-post-22": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "400/√3≈231 V.",
+      "critical": false,
+      "topic": "01.10"
+    },
+    "m1-post-23": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Belirsiz bağlantı ve enerji verme ciddi risk taşır.",
+      "critical": true,
+      "topic": "01.10"
+    },
+    "m1-post-24": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Kalkış ve sürekli çalışma tipleri farklı görevler için üretilir.",
+      "critical": false,
+      "topic": "01.10"
+    },
+    "m1-post-25": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Vort=12×0,25=3 V.",
+      "critical": false,
+      "topic": "01.11"
+    },
+    "m1-post-26": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "8 V/Hz ×20 Hz =160 V.",
+      "critical": false,
+      "topic": "01.11"
+    },
+    "m1-post-27": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Gerilim kaynaklı tipik VFD bu bloklardan oluşur.",
+      "critical": false,
+      "topic": "01.11"
+    },
+    "m1-post-28": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "1/(2π×50×100×10⁻⁶)≈31,83 Ω.",
+      "critical": false,
+      "topic": "01.12"
+    },
+    "m1-post-29": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "P=S×PF=800 W.",
+      "critical": false,
+      "topic": "01.12"
+    },
+    "m1-post-30": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Koruyucu toprak iptal edilmez; uygun ölçüm ekipmanı ve yetki gerekir.",
+      "critical": true,
+      "topic": "01.12"
+    },
+    "01.01-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Değişen manyetik akı elektriksel gerilim indükler.",
+      "critical": false,
+      "topic": "01.01"
+    },
+    "01.02-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Geleneksel akım pozitif yük hareketinin yönüyle tanımlanır.",
+      "critical": false,
+      "topic": "01.02"
+    },
+    "01.03-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Faraday yasası akının değişim hızına bağlıdır.",
+      "critical": false,
+      "topic": "01.03"
+    },
+    "01.04-check": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Yayılma hızı sabitken dalga boyu frekansla ters orantılıdır.",
+      "critical": false,
+      "topic": "01.04"
+    },
+    "01.05-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "I = 12/1000 A = 12 mA.",
+      "critical": false,
+      "topic": "01.05"
+    },
+    "01.06-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Sinüs için Vtepe = √2 × VRMS.",
+      "critical": false,
+      "topic": "01.06"
+    },
+    "01.07-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Kayıp akımın karesiyle orantılıdır.",
+      "critical": false,
+      "topic": "01.07"
+    },
+    "01.08-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "120×50/6 = 1000 rpm.",
+      "critical": false,
+      "topic": "01.08"
+    },
+    "01.09-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "(1500−1450)/1500×100 ≈ %3,33.",
+      "critical": false,
+      "topic": "01.09"
+    },
+    "01.10-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Yıldızda sargı yaklaşık 230 V görür.",
+      "critical": false,
+      "topic": "01.10"
+    },
+    "01.11-check": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Anahtarlama hızı ile motorun alan hızını belirleyen temel frekans farklıdır.",
+      "critical": false,
+      "topic": "01.11"
+    },
+    "01.12-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "1450/50=29 rpm.",
+      "critical": false,
+      "topic": "01.12"
+    }
+  }
+}

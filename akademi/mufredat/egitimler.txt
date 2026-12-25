@@ -1,0 +1,148 @@
+# kod|ad|alan|seviye|şirketler|görev grupları|dakika|kaynaklar|durum|sonunda ne yapabilir
+# şirket: E Elektronik, T Telekom, M Mobilite, S Setra, B Set Bariyer, * hepsi · durum: hazir, erp (ERP'de kurs kaydı var, içerik yok), yeni, uzman (yetkili kişi/kuruluş şart)
+ORT-01|Gruba hoş geldiniz: beş şirket ne yapar?|ORT|1|*|*|20|IC|yeni|Müşterinin ihtiyacını doğru şirkete ve birime yönlendirir
+ORT-02|KVKK farkındalığı|ORT|1|*|*|30|KVKK|erp|Kişisel veriyi tanır, paylaşmadan önce neyi kontrol edeceğini bilir
+ORT-03|Bilgi güvenliği ve oltalama e-postaları|ORT|1|*|*|25|NIST|yeni|Şüpheli iletiyi tanır, tıklamadan bildirir
+ORT-04|Etik, hediye ve çıkar çatışması|ORT|1|*|*|15|IC|yeni|Sınır durumda kime danışacağını bilir
+ORT-05|Müşteriyle iletişim ve sahada davranış|ORT|1|*|*|30|EFFORT,FRANKE|erp|Müşteriyi karşılar, dinler, sonraki adımı açıkça söyler
+ORT-06|Kısa ve açık iş yazışması|ORT|1|*|SAT,DES,SRV,FIN,IDR,BIL,LID,YON|20|IC|yeni|Tek okumada anlaşılan e-posta yazar
+ORT-07|Öncelik belirleme ve hedef koyma|ORT|1|*|*|25|LOCKE|yeni|Haftalık işini ölçülebilir hedefe çevirir
+ORT-08|Geri bildirim alma ve verme|ORT|2|*|*|30|HATTIE,CANDOR|yeni|Davranışa dayalı geri bildirim verir
+ORT-09|Yapay zekâ araçlarını güvenle kullanma|ORT|2|*|SAT,DES,SRV,FIN,IDR,BIL,LID,YON|30|KVKK,NIST|yeni|Hangi verinin araca girilemeyeceğini ayırır, çıktıyı denetler
+ORT-10|Problem çözme: 5 Neden ve A3|ORT|2|*|SAH,LAB,SRV,DEP,LID,YON|40|TOYOTA|yeni|Tekrarlayan bir sorunun kök nedenini tek sayfada gösterir
+ISG-01|Temel iş sağlığı ve güvenliği|ISG|1|*|*|480|ISGY|uzman|Yönetmelikteki temel eğitimi tamamlar
+ISG-02|Yüksekte çalışma güvenliği|ISG|2|*|SAH,TLS|240|ISGY,BURKE|uzman|Emniyet kemerini ve ankraj noktasını kontrol eder, uygun değilse işe başlamaz
+ISG-03|Temel ilk yardım|ISG|1|*|SAH,LAB,DEP,LID|960|ISGY|uzman|İlk yardımı yetkili kuruluşun belgesiyle uygular
+ISG-04|Elektrik güvenliği ve kilitleme-etiketleme|ISG|2|*|SAH,LAB|240|ISGY,MYK4|uzman|Enerjiyi keser, kilitler, gerilim yokluğunu ölçer
+ISG-05|Yangın söndürme ve acil durum|ISG|1|*|*|180|ISGY|uzman|Doğru söndürücüyü seçer, tahliyeyi başlatır
+ISG-06|Saha aracında güvenli sürüş|ISG|1|*|SAH,SAT,DEP,TLS|25|BURKE|yeni|Yola çıkmadan araç ve yük kontrolü yapar
+ISG-07|Elle taşıma ve ergonomi|ISG|1|*|SAH,LAB,DEP,GEN|20|ISGY|yeni|Yükü doğru kaldırır, iki kişilik yükü ayırt eder
+ISG-08|Radyasyondan korunma|ISG|2|E|SAH,LAB|360|NDK,RADK|uzman|Cihaz çevresinde ölçüm ve güvenli çalışma kuralını uygular
+ISG-09|Sahada risk değerlendirme ve ramak kala bildirimi|ISG|2|*|SAH,LID,TLS|30|BURKE,EDMON|yeni|İşe başlamadan riski yazar, ramak kalayı bildirir
+ISG-10|Araç trafiği olan alanda çalışma|ISG|2|B,E|SAH|30|HSE|yeni|Bariyer şeridini kapatır, çalışma alanını işaretler
+GUV-01|Güvenlik sistemlerine genel bakış|GUV|1|E,B|*|20|MYK4,IC|yeni|X-ray, dedektör, kamera ve geçiş kontrolün işini anlatır
+GUV-02|X-ray cihazı nasıl çalışır?|GUV|1|E|SAH,LAB,SAT,DES,SRV|30|NDK,RADK,IC|erp|Ana parçaları ve güvenlik kilitlerini gösterir
+GUV-03|X-ray görüntüsü okuma|GUV|2|E|SAH,SAT,LID|40|KOLLER,WOLFE|yeni|Malzeme renklerini ve sık kaçırılan nesneleri ayırt eder
+GUV-04|X-ray periyodik bakımı|GUV|2|E|SAH,LAB|45|MYK4,IC|yeni|Bakım listesini sırasıyla uygular, sonucu kaydeder
+GUV-05|X-ray arıza teşhisi|GUV|3|E|SAH,LAB|60|IC,ARTEL|yeni|Arızayı jeneratör, dedektör veya konveyöre daraltır
+GUV-06|Kapı tipi dedektör kurulumu ve kalibrasyonu|GUV|2|E|SAH,LAB|40|MYK4,IC|erp|Ortam girişimini ölçer, hassasiyeti test parçasıyla ayarlar
+GUV-07|El dedektörü: kullanım ve müşteri gösterimi|GUV|1|E|SAH,SAT,DES|15|IC|yeni|Cihazı doğru tarama hareketiyle gösterir
+GUV-08|Kamera sistemlerinin temelleri|GUV|1|E|SAH,SAT,DES,SRV|25|CCTV,MYK4|yeni|Lens, çözünürlük ve kayıt süresini açıklar
+GUV-09|IP kamera kurulumu ve ağ ayarı|GUV|2|E|SAH|50|CCTV,MYK4|erp|Kamerayı ağa ekler, varsayılan şifreyi değiştirir
+GUV-10|Kamera yerleşimi ve kayıt alanı hesabı|GUV|3|E|SAH,SAT,LID|50|CCTV,MYK5|yeni|Keşiften kamera planı ve disk hesabı çıkarır
+GUV-11|Kartlı geçiş ve personel devam sistemleri|GUV|2|E|SAH,SAT|40|MYK4,KVKK|yeni|Okuyucu, kilit ve paneli bağlar, veri kurallarını bilir
+GUV-12|Sistem entegrasyonu ve devreye alma|GUV|3|E,B|SAH,LID|60|MYK5|yeni|Kabul testini planlar ve tutanağa bağlar
+ELK-01|Elektrik ve elektromanyetizmanın temelleri|ELK|1|*|SAH,LAB,TLS|40|AKADEMI,ARTEL|hazir|Gerilim, akım ve direnci ölçüp yorumlar
+ELK-02|Pasif elemanlar ve sağlamlık testleri|ELK|1|*|SAH,LAB|40|AKADEMI,SCHERZ|hazir|Direnç, kondansatör ve bobini test eder
+ELK-03|Yarı iletkenler ve diyotlar|ELK|1|*|SAH,LAB|40|AKADEMI,SCHERZ|hazir|Diyotu ölçer, arızalı olanı ayırır
+ELK-04|Transistörler ve güç yarı iletkenleri|ELK|2|*|SAH,LAB|40|AKADEMI,ARTEL|hazir|MOSFET ve IGBT'yi test eder
+ELK-05|Entegre devreler|ELK|2|*|LAB|40|AKADEMI,ARTEL|hazir|Op-amp ve lojik entegrenin çalıştığını doğrular
+ELK-06|Sinyaller, PWM ve dijital elektronik|ELK|2|*|LAB|40|AKADEMI,ARTEL|hazir|PWM sinyalini osiloskopta yorumlar
+ELK-07|Güç elektroniği, SMPS ve inverterler|ELK|3|*|LAB|40|AKADEMI,ARTEL|hazir|SMPS arızasını blok blok daraltır
+ELK-08|Kart anatomisi ve şema okuma|ELK|2|*|SAH,LAB|40|AKADEMI,SCHERZ|hazir|Şemadan ölçüm noktasını bulur
+ELK-09|Ölçüm cihazları ve kullanımı|ELK|1|*|SAH,LAB,TLS|40|AKADEMI,SCHERZ|hazir|Multimetre ve osiloskopu güvenle kullanır
+ELK-10|Kart test ve karşılaştırma sistemleri|ELK|3|*|LAB|40|AKADEMI|hazir|Sağlam kartla karşılaştırmalı test yapar
+ELK-11|Kart tamiri ve kök neden analizi|ELK|3|*|LAB|40|AKADEMI,TOYOTA|hazir|Tamiri kök nedeni kapatarak bitirir
+ELK-12|Endüstriyel uygulama: X-ray sistemleri|ELK|3|E|SAH,LAB|40|AKADEMI,NDK|hazir|X-ray elektroniğinde arıza bölgesini belirler
+ELK-13|Endüstriyel uygulama: telsiz ve röle|ELK|3|T,S|LAB,TLS|40|AKADEMI,DMR|hazir|Röle ve telsiz kartında temel ölçümleri yapar
+BAR-01|Bariyer türleri ve ana parçaları|BAR|1|B,E|SAH,SAT,DES,SRV,DEP|20|IC,HSE|yeni|Kol, yay, motor ve kontrol kartını tanır
+BAR-02|Bariyer kurulumu ve ayarı|BAR|2|B,E|SAH|45|MYK4,HSE,IC|erp|Kolu dengeler, limitleri ve hızı ayarlar
+BAR-03|Güvenlik donanımı: loop, fotosel, çarpma algılama|BAR|2|B,E|SAH,LAB|40|HSE,DHF|yeni|Güvenlik girişlerini tek tek test eder
+BAR-04|Bariyer arıza teşhisi|BAR|2|B,E|SAH,LAB|40|IC|yeni|Mekanik, elektrik ve kontrol arızasını ayırır
+BAR-05|Keşif, zemin ve kablo hazırlığı|BAR|2|B,E|SAH,SAT,LID|30|MYK4,DHF|yeni|Keşif formunu eksiksiz doldurur
+BAR-06|Plaka tanıma ve otopark otomasyonu|BAR|3|B,E|SAH,SAT|45|MYK4,KVKK|yeni|Bariyer, kamera ve yazılımı birlikte devreye alır
+BAR-07|Risk değerlendirmesi ve teslim testi|BAR|3|B,E|SAH,LID|50|DHF,HSE|yeni|Teslim öncesi güvenlik testini belgeleyip imzalatır
+TEL-01|Telsiz haberleşmesinin temelleri|TEL|1|T,S|*|25|TAIT,BTK|yeni|Frekans, kanal ve röleyi günlük dille anlatır
+TEL-02|Telsizde konuşma usulü|TEL|1|T,S|*|15|TAIT|yeni|Kısa ve anlaşılır çağrı yapar
+TEL-03|DMR: sayısal telsiz nasıl çalışır?|TEL|2|T,S|SAH,LAB,TLS,SAT|40|DMR,TAIT|yeni|Zaman dilimi, renk kodu ve konuşma grubunu açıklar
+TEL-04|Anten, kablo ve kapsama|TEL|2|T,S|SAH,TLS|40|TAIT,DMR|yeni|Anteni seçer, SWR ölçümünü yorumlar
+TEL-05|Telsiz programlama ve kayıt tutma|TEL|2|T,S|SAH,LAB,TLS|45|IC|yeni|Programı yedekler, yükler ve ERP'ye kaydeder
+TEL-06|Röle kurulumu ve ölçümü|TEL|3|T,S|SAH,TLS|60|IC,DMR|yeni|Röleyi ölçümle devreye alır
+TEL-07|OKTH nedir? Mevzuatın özeti|TEL|1|S,T|*|25|BTK|yeni|OKTH ile müşteriye özel telsiz sistemini ayırır
+TEL-08|OKTH abonelik ve frekans süreçleri|TEL|2|S,T|TLS,SAT,DES,SRV,YON|40|BTK,IC|yeni|Abonelik işlemini doğru belgeyle yürütür
+TEL-09|Kapsama planlama ve girişim giderme|TEL|3|S,T|TLS|60|BTK,DMR|yeni|Kapsama şikâyetini ölçümle değerlendirir
+TEL-10|Bas-konuş (POC) sistemlerine giriş|TEL|1|T|*|20|IC|yeni|POC ile telsizin farkını müşteriye anlatır
+TEL-11|POC kurulumu ve yönetim paneli|TEL|2|T|TLS,SAH,DES,SRV|40|IC|yeni|Grup, kullanıcı ve hat tanımlar
+TEL-12|Trunk sistemler: DMR Tier III|TEL|3|T,S|TLS,SAH|60|DMR|yeni|Trunk mimarisini çizer, kapasiteyi yorumlar
+MOB-01|Araç takip sistemi nasıl çalışır?|MOB|1|M|*|20|IC|yeni|Cihaz, hat ve platform zincirini anlatır
+MOB-02|Araç takip cihazı montajı|MOB|2|M|SAH|45|IC|yeni|Araca zarar vermeden bağlar, veri akışını doğrular
+MOB-03|SIM hat yönetimi|MOB|1|M,T|DES,SRV,DEP,TLS|20|IC|yeni|Hattı cihazla eşler, boşta kalan hattı bulur
+MOB-04|Müşteriye platform eğitimi verme|MOB|2|M|SAT,DES,SRV|30|IC,DIRKSEN|yeni|Müşteriye kısa kullanım eğitimi verir
+MOB-05|Konum verisi ve KVKK|MOB|2|M|SAT,DES,SRV,LID,YON|30|KVKK|yeni|Müşterinin aydınlatma sorularını doğru yere yönlendirir
+MOB-06|Veri gelmiyor: uzaktan teşhis|MOB|2|M|SAH,SRV,DES|35|IC|yeni|Sorunu cihaz, hat veya platforma daraltır
+MOB-07|Filo raporlarıyla danışmanlık|MOB|3|M|SAT,LID,YON|50|IC,FINZEK|yeni|Rapordan tasarruf önerisi çıkarır
+SAT-01|Grubun ürün ve hizmet ailesi|SAT|1|*|SAT,DES,SRV|40|IC|yeni|Doğru ürünü ilk görüşmede eşler
+SAT-02|Satış sürecinin adımları|SAT|1|*|SAT,DES|30|VERBEKE,SPIN|yeni|Fırsatı aşamasıyla kaydeder
+SAT-03|İhtiyacı ortaya çıkaran sorular|SAT|1|*|SAT,DES|35|SPIN|yeni|Görüşmeye soru planıyla girer
+SAT-04|Teklif hazırlama|SAT|1|*|SAT,DES|30|IC|yeni|Kapsamı ve hariç tutulanları açık teklif yazar
+SAT-05|Müşteriye uyarlanan satış|SAT|2|*|SAT|35|FRANKE,VERBEKE|yeni|Yaklaşımını müşterinin tepkisine göre değiştirir
+SAT-06|İtirazları karşılama|SAT|2|*|SAT,DES|30|SPIN,CIALDINI|yeni|Fiyat itirazının arkasındaki nedeni bulur
+SAT-07|Müzakere|SAT|2|*|SAT,YON|45|FISHER|yeni|Pazarlığa alternatifini ve sınırını bilerek girer
+SAT-08|Keşif ziyareti: satış ve teknik birlikte|SAT|2|*|SAT,SAH,LID|30|MYK5,IC|yeni|Teklif öncesi teknik riski yazar
+SAT-09|Kiralama mı, satın alma mı?|SAT|2|E,T,M|SAT,DES,FIN|35|FINZEK|yeni|Müşteriye toplam maliyeti karşılaştırır
+SAT-10|Müşteriye yeni bakış açısı kazandırma|SAT|3|*|SAT,YON|45|CHALL,VERBEKE|yeni|Görüşmeyi müşterinin bilmediği bir maliyetle açar
+SAT-11|Kilit müşteri yönetimi|SAT|3|*|SAT,YON|50|KAM|yeni|Kilit müşteri için yıllık plan hazırlar
+SAT-12|Kamu ihaleleri|SAT|3|*|SAT,DES,YON|60|KIK|yeni|İhale dosyasını kontrol listesiyle hazırlar
+SAT-13|Satış tahmini ve huni yönetimi|SAT|3|*|SAT,YON|45|VERBEKE,GROVE|yeni|Üç aylık tahmini gerekçesiyle sunar
+SAT-14|Satış ekibine koçluk|SAT|3|*|YON,SAT|45|THEEB,SPIN|yeni|Görüşme sonrası koçluk yapar
+HIZ-01|Servis formu ve iş emri|HIZ|1|*|SAH,LAB,SRV,DES,LID|25|IC,MYK4|erp|Formu sahada eksiksiz kapatır
+HIZ-02|Telefonda karşılama ve yönlendirme|HIZ|1|*|GEN,DES,SRV,IDR|20|EFFORT|yeni|Arayanı ikinci kez aratmadan yönlendirir
+HIZ-03|Zor müşteri görüşmesi|HIZ|2|*|SAH,SAT,DES,SRV,LID|35|CRUCIAL|yeni|Gerginliği düşürür, sözünü tutabileceği bir adım verir
+HIZ-04|Servis planlama ve yanıt süreleri|HIZ|2|*|SRV,LID|40|GOLD,IC|yeni|Günlük planı önceliğe ve bölgeye göre kurar
+HIZ-05|Cihaz teslimi ve kullanıcı eğitimi|HIZ|2|*|SAH,TLS|25|DIRKSEN,MYK4|yeni|Kullanıcıya cihazı yaptırarak öğretir
+HIZ-06|Müşterinin harcadığı emeği azaltma|HIZ|3|*|SRV,LID,YON|45|EFFORT|yeni|Tekrar aramaların nedenini bulup süreci düzeltir
+HIZ-07|İlk seferde çözüm ve tekrar arıza analizi|HIZ|3|*|SRV,LAB,LID,YON|45|TOYOTA,GOLD|yeni|Tekrar arızaları veriden çıkarıp önlem alır
+DEP-01|Mal kabul, seri numarası ve raf düzeni|DEP|1|*|DEP,DES,GEN|25|RICH|yeni|Ürünü seri numarasıyla kabul eder
+DEP-02|İrsaliye ve depolar arası taşıma|DEP|1|*|DEP,SAH,DES,FIN|25|GIB,IC|yeni|Taşımayı doğru belgeyle çıkarır
+DEP-03|Sayım ve fark araştırma|DEP|2|*|DEP,FIN|30|PIAS|yeni|Dönemsel sayım yapar, farkın nedenini bulur
+DEP-04|Kiralık cihaz çıkış ve dönüş kontrolü|DEP|2|E,T,M|DEP,DES,LAB|25|IC|yeni|Dönen cihazı kontrol listesiyle teslim alır
+DEP-05|Yedek parça stok seviyesi belirleme|DEP|3|*|DEP,SRV,YON|45|PIAS,RICH|yeni|Kritik parça için asgari stok önerir
+FIN-01|e-Fatura ve e-İrsaliye temelleri|FIN|1|*|FIN,DES,DEP|30|GIB|yeni|Doğru belge türünü seçer
+FIN-02|Tahsilat ve alacak riski|FIN|2|*|FIN,SAT,YON|35|FINZEK|yeni|Geciken alacağı aşamalı takip eder
+FIN-03|Finansçı olmayanlar için mali tablolar|FIN|2|*|SAT,LID,YON,IDR|45|FINZEK|yeni|Kârı ve nakdi birbirinden ayırır
+FIN-04|İş birimi kârlılığı|FIN|3|*|FIN,YON|50|FINZEK|yeni|Birimlerin gerçek katkısını hesaplar
+FIN-05|Bütçe ve nakit akışı planı|FIN|3|*|FIN,YON|50|FINZEK|yeni|On üç haftalık nakit planı kurar
+IDR-01|Yeni çalışanı karşılama ve ilk hafta|IDR|1|*|IDR,LID|25|SALAS,IC|yeni|İlk hafta planını eksiksiz uygular
+IDR-02|Yapılandırılmış iş görüşmesi|IDR|2|*|IDR,LID,YON|35|YUKL,IC|yeni|Her adaya aynı soruları sorup puanlar
+IDR-03|İç eğitmen yetiştirme|IDR|2|*|IDR,LID,LAB|50|DIRKSEN,ROEDI,CEPEDA|yeni|Bildiğini kısa ve uygulamalı derse çevirir
+IDR-04|Kurumsal dil ve sosyal medya|IDR|2|*|IDR,SAT|30|IC|yeni|Beş şirket için tutarlı dil kullanır
+IDR-05|Eğitimin işe yaradığını ölçme|IDR|3|*|IDR,YON|45|SALAS,BLUME,ARTHUR|yeni|Eğitimin sahadaki etkisini gözlemle ölçer
+LID-01|Ekip arkadaşlığından takım liderliğine|LID|1|*|LID|30|WATKINS,LACER|yeni|Yeni rolünün sınırlarını ekibiyle konuşur
+LID-02|İş verme ve takip|LID|1|*|LID,YON|30|GROVE,LOCKE|yeni|İşi, ölçütü ve süreyi açık verir
+LID-03|Zor konuşmalar|LID|2|*|LID,YON,IDR|40|CRUCIAL,CANDOR|yeni|Performans sorununu ertelemeden konuşur
+LID-04|Psikolojik güvenlik: hatanın söylenebildiği ekip|LID|2|*|LID,YON|40|EDMON,FEARLESS|yeni|Hata bildirene doğru ilk tepkiyi verir
+LID-05|Koçluk görüşmesi|LID|2|*|LID,YON|40|THEEB,HATTIE|yeni|Ayda bir gelişim görüşmesi yapar
+LID-06|Hedef belirleme ve performans takibi|LID|2|*|LID,YON,IDR|40|LOCKE,DOERR|yeni|Ekip hedefini ölçülebilir yazar
+LID-07|İyi ekip neden dağılır?|LID|2|*|LID,YON|35|LENC|yeni|Ekibindeki aksaklığı adlandırır
+LID-08|Darboğaz ve kapasite yönetimi|LID|3|*|LID,YON,SRV|50|GOLD|yeni|Servis akışındaki darboğazı bulur
+LID-09|Stratejiyi birim hedeflerine çevirme|LID|3|*|YON|60|DOERR,YUKL|yeni|Şirket hedefini birimlere indirir
+LID-10|Değişim yönetimi|LID|3|*|YON,LID|50|YUKL|yeni|Yeni bir sistemi ekibe benimsetir
+LID-11|Yönetici görevinde ilk 90 gün|LID|3|*|YON|45|WATKINS|yeni|İlk üç ay planını hazırlar
+LID-12|Veriyle karar verme|LID|3|*|YON,LID,FIN|45|GROVE,FINZEK|yeni|Beş göstergeyle aylık değerlendirme yapar
+BIL-01|ERP kullanımı|BIL|1|*|*|30|IC|yeni|Kendi biriminin kayıtlarını doğru girer
+BIL-02|Excel: temel tablolar ve formüller|BIL|1|*|DES,SRV,DEP,FIN,IDR,SAT|45|BTKA|yeni|Filtre, özet tablo ve arama formülü kullanır
+BIL-03|Ağ temelleri|BIL|1|*|SAH,BIL,TLS|40|BTKA|yeni|IP adresi, anahtar ve yönlendiriciyi açıklar
+BIL-04|IP planı, VLAN ve PoE|BIL|2|*|SAH,BIL|50|BTKA,CCTV|yeni|Kamera ağını ayrı planlar
+BIL-05|Yedekleme ve olay müdahalesi|BIL|3|*|BIL,YON|50|NIST|yeni|Yedekten dönüşü dener, olay planını yürütür
+KAL-01|5S ve standart iş|KAL|1|*|LAB,DEP,SAH,LID|25|V3,TOYOTA|yeni|Çalışma alanını 5S adımlarıyla düzenler ve düzeni korur
+KAL-02|Kalite kontrol ve kabul planı|KAL|2|*|LAB,SAH,DEP,LID|35|V3,IC|yeni|Ölçülebilir kabul ölçütü yazar
+KAL-03|Düzeltici ve önleyici faaliyet|KAL|3|*|SRV,LAB,LID,YON|40|V3,TOYOTA|yeni|Nedeni kapatan ve sonucu izlenen faaliyet açar
+KAL-04|Dijital doküman ve revizyon yönetimi|KAL|2|*|SRV,LAB,LID,IDR,BIL|25|V3,IC|yeni|Güncel revizyonu bulur, eskisini kullanımdan kaldırır
+GUV-13|Araç altı tarama sistemleri|GUV|2|E|SAH,SAT,LID|30|V3,IC|yeni|Sistemin işini ve saha koşullarını açıklar
+GUV-14|İz dedektörleri: servis farkındalığı|GUV|2|E|SAH,LAB,SAT|30|V3,IC|yeni|Cihazın sınırını ve yetki gerektiren işleri bilir
+DEP-06|Güvenlik ve telsiz kiralama operasyonu|DEP|2|E,T|DES,DEP,TLS,SAT|40|V3,IC|yeni|Talepten iadeye kiralama akışını yürütür
+ISG-11|RF maruziyeti ve güvenli çalışma|ISG|2|T,S|SAH,TLS|25|V3,BTK|yeni|Yayın yapan antene yaklaşmadan önce doğru kişiden onay alır
+ISG-12|ESD ve atölye güvenliği|ISG|1|*|LAB,SAH,DEP|25|V3,AKADEMI|yeni|Kartı antistatik koşulda taşır ve onarır
+ISG-13|Lityum batarya güvenliği|ISG|2|*|LAB,SAH,DEP,TLS|25|V3|yeni|Şişmiş veya hasarlı bataryayı ayırır ve bildirir
+ISG-14|Lehimleme ve atölye kimyasalları|ISG|2|*|LAB|25|V3|yeni|Duman emişini ve koruyucu donanımı doğru kullanır
+ELK-14|Lehimleme ve rework atölyesi|ELK|2|*|LAB|60|V3,SCHERZ|yeni|Lehim noktasını ölçütlere göre değerlendirir
+ELK-15|RF ölçüm cihazları|ELK|3|T,S|LAB,TLS|50|V3,TAIT|yeni|dBm ve zayıflatma hesabını yapıp ölçüm düzenini kurar
+ELK-16|Teknik İngilizce ve servis dokümanı okuma|ELK|2|*|LAB,SAH,TLS|40|V3|yeni|Servis kılavuzunda aradığı uyarıyı ve değeri bulur
+ORT-11|Stres altında profesyonel kalma|ORT|2|*|*|25|V3|yeni|Baskı altında durup önceliği yeniden kurar
+LID-13|Toplantı ve karar yönetimi|LID|2|*|LID,YON,IDR|30|V3,GROVE|yeni|Toplantıyı karar, sorumlu ve tarihle kapatır
+LID-14|Kariyer ve yedekleme planı|LID|3|*|YON,IDR|40|V3,YUKL|yeni|Kritik görevler için yedek planı çıkarır
+SAT-15|Hedef müşteri bulma ve ilk temas|SAT|1|*|SAT,DES|35|V3,SPIN|yeni|Hedef listesini gerekçeli kurar, ilk görüşmeyi ister
+SAT-16|Fırsat değerlendirme ve karar haritası|SAT|2|*|SAT,YON|40|V3,KAM|yeni|Karar vericileri ve eksik bilgiyi haritalar
+SAT-17|Fiyat, brüt marj ve indirim hesabı|SAT|2|*|SAT,DES,YON,FIN|40|V3,FINZEK|yeni|İndirimin marja etkisini hesaplayıp doğru onayı ister
+SAT-18|Ürün sunumu ve gösterim|SAT|2|*|SAT|35|V3,SPIN|yeni|Gösterimi müşterinin ihtiyacına göre kurar
+SAT-19|Satıştan servise devir ve yenileme|SAT|2|*|SAT,DES,SRV|35|V3,EFFORT|yeni|Eksiksiz devir formu hazırlar, yenilemeyi önceden açar

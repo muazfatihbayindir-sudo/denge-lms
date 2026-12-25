@@ -1,0 +1,58 @@
+# kod|tür|başlık|yazar/kurum, yıl|adres|denetim
+ISGY|Mevzuat|Çalışanların İSG Eğitimlerinin Usul ve Esasları Hakkında Yönetmelik|Resmî Gazete 33212, 2 Nisan 2026|https://www.asmmmo.org.tr/userfiles/others/files/Mvzt/Dyrlr/26/04-02-%C3%87al%C4%B1%C5%9Fanlar%C4%B1n%20%C4%B0%C5%9F%20Sa%C4%9Fl%C4%B1%C4%9F%C4%B1%20ve%20G%C3%BCvenli%C4%9Fi%20E%C4%9Fitimlerinin%20Usul%20ve%20Esaslar%C4%B1%20Hakk%C4%B1nda%20Y%C3%B6netmelik.pdf|metin okundu
+NDK|Mevzuat|Radyasyondan Korunma Eğitimlerine İlişkin Yönetmelik|Nükleer Düzenleme Kurumu, 19 Şubat 2025|https://www.alomaliye.com/2025/02/19/radyasyondan-korunma-egitimlerine-iliskin-yonetmelik/|kapsamı okundu
+KVKK|Mevzuat|Kişisel Verileri Koruma Kurumu rehber ve kararları|KVKK|https://kvkk.gov.tr/|site açık, ders yazılırken belge seçilecek
+BTK|Mevzuat|Telsiz ve OKTH yetkilendirme belgeleri|Bilgi Teknolojileri ve İletişim Kurumu|https://www.btk.gov.tr/|ders yazılırken güncel metin seçilecek
+KIK|Mevzuat|4734 sayılı Kamu İhale Kanunu ve ikincil mevzuat|Kamu İhale Kurumu|https://www.ihale.gov.tr/|ders yazılırken güncel metin seçilecek
+GIB|Mevzuat|e-Belge uygulamaları|Gelir İdaresi Başkanlığı|https://ebelge.gib.gov.tr/|ders yazılırken güncel metin seçilecek
+MYK4|Standart|25UMS0852-4 Elektronik Güvenlik Sistemleri Elemanı (Seviye 4)|MYK, Resmî Gazete 33100, 7 Aralık 2025|https://portal.myk.gov.tr/index.php?option=com_meslek_std_taslak&view=taslak_listesi_yeni&msd=2|görev listesi son taslak metninden okundu
+MYK5|Standart|25UMS0853-5 Elektronik Güvenlik Sistemleri Uzmanı (Seviye 5)|MYK, Resmî Gazete 33100, 7 Aralık 2025|https://portal.myk.gov.tr/index.php?option=com_meslek_std_taslak&view=taslak_listesi_yeni&msd=2|kaydı bulundu, metni okunmadı
+HSE|Kılavuz|Ensuring powered doors and gates are safe|HSE (İngiltere)|https://www.hse.gov.uk/work-equipment-machinery/powered-gates/safety.htm|sayfa açık
+DHF|Kılavuz|TS 013 Part 1: otomatik kapı ve trafik bariyeri uygulama kuralları|DHF, 2021|https://www.nottinghamshire.gov.uk/media/5082952/dhf-ts013-12021-code-of-practice-for-automated-gates-traffic-barriers-industrial-garage-doors-part1.pdf|arama sonucunda bulundu, metni okunmadı
+DMR|Kılavuz|DMR standartları (ETSI TS 102 361)|DMR Association|https://dmrassociation.org/dmr-standards.html|sayfa açık
+TAIT|Eğitim|Tait Radio Academy: ücretsiz telsiz dersleri (İngilizce)|Tait Communications|https://www.taitradioacademy.com/|sayfa açık
+BTKA|Eğitim|BTK Akademi: ücretsiz Türkçe dersler|BTK|https://www.btkakademi.gov.tr/|site açık, uygun dersler seçilecek
+NIST|Kılavuz|Cybersecurity Framework|NIST (ABD)|https://www.nist.gov/cyberframework|sayfa açık
+AKADEMI|Şirket|Denge Akademi 13 modüllük eğitim paketi|Şirket içi||sitede yüklü
+IC|Şirket|Şirket prosedürleri ve üretici kılavuzları|Sizden gelecek||eksik
+SALAS|Araştırma|The Science of Training and Development in Organizations|Salas ve ark., 2012|https://doi.org/10.1177/1529100612436661|kaydı doğrulandı
+ARTHUR|Araştırma|Effectiveness of training in organizations: meta-analiz|Arthur ve ark., 2003|https://doi.org/10.1037/0021-9010.88.2.234|kaydı doğrulandı
+BLUME|Araştırma|Transfer of Training: A Meta-Analytic Review|Blume ve ark., 2010|https://doi.org/10.1177/0149206309352880|kaydı doğrulandı
+SITZ|Araştırma|Web tabanlı eğitim ile sınıf eğitiminin karşılaştırması: meta-analiz|Sitzmann ve ark., 2006|https://doi.org/10.1111/j.1744-6570.2006.00049.x|kaydı doğrulandı
+ROEDI|Araştırma|Test-Enhanced Learning|Roediger ve Karpicke, 2006|https://doi.org/10.1111/j.1467-9280.2006.01693.x|kaydı doğrulandı
+CEPEDA|Araştırma|Distributed practice in verbal recall tasks|Cepeda ve ark., 2006|https://doi.org/10.1037/0033-2909.132.3.354|kaydı doğrulandı
+BURKE|Araştırma|Relative Effectiveness of Worker Safety and Health Training Methods|Burke ve ark., 2006|https://doi.org/10.2105/AJPH.2004.059840|kaydı doğrulandı
+LACER|Araştırma|Leadership training design, delivery, and implementation: meta-analiz|Lacerenza ve ark., 2017|https://doi.org/10.1037/apl0000241|kaydı doğrulandı
+VERBEKE|Araştırma|Drivers of sales performance: meta-analiz|Verbeke ve ark., 2011|https://doi.org/10.1007/s11747-010-0211-8|kaydı doğrulandı
+FRANKE|Araştırma|Salesperson Adaptive Selling Behavior and Customer Orientation: meta-analiz|Franke ve Park, 2006|https://doi.org/10.1509/jmkr.43.4.693|kaydı doğrulandı
+LOCKE|Araştırma|Building a practically useful theory of goal setting|Locke ve Latham, 2002|https://doi.org/10.1037/0003-066X.57.9.705|kaydı doğrulandı
+EDMON|Araştırma|Psychological Safety and Learning Behavior in Work Teams|Edmondson, 1999|https://doi.org/10.2307/2666999|kaydı doğrulandı
+THEEB|Araştırma|Does coaching work? Meta-analiz|Theeboom ve ark., 2014|https://doi.org/10.1080/17439760.2013.837499|kaydı doğrulandı
+HATTIE|Araştırma|The Power of Feedback|Hattie ve Timperley, 2007|https://doi.org/10.3102/003465430298487|kaydı doğrulandı
+KOLLER|Araştırma|X-ray görüntü yorumlamada bilgisayarlı eğitimin etkisi|Koller ve ark., 2008|https://doi.org/10.1007/s12198-007-0006-4|kaydı doğrulandı
+WOLFE|Araştırma|Rare items often missed in visual searches|Wolfe ve ark., 2005|https://doi.org/10.1038/435439a|kaydı doğrulandı
+SPIN|Kitap|SPIN Selling|Neil Rackham||kaydı doğrulandı
+CHALL|Kitap|The Challenger Sale|Dixon ve Adamson||kaydı doğrulandı
+FISHER|Kitap|Getting to Yes|Fisher, Ury ve Patton||kaydı doğrulandı
+CIALDINI|Kitap|Influence|Robert Cialdini||kaydı doğrulandı
+KAM|Kitap|Key Account Management|McDonald ve Woodburn||kaydı doğrulandı
+EFFORT|Kitap|The Effortless Experience|Dixon, Toman ve DeLisi||kaydı doğrulandı
+GROVE|Kitap|High Output Management|Andrew Grove||kaydı doğrulandı
+WATKINS|Kitap|The First 90 Days|Michael Watkins||kaydı doğrulandı
+CRUCIAL|Kitap|Crucial Conversations|Patterson, Grenny ve ark.||kaydı doğrulandı
+CANDOR|Kitap|Radical Candor|Kim Scott||kaydı doğrulandı
+FEARLESS|Kitap|The Fearless Organization|Amy Edmondson||kaydı doğrulandı
+LENC|Kitap|The Five Dysfunctions of a Team|Patrick Lencioni||kaydı doğrulandı
+YUKL|Kitap|Leadership in Organizations|Gary Yukl||kaydı doğrulandı, Türkçe baskısı var
+DOERR|Kitap|Measure What Matters|John Doerr||kaydı doğrulandı
+GOLD|Kitap|The Goal|Eliyahu Goldratt||kaydı doğrulandı
+TOYOTA|Kitap|The Toyota Way|Jeffrey Liker||kaydı doğrulandı
+RICH|Kitap|Warehouse Management|Gwynne Richards||kaydı doğrulandı
+PIAS|Kitap|Inventory Management Explained|David Piasecki||kaydı doğrulandı
+FINZEK|Kitap|Financial Intelligence|Berman ve Knight||kaydı doğrulandı
+DIRKSEN|Kitap|Design for How People Learn|Julie Dirksen||kaydı doğrulandı
+ARTEL|Kitap|The Art of Electronics|Horowitz ve Hill||kaydı doğrulandı
+SCHERZ|Kitap|Practical Electronics for Inventors|Paul Scherz||kaydı doğrulandı
+CCTV|Kitap|CCTV|Vlado Damjanovski||kaydı doğrulandı
+RADK|Kitap|An Introduction to Radiation Protection|Alan Martin ve ark.||kaydı doğrulandı
+V3|Şirket|Denge Akademi V3 eğitim paketi (110 eğitim, pilot)|Sunay Kılıç, 24 Aralık 2026||incelendi; dersler genişletilecek, sorular yeniden yazılacak

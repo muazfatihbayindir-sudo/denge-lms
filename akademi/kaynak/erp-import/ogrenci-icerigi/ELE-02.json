@@ -1,0 +1,986 @@
+{
+  "id": "ELE-02",
+  "number": 2,
+  "title": "Pasif devre elemanları ve sağlamlık testleri",
+  "subtitle": "Komponent tanıma, karakteristikler, RC/RLC, ölçüm ve kart karşılaştırması.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "02.01",
+      "title": "Dirençler: yapı, kod, güç ve tolerans",
+      "minutes": 50,
+      "goal": "Direnç çeşitlerini, renk/SMD kodlarını, toleransı ve görevleri tanıma.",
+      "body": "<p>Direnç, enerjiyi çoğunlukla ısıya dönüştüren pasif elemandır. Georg Ohm’un 1827’deki deneyleri ohmik davranışı açıklar. Karbon film, metal film, metal oksit, tel sarım, kalın/ince film SMD ve düşük ohmlu shunt türleri vardır. Tel sarımın parazitik endüktansı yüksek frekansta önemlidir.</p><h3>Fiziksel tanıma ve kodlar</h3><p>THT eksenel dirençlerin renk bantları; SMD’lerin üst baskısı veya BOM referansı kullanılır. Dört bantta iki anlamlı rakam, çarpan, tolerans; beş bantta üç rakam, çarpan, tolerans. Örnek kahverengi-siyah-kırmızı-altın: 1 kΩ ±%5. Renk sırası 0 siyah, 1 kahverengi, 2 kırmızı, 3 turuncu, 4 sarı, 5 yeşil, 6 mavi, 7 mor, 8 gri, 9 beyaz. Altın çarpan ×0,1 ve tolerans ±%5; gümüş ×0,01 ve ±%10.</p><p>103 = 10 ×10³ Ω = 10 kΩ. 1001 = 100 ×10¹ Ω = 1 kΩ. 4R7 = 4,7 Ω. EIA-96 kodu üreticinin 01–96 tablo değerini ve harf çarpanını gerektirir; örneğin 01C standart EIA-96 tablosunda 10 kΩ. 000 veya 0 işaretli köprüler olabilir.</p><h3>Karakteristikler ve arıza</h3><p>Nominal Ω, tolerans, sürekli güç, darbe gücü, maksimum çalışma gerilimi, TCR (ppm/°C) ve derating eğrisi birlikte seçilir. P=I²R=V²/R. Shunt üzerinde V=IR; pull-up/down lojik girişini varsayılan seviyede tutar; gerilim bölücü ve bias devreleri sinyali ölçekler. Kopma, değer kayması, çatlak, lehim kusuru ve aşırı ısınma görülebilir.</p><p>İlk ölçüm enerjisiz DMM ile; düşük ohmda dört telli Kelvin, yüksek ohmda kaçak ve nem etkisi. Kart içi paralel yollar okumayı değiştirebilir. Fusible ve alev geciktirici güvenlik dirençleri sıradan dirençle eşdeğer kabul edilmez.</p><h3>Atölye uygulaması: hangi direnç arızalı?</h3><p>Enerjisi ve depolanmış enerjisi giderilmiş düşük gerilim eğitim kartında R1 ve R2'nin üzerinde 1 kΩ yazıyor. Her biri tek başına yaklaşık 1 kΩ ölçülüyor; kartta paralel bağlıysa uçlardan yaklaşık 500 Ω okunur. İkisini değiştirmek yerine bağlantıyı şemadan doğrula. Pratikte parça toleransının yanı sıra ölçüm cihazı belirsizliğini değerlendir.</p><p>Örnek TCR: 100 ppm/°C, sıcaklık farkı 50 °C; ideal doğrusal yaklaşımda değer yaklaşık %0,5 değişir. Aynı nominal direnç, aynı güç ve aynı darbe dayanımı anlamına gelmez.</p>",
+      "example": "1 kΩ ±%5 kabul aralığı 950–1050 Ω (belirlenmiş koşullarda). 12 V altında 1 kΩ’da 0,144 W; güç, sıcaklık ve gerilim limitleriyle uygun parça seçilir.",
+      "industry": "X-ray: geri besleme bölücüsü, akım shuntı, bleeder (yalnızca yetkili tasarım). Hytera: bias, pull-up/down, hassas analog ve RF uygun dirençler.",
+      "safety": "Direnç ölçmeden önce enerji izolasyonu ve depolanmış enerji kontrolü. Düşük ohm sonucunu doğrudan kısa devre kabul etme.",
+      "check": {
+        "stem": "103 baskısı standart 3 haneli direnç kodunda neyi gösterir?",
+        "options": [
+          "103 Ω",
+          "1 kΩ",
+          "10 kΩ",
+          "100 kΩ"
+        ],
+        "topic": "02.01",
+        "critical": false,
+        "id": "02.01-check"
+      },
+      "lab": "resistor",
+      "images": [],
+      "diagram": "resistor",
+      "legacy": null
+    },
+    {
+      "id": "02.02",
+      "title": "Potansiyometre ve trimpot",
+      "minutes": 30,
+      "goal": "Ayarlanabilir direnç yapısını, üç ucu ve ölçümünü açıklama.",
+      "body": "<p>Potansiyometre, direnç yolu üzerinde hareket eden orta uç (wiper) ile çıkış oranı ayarlanabilen üç uçlu elemandır. Karbon, cermet, iletken plastik veya tel sarım tipleri vardır. Trimpot daha seyrek ayar için, çoğunlukla küçük boyutlu ve tornavida yuvalıdır. Lineer ve logaritmik eğriler kullanım amacına göre ayrılır; kodların üretici tablosu kontrol edilir.</p><p>İki uç arasındaki nominal direnç sabit kalır; orta uç ile her uç arasındaki direnç konuma bağlıdır. Üç uçlu gerilim bölücüde yüksüz Vout≈αVin. İki uç kullanılıyorsa reosta davranışı görülür. Temas direnci, güç, mekanik ömür, linearite ve sıcaklık katsayısı önemlidir.</p><p>Enerjisiz ve uygun ayrılmış elemanda önce iki sabit uç arasındaki direnç, sonra orta uçla uçlar arasındaki değişim yavaşça izlenir. Ani kesintiler, açık devre ve gürültü aşınma göstergesi olabilir. Sürgünün mekanik konumu kalibre edilmiş ayara göre kaydedilmelidir.</p><h3>Üç uç kontrolü</h3><p>Devreden bağımsız ve enerjisiz 10 kΩ potansiyometrede iki sabit uç arasındaki toplam direnç yaklaşık nominaldir. Hareketli uç ile her sabit uç arasındaki değer konuma bağlıdır; ideal durumda bu iki direnç toplam dirence yakındır. Okumalar düzensiz sıçrarsa temas yüzeyi, kirlilik veya mekanik aşınma ihtimali değerlendirilir. Logaritmik potansiyometrede konum ile direnç doğrusal değildir.</p><p>Trimpotun mevcut konumunu kayıt altına al; kalibrasyon elemanını servis talimatı olmadan ayarlama. RF güç kalibrasyonu veya X-ray geri besleme ayarı sıradan ölçüm değildir.</p>",
+      "example": "10 kΩ lineer, 5 V beslemeli yüksüz potansiyometrede %30 konum yaklaşık 1,5 V verir. Yük bağlıysa bölme oranı değişebilir.",
+      "industry": "X-ray: bazı eski kontrol kartlarında kalibrasyon elemanları; yetkisiz ayar yapılmaz. Hytera: ses seviyesi veya analog kontrol tasarımları.",
+      "safety": "Kalibrasyon trimpotlarına gelişi güzel müdahale etmek cihaz kabulünü bozabilir. Sadece eğitim devresinde ayar.",
+      "check": {
+        "stem": "Potansiyometrenin orta ucunun işlevi nedir?",
+        "options": [
+          "Sigorta",
+          "Ayarlanabilir temas noktası",
+          "Toprak hattı olmak zorunda",
+          "Sabit gerilim üretmek"
+        ],
+        "topic": "02.02",
+        "critical": false,
+        "id": "02.02-check"
+      },
+      "lab": "pot",
+      "images": [],
+      "diagram": "pot",
+      "legacy": null
+    },
+    {
+      "id": "02.03",
+      "title": "NTC ve PTC termistörler",
+      "minutes": 35,
+      "goal": "Sıcaklık-direnç eğrisini, sensör ve koruma görevlerini ayırma.",
+      "body": "<p>Termistör sıcaklıkla direnci belirgin değişen pasif elemandır. NTC (negatif sıcaklık katsayısı) sıcaklık yükseldikçe azalır; PTC çalışma aralığında artar. NTC’ler sıcaklık sensörü veya uygun tipte ilk akım sınırlayıcı; PTC’ler sensör, koruma ve bazı kendini sınırlayan ısıtıcı uygulamalarında kullanılır.</p><p>NTC’nin yaygın yaklaşık beta modeli R(T)=R₀ exp[B(1/T−1/T₀)]; sıcaklıklar Kelvin, B üretici sabitidir. R25, beta, tolerans, termal zaman sabiti, maksimum güç ve akım; PTC’de geçiş bölgesi ve cihaz tipine özgü eğri incelenir. NTC akım sınırlayıcı ile ölçüm NTC’si aynı R25’e sahip olsa bile farklı görev için tasarlanmış olabilir.</p><p>Enerjisiz elemanda kontrollü, güvenli sıcaklık değişimi altında direnç ölçülür ve datasheet tablosuyla karşılaştırılır. Multimetrenin ölçüm akımı elemanı ısıtabilir; sıcaklık dengelenmesini bekle. Isıtma veya yakma yöntemiyle gelişigüzel test yapılmaz.</p><h3>Karşılaştırmalı sıcaklık ölçümü</h3><p>NTC için yalnız oda sıcaklığındaki değere bakmak yeterli değildir. Veri sayfasındaki R25, B katsayısı veya R/T tablosunu kullan. Kontrollü ve güvenli sıcaklık koşullarında termometre ile birlikte en az iki noktayı kaydet. PTC türlerinde artışın hızı ve geçiş sıcaklığı ürün ailesine göre değişir. Sıcaklığı doğrudan lehim havyasıyla vererek parçayı zorlamayın.</p><p>Örnek: aynı ortamda iki nominal 10 kΩ NTC'den biri 10,1 kΩ, diğeri 6 kΩ okunuyorsa önce devre dışı ölçüm, sıcaklık ve parça kodunu doğrula. Tek değer arıza teşhisi değildir.</p>",
+      "example": "10 kΩ, B=3950 K örneğinde 25 °C’de 10 kΩ; 50 °C’de yaklaşık 3,59 kΩ. Bu eğri yalnızca örnek bileşene aittir.",
+      "industry": "X-ray: güç ünitesinin sıcaklık izleme veya inrush sınırlaması. Hytera: batarya, PA sıcaklık algılama ve fan kontrolü.",
+      "safety": "Termal koruma bileşenini köprülemek yasaktır; sensör hatasını üreticiye göre doğrula.",
+      "check": {
+        "stem": "NTC sıcaklığı arttığında normal çalışma aralığında direnç nasıl değişir?",
+        "options": [
+          "Azalır",
+          "Artar",
+          "Sabit kalır",
+          "Her zaman açık devredir"
+        ],
+        "topic": "02.03",
+        "critical": false,
+        "id": "02.03-check"
+      },
+      "lab": "ntc",
+      "images": [],
+      "diagram": "thermistor",
+      "legacy": null
+    },
+    {
+      "id": "02.04",
+      "title": "MOV ve gerilim koruma elemanları",
+      "minutes": 35,
+      "goal": "Varistörün doğrusal olmayan V-I karakteristiğini ve test sınırlarını tanıma.",
+      "body": "<p>MOV (metal oksit varistör), genellikle çinko oksit taneciklerinden oluşan ve gerilime bağlı doğrusal olmayan direnç gösteren koruma elemanıdır. Düşük gerilimde yüksek empedans; darbe altında iletim artışı ve gerilim sınırlama görülür. Disk biçimli THT paketler yaygındır; benzer görünüşlü seramik kondansatörlerle karıştırılmamalıdır.</p><p>Datasheet’te MCOV (maksimum sürekli AC/DC gerilim), belirli test akımındaki varistör gerilimi, belirli darbe akımındaki clamping gerilimi, darbe enerjisi ve tekrarlama ömrü ayrı parametrelerdir. Sınırlama gerilimi tek bir sabit değildir; akıma ve dalga biçimine bağlıdır. Darbe yükü varistörün zaman içinde yaşlanmasına, kaçak veya kısa devreye yol açabilir.</p><p>Görsel çatlak/yanık ve enerjisiz direnç ölçümü kaba taramadır. DMM’de yüksek direnç okunması normal koruma karakteristiğini kanıtlamaz. Profesyonel V-I testleri cihaz ve elemanın uygunluğu doğrulanarak yapılır. Termal koruma, sigorta, koordinasyon ve yangın güvenliği tasarımın parçasıdır.</p><h3>Koruma elemanı test matrisi</h3><table><tr><th>Eleman</th><th>Normal görev</th><th>Enerjisiz inceleme</th></tr><tr><td>MOV</td><td>Geçici aşırı gerilim sınırlama</td><td>Görsel kusur, kaba kısa devre taraması; sınırlama gerilimi ayrı uzman testi.</td></tr><tr><td>TVS</td><td>Hızlı darbe sınırlama</td><td>Diyot modu, tek/çift yön türüne göre yorum; kırılma gerilimi DMM ile doğrulanmaz.</td></tr><tr><td>Sigorta</td><td>Aşırı akımda devreyi açma</td><td>Süreklilik; açma nedeni araştırılır.</td></tr></table><p>Bu elemanlar birbirinin yerine kullanılamaz. MOV yaşlanması DMM ile her zaman bulunamaz; yüksek enerjili darbe testi eğitim tezgâhında yapılmaz.</p>",
+      "example": "Nominal varistör gerilimi ile sürekli çalışma gerilimi aynı parametre değildir. Uygun muadil için parça numarası ve tüm darbe şartlarını karşılaştır.",
+      "industry": "X-ray güç girişi ve telsiz röle güç kaynağının aşırı gerilim koruması. Her model aynı MOV kullanmaz.",
+      "safety": "Şebeke MOV’u üzerindeki yüksek gerilim karakteristik testi temel ders kapsamında uygulanmaz. Koruma elemanını söküp devreyi korumasız çalıştırma.",
+      "check": {
+        "stem": "Multimetrede MOV yüksek direnç gösteriyorsa ne söylenebilir?",
+        "options": [
+          "Darbe dayanımı kesinlikle normaldir",
+          "Sınırlama gerilimi kesinlikle doğru",
+          "Kaba kısa devre görülmemiş olabilir; karakteristik doğrulanmamıştır",
+          "Bütün güç kartı sağlamdır"
+        ],
+        "topic": "02.04",
+        "critical": false,
+        "id": "02.04-check"
+      },
+      "lab": "mov",
+      "images": [],
+      "diagram": "mov",
+      "legacy": null
+    },
+    {
+      "id": "02.05",
+      "title": "Kondansatör: yapı ve karakteristikler",
+      "minutes": 55,
+      "goal": "Kondansatör çeşitleri, nominal değer, polarite ve eşdeğer devreyi tanıma.",
+      "body": "<p>1740’larda Leiden şişesi elektrik yükü depolamanın erken örneklerindendir. Kondansatör iki iletken elektrot ve bunları ayıran dielektrikten oluşur. Q=CV, I=C·dV/dt, enerji E=½CV². İdeal kondansatör sabit DC kararlı durumda akım çekmez; gerilim ani değişemez. AC’de XC=1/(2πfC).</p><table><tr><th>Tip</th><th>Özellik / kullanım</th></tr><tr><td>Alüminyum elektrolitik</td><td>Yüksek C; çoğunlukla polar; filtre ve enerji depolama</td></tr><tr><td>Polimer elektrolitik</td><td>Düşük ESR seçenekleri; datasheet ripple, kaçak ve gerilim</td></tr><tr><td>Tantal</td><td>Polar; ters gerilim ve darbe hassasiyeti; işaret üreticiye göre</td></tr><tr><td>MLCC seramik</td><td>Küçük SMD; C0G/NP0 kararlı, X7R/X5R DC bias ve sıcaklık etkili</td></tr><tr><td>Film</td><td>Darbe, AC ve zamanlama; uygun dielektrik ve görev</td></tr><tr><td>Motor kondansatörü</td><td>Start/run sınıfı ve VAC değeri belirleyicidir</td></tr><tr><td>X/Y güvenlik</td><td>Şebeke EMI görevine özgü onay ve sınıf gerekir</td></tr></table><p>Gerçek eşdeğer devre C, ESR (eşdeğer seri direnç), ESL (parazitik seri endüktans) ve kaçak direnci içerir. ESR ripple akımından ısı üretir: yaklaşık P=Irms²·ESR. Kapasite toleransı, VDC/VAC, sıcaklık, ripple akımı, ESR/impedans, ömür, boyut ve bağlantı birlikte seçilir. 104 kodu = 100 nF (10×10⁴ pF); 473 = 47 nF. Gerçek üst işaretler üretici dokümanıyla doğrulanır.</p><h3>Etiket ve veri sayfası okuma</h3><p>100 µF / 25 V etiketi nominal kapasite ve anma gerilimini bildirir. Tolerans, sıcaklık, ömür ve izin verilen ripple akımını ayrıca veri sayfasından bul. Gerilim etiketi ölçüm cihazında uygulanacak test gerilimi değildir. Polarize elektroliti ters bağlantıdan koru. MLCC için dielektrik sınıfı, sıcaklık ve çalışma DC gerilimi etkin kapasiteyi etkileyebilir.</p><p>Örnek: 100 µF ile 22 µF değerlerini paralel bağladığında ideal toplam 122 µF olur. Seri iki eşit 100 µF kondansatörün ideal eşdeğeri 50 µF'tur; gerçek seri bağlantıda gerilim paylaşımı kendiliğinden eşit kabul edilemez.</p>",
+      "example": "100 µF, 12 V örneğinde Q=0,0012 C ve E=0,0072 J. 1 A RMS ripple, ESR=0,1 Ω ise yaklaşık 0,1 W ısı kaybı.",
+      "industry": "X-ray: DC bara, filtre, snubber, analog besleme. Hytera: decoupling, RF ayar/kuplaj ve batarya filtreleri.",
+      "safety": "Polariteyi ve çalışma gerilimini doğrula. Yüklü kondansatörü kısa devre ederek boşaltma; onaylı yöntem ve gerilim doğrulaması gerekir. X/Y tipi yalnız aynı uygun güvenlik sınıfıyla değiştirilir.",
+      "check": {
+        "stem": "104 baskısı standart 3 haneli kapasite kodunda kaçtır?",
+        "options": [
+          "104 µF",
+          "10 nF",
+          "1 µF",
+          "100 nF"
+        ],
+        "topic": "02.05",
+        "critical": false,
+        "id": "02.05-check"
+      },
+      "lab": "cap",
+      "images": [],
+      "diagram": "capacitor",
+      "legacy": null
+    },
+    {
+      "id": "02.05-B",
+      "title": "Laboratuvar: kondansatör sağlamlık testleri",
+      "minutes": 55,
+      "goal": "DMM, ESR, LCR, kaçak ve analog imza ölçümünü seçme; sınırlarını yorumlama.",
+      "body": "<p>Tek bir ölçüm kondansatörün tüm hata türlerini kapsamaz. Görsel şişme, sızıntı, çatlak, korozyon ve elektrolit kaybı; elektriksel olarak kapasite azalması, ESR artışı, kaçak artışı, kısa devre/açık devre ve gerilim altında bozulma görülebilir. MLCC mekanik çatlağı görünmez olabilir.</p><h3>Test yöntemi</h3><table><tr><th>Cihaz</th><th>İşlev ve uygulama</th><th>Sınır</th></tr><tr><td>DMM ohm</td><td>Enerjisiz, doğrulanmış deşarj edilmiş elemanda kaba kısa/açık taraması</td><td>Şarj davranışı C ve kaçak için kesin test değildir</td></tr><tr><td>DMM C</td><td>Devreden ayrılmış elemanda nominal C karşılaştırması</td><td>ESR, yüksek gerilim izolasyonu ayrı</td></tr><tr><td>ESR metre</td><td>Uygun düşük test sinyali ile ESR; cihazın açık/kısa kompanzasyonu</td><td>Paralel yollar ESR’yi düşürebilir; frekans/sıcaklık şartı</td></tr><tr><td>LCR</td><td>C, ESR, D, Q, |Z|; frekans seçimi, Cs/Cp model, fixture kompanzasyonu</td><td>DC bias ve test seviyesi sonucu değiştirir</td></tr><tr><td>Kaçak testi</td><td>Uygun cihaz ve OEM sınırında kontrollü düşük gerilim eğitim elemanı; akım-zaman karakteristiği</td><td>Yüksek gerilim ve Hipot yalnız yetkin test altyapısıyla</td></tr><tr><td>Huntron/ABI ASA</td><td>Normal besleme kapalı, güvenli test seviyesiyle V-I imza karşılaştırması</td><td>Paralel yollar, ölçüm frekansı; imza sapması tek başına kusur kanıtı değildir</td></tr></table><p>Ölçüm planı: elemanı tanımla, üretici değerlerini bul, normal enerjiyi ve depolanmış enerjiyi giderip doğrula, görsel inceleme, C/ESR/LCR karşılaştırması, gerektiğinde devreden ayrılmış test, güvenli kabul raporu. ESR için evrensel ohm sınırı yoktur; aynı seri, frekans, sıcaklık ve kapasite ile karşılaştır.</p><p>Osiloskopla düşük gerilim eğitim beslemesinde ripple karşılaştırılabilir. Bant genişliği, prob bağlantısı, yük koşulu ve referans önemlidir. Ripple artışı kondansatör yanında regülatör, yük veya anahtarlama kusurundan da kaynaklanabilir.</p><h3>Ölçüm istasyonu ve örnek kayıt</h3><p>Önce cihazın kullanım kılavuzunu ve enerjisiz eğitim elemanının bilgilerini doğrula. Ölçüm fikstürünü açık/kısa kompanzasyonla hazırla; uygun olduğunda üreticinin yük kompanzasyonu yöntemini kullan. Referans ile şüpheli örneği aynı C modeli (Cs/Cp), frekans, test sinyali ve sıcaklıkta ölç. Polimer elektrolitlerde 120 Hz kapasite/kayıp ve 100 kHz ESR gibi farklı koşullar kullanılması bir yöntem örneğidir; gerçek değerleri bileşen seri belgesi belirler.</p><table><tr><th>Örnek</th><th>C (µF)</th><th>ESR (Ω)</th><th>Karar</th></tr><tr><td>Referans</td><td>98</td><td>0,08</td><td>Ölçüm koşulları ile kaydet</td></tr><tr><td>A</td><td>96</td><td>2,40</td><td>Kapasite yakın; kayıp belirgin farklı</td></tr><tr><td>B</td><td>49</td><td>0,10</td><td>Kapasite ciddi sapıyor; ESR tek başına yeterli değil</td></tr></table><p>Örnekler kurgusaldır, ürün kabul limiti değildir. Seri C–ESR yaklaşımında Xc=1/(2πfC), |Z|=√(ESR²+Xc²), D≈ESR/Xc. Eğitim simülasyonunda ESL ve kaçak etkileri ihmal edilir; öz rezonans yakınında bu basit model kullanılmaz.</p>",
+      "example": "Örnek: C referans 98 µF, şüpheli 96 µF; ESR 0,08 Ω → 2,40 Ω. C yakın fakat ESR yaklaşık 30 kat. Aynı koşullar ve gerçek parça limitiyle doğrula; sonuç eğitim verisidir.",
+      "industry": "X-ray PSU ve telsiz röle beslemesinde güç dalgalanması, ısıl sorun veya yeniden başlama gibi belirtiler için güvenli karşılaştırma.",
+      "safety": "ESR/LCR cihazı canlı devreye uygulanmaz. Megohmmetreyi komple elektronik karta bağlama. Yüksek gerilimde kontrollü deşarj ve izolasyon prosedürü ayrı eğitimdir.",
+      "check": {
+        "stem": "Kapasite normal ama ESR üretici sınırının üzerinde. Karar nedir?",
+        "options": [
+          "Kondansatör kesin sağlam",
+          "Seri kayıp artmış; kabul kriterini karşılamıyor",
+          "Gerilim dayanımı artmış",
+          "Mutlaka açık devredir"
+        ],
+        "topic": "02.05-B",
+        "critical": false,
+        "id": "02.05-B-check"
+      },
+      "lab": "esr",
+      "images": [],
+      "diagram": "esr",
+      "legacy": null
+    },
+    {
+      "id": "02.06",
+      "title": "Bobin: endüktans ve manyetik enerji",
+      "minutes": 50,
+      "goal": "Endüktans, çekirdek, doyum, DCR ve Q özelliklerini açıklama.",
+      "body": "<p>Faraday ve Joseph Henry’nin indüksiyon çalışmaları bobin ve endüktansın fiziksel temelini oluşturdu. Bobin, sargı akımının oluşturduğu manyetik alanda enerji depolar. V=L·dI/dt, E=½LI², XL=2πfL. İdeal bobin akımı aniden değişmez; sabit DC akımda kararlı ideal gerilim düşümü sıfırdır. Gerçekte DCR ve kayıplar vardır.</p><p>Hava nüveli, ferrit, demir tozu, toroid, shielded ve SMD güç bobinleri; ferrit boncuk ve ortak mod şokları farklı görevlerde kullanılır. Endüktans L (H/µH), DCR, Isat (indüktans düşümü kriterine göre doyum akımı), Irms/ısıl akım, Q, SRF ve tolerans önemli özelliklerdir. Bunlar farklı test koşullarında belirtilir.</p><p>Doyumla artımlı endüktans düşebilir ve akım eğimi artabilir. DC bias altında L değişimi ferrit ve metal nüve türüne göre değişir; büyük fiziksel boy tek başına daha yüksek güç anlamına gelmez. 4R7 üst işareti çoğu güç bobininde 4,7 µH olabilir, ancak üretici şartı gerekir. Sembol L ve referans L/FB.</p><h3>DCR, L ve doyum neden farklıdır?</h3><p>DCR sargı telinin DC direnci, L manyetik enerji depolama özelliğidir. Nominal 100 µH bobin DMM'de 0,2 Ω okuyabilir; bu tek başına kısa devre anlamına gelmez. LCR ile aynı frekans ve test seviyesinde endüktansı ölç; gerekirse üreticinin DC bias eğrisi ile karşılaştır. Akım arttığında manyetik nüve doyuma yaklaşabilir ve etkin L azalabilir. Isınma nedeniyle akım ve nominal doyum akımı ayrı kriterlerdir.</p>",
+      "example": "47 µH bobinde 2 A akım için ideal depolanan enerji 94 µJ. 100 µH ve 10 kHz için XL≈6,28 Ω.",
+      "industry": "X-ray ve Hytera güç kartında LC filtreleri, buck dönüştürücü; RF kartında yüksek Q ve frekans karakteristiği.",
+      "safety": "Bobin akımı kesilirken gerilim darbesi oluşabilir; uygun koruma elemanı tasarım gereğidir. Enerjili bobine DMM ohm bağlama.",
+      "check": {
+        "stem": "Frekans iki katına çıkarsa sabit L için ideal XL ne olur?",
+        "options": [
+          "Yarıya iner",
+          "İki katına çıkar",
+          "Dört katına çıkar",
+          "Değişmez"
+        ],
+        "topic": "02.06",
+        "critical": false,
+        "id": "02.06-check"
+      },
+      "lab": "inductor",
+      "images": [],
+      "diagram": "inductor",
+      "legacy": null
+    },
+    {
+      "id": "02.06-B",
+      "title": "Laboratuvar: bobin sağlamlık testleri",
+      "minutes": 55,
+      "goal": "DCR, Kelvin, LCR, Q, Ring, DC bias ve surge metodunu ayırt etme.",
+      "body": "<p>Bobin hata türleri: sargı kopukluğu, tur kısa devresi, nüve çatlağı, doyum özelliğinde değişim, aşırı ısınma ve lehim bağlantısı. DCR düşükse normal olabilir; birkaç turun kısa devresi DMM’de görünmeyebilir.</p><table><tr><th>Yöntem</th><th>Ölçülen büyüklük</th><th>Yorum</th></tr><tr><td>DMM/DCR</td><td>DC sargı direnci</td><td>Kopukluk ve kötü bağlantı taraması</td></tr><tr><td>Kelvin</td><td>4 telli düşük direnç</td><td>Prob/kablo etkisini azaltır</td></tr><tr><td>LCR</td><td>L, Q, D, |Z|, faz</td><td>Frekans, seviye, Ls/Lp ve kompanzasyon kaydedilir</td></tr><tr><td>Ring Tester</td><td>Darbeyle tetiklenen sönümlü salınım</td><td>Tur kısa devresi veya kayıp değişimi şüphesi; evrensel LED sayısı yok</td></tr><tr><td>DC bias analizi</td><td>L’nin DC akımla değişimi</td><td>Doyum ve çalışma akımı karakteristiği; uygun analizör/fixture</td></tr><tr><td>Surge/impulse</td><td>Sargı darbe cevabı</td><td>Yetkin laboratuvar ve OEM test parametresi gerekir</td></tr></table><p>Bakır sargı direnci sıcaklıkla değişir. Sağlam örnekle aynı sıcaklıkta ve fixture ile karşılaştır. LCR ölçümünde açık/kısa kompanzasyonu yapılır; diğer bileşenlerin paralel etkisi değerlendirilir. Ring testinde kısa devre olmuş bir sarım, enerji kaybını artırıp salınımı daha hızlı söndürebilir; devrenin kendisi de bunu yapabilir.</p><h3>Arızayı ayırt et</h3><table><tr><th>Belirti</th><th>Olası açıklama</th><th>Sonraki kontrol</th></tr><tr><td>DCR açık</td><td>Kesik tel veya bağlantı</td><td>Lehim ve devre dışı DCR</td></tr><tr><td>DCR yakın, L düşük</td><td>Kısa sarım, nüve veya ölçüm şartı</td><td>Aynı şartta L/Q, referans ve ring</td></tr><tr><td>Ring hızlı sönüyor</td><td>Kaybı artıran etken</td><td>Paralel yollar, nüve, referans koşulları</td></tr></table><p>Ring testi sinyalin sönümlenmesini gösterir; kısa sarımı tek başına kesinleştirmez. Farklı tasarımlar farklı sönüm davranışı gösterir. Ring sayılarına evrensel kabul limiti atamayın.</p>",
+      "example": "Örnek: referans 47,2 µH ve 0,12 Ω, şüpheli 19,1 µH ve 0,12 Ω. DCR aynı; L değişimi şüpheli. Tek teste göre hüküm verme; nüve ve paralel yolları kontrol et.",
+      "industry": "SMPS güç bobini, EMI filtreleri ve telsiz RF bobininde uygun tip, frekans ve referansa göre ölçüm.",
+      "safety": "Surge testi ve DC bias akım kaynakları temel ölçüm eğitiminin dışında; uygun cihaz, sınırlar ve yetki gerekir.",
+      "check": {
+        "stem": "Bobin DCR normal ama L ciddi düşük; ne yapılmalıdır?",
+        "options": [
+          "Kesin sağlam kabul",
+          "İleri testle nedeni araştır",
+          "Tüm kartı hemen değiştir",
+          "Her durumda kısa devre kesin"
+        ],
+        "topic": "02.06-B",
+        "critical": false,
+        "id": "02.06-B-check"
+      },
+      "lab": "ring",
+      "images": [],
+      "diagram": "ring",
+      "legacy": null
+    },
+    {
+      "id": "02.07",
+      "title": "Ferrit, şok bobini ve EMI filtresi",
+      "minutes": 40,
+      "goal": "Ferrit ve bobin farkını, ortak/farklı mod filtreleme görevlerini açıklama.",
+      "body": "<p>Ferrit, demir oksit esaslı manyetik seramik malzemedir; yüksek elektriksel özdirenci yüksek frekanstaki girdap akımı kayıplarını azaltabilir. Güç ferriti ve EMI bastırma malzemesi farklı frekans/akım için optimize edilir. Ferrit boncuk bir frekansta Z=R+jX empedansı gösterir; uygun bölgede RF gürültüsünü kayıp olarak sönümler. DC’de düşük DCR olabilir.</p><h3>Ortak ve farklı mod</h3><p>Diferansiyel modda gidiş ve dönüş akımları ters yöndedir; ortak modda parazit akımları ortak referansa doğru aynı yönlüdür. Ortak mod şokunda yararlı diferansiyel akımların akıları birbirini büyük ölçüde götürür, ortak mod akısı toplanır. Nüve, kaçak endüktans ve parazitik kapasite performansı belirler.</p><p>EMI giriş filtresinde uygun X/Y güvenlik kondansatörleri, ortak mod şokları ve diğer elemanlar bulunabilir. Ferrit datasheet’inde örneğin 600 Ω @100 MHz, DCR ve nominal akım birlikte okunur. Bu değer DC direnci değildir. DC bias altında empedans düşebilir; frekans eğrisi, işaretli akım ve sıcaklık kontrol edilir. dB gerilim oranı 20log₁₀(Vout/Vin) (aynı referans koşullarında).</p><h3>RF ve EMI uygulaması</h3><p>Ferrit boncuğun etiketindeki empedans belirli frekansta verilir; DC direnciyle aynı kavram değildir. Örneğin üretici 100 MHz'de 600 Ω empedans bildiriyorsa DMM'de düşük DC direnç görülmesi normal olabilir. Ortak mod bobini iki veya daha çok hat için ortak mod gürültüyü azaltır; diferansiyel sinyal davranışı farklıdır. Muadil seçerken empedans-frekans eğrisi, akım, DCR ve paket boyutunu eşleştir.</p>",
+      "example": "1 V istenmeyen sinyal 0,1 V’a düşerse gerilim oranı −20 dB’dir. Ferrit empedansı ölçüm frekansı belirtilmeden anlamlı değildir.",
+      "industry": "X-ray: güç beslemesi/kablo parazitleri ve hassas dedektör. Hytera: RF ve sayısal gürültü ayırımı; ferrit ve RF uyum indüktörü aynı görev değildir.",
+      "safety": "Şebeke EMI filtresindeki güvenlik kapasitörleri ve toprak/izolasyon yolları değiştirilmez. EMC kabulü ayrı testtir.",
+      "check": {
+        "stem": "Ferrit üzerinde 600 Ω @100 MHz neyi tanımlar?",
+        "options": [
+          "100 MHz’de belirtilen empedansı",
+          "DC direncini",
+          "Gerilim dayanımını",
+          "Kapalı durum akımını"
+        ],
+        "topic": "02.07",
+        "critical": false,
+        "id": "02.07-check"
+      },
+      "lab": "ferrite",
+      "images": [],
+      "diagram": "ferrite",
+      "legacy": null
+    },
+    {
+      "id": "02.08",
+      "title": "Transformatörler: çalışma ve tipler",
+      "minutes": 55,
+      "goal": "Sarım oranı, VA, nüve, kayıp, izolasyon ve SMPS transformatörlerini ayırt etme.",
+      "body": "<p>Faraday’ın 1831 halka deneyinde birbirinden yalıtılmış iki sargı kullanıldı. Primerde değişen manyetik akı sekonderde gerilim indükler. Primer, sekonder, nüve, bobbin, emaye ve izolasyon bariyerleri temel parçalardır. EI sac nüve 50/60 Hz’de, ferrit ETD/EE/planar yüksek frekansta; toroid, pulse transformer, RF balun, akım trafosu ve ototrafo özel uygulamalardadır.</p><div class=\"formula\">Vs/Vp=Ns/Np; Is/Ip=Np/Ns; S=Vrms·Irms (VA)</div><p>İdeal trafo güç üretmez. Aktif W = S·PF, verim η=Pout/Pin. Gerilim regülasyonu = (Vboş−Vnom)/Vnom×100. Sinüzoidal akıda E≈4,44 f N Ae Bmax; gerilim aynıyken f azaldığında B artar. Doyum ve akım riski vardır; bu bağıntı her PWM dalga biçimi için doğrudan geçerli değildir.</p><p>Gerçek eşdeğer devre primer/sekonder sargı direnci, mıknatıslanma endüktansı Lm, kaçak endüktans, nüve kayıp direnci, parazitik kapasiteler içerir. Dot polaritesi sargıların göreli gerilim yönünü belirtir. Orta uç (CT), iki bölümün referansıdır. Ototrafo galvanik izolasyon sağlamaz. CT akım trafosunun enerjili primeriyle sekonderini açık bırakmak tehlikeli olabilir.</p><p>Flyback’te kuplajlı endüktans/hava aralığında enerji anahtar iletiminde depolanır, kesiminde sekondere aktarılır. Forward’da esas enerji anahtar iletiminde aktarılır ve uygun reset gerekir. Eş görünüm elektriksel muadillik değildir. RF’de ideal yansıyan empedans Zin=(Np/Ns)² Zyük.</p><h3>Transformatör tiplerini karıştırma</h3><p>50 Hz şebeke trafosu, anahtarlamalı güç trafosu, darbe trafosu, akım trafosu ve flyback manyetik elemanı farklı tasarım amaçları taşır. Aynı renk veya nüve şekli uyumluluk kanıtı değildir. İdeal 2:1 sarım oranı için 12 V AC girişe 6 V AC çıkış hesabı yapılabilir; bu yalnız hesap örneği, bilinmeyen trafonun enerjilendirme talimatı değildir. Akım trafosu sekonderinin çalışma sırasında açılması tehlikelidir; gerçek ekipmanı yetkili prosedür olmadan test etme.</p>",
+      "example": "12 V AC ve 2:1 primer/sekonder → ideal 6 V. 24 V AC × 2 A = 48 VA. 12,6 V C.T. örneğinde orta uçtan her uç 6,3 V nominal RMS.",
+      "industry": "X-ray: jeneratörün HV manyetik dönüşüm basamağı ve yardımcı besleme. Hytera: röle SMPS, RF balun, darbe/izolasyon trafoları.",
+      "safety": "X-ray jeneratörüne test sinyali uygulamak veya yüksek gerilim üretmek bu dersin kapsamı değildir. Bilinmeyen sargıya gerilim uygulama.",
+      "check": {
+        "stem": "Ototransformatör için hangisi doğrudur?",
+        "options": [
+          "Galvanik izolasyon garanti",
+          "Frekansı değiştirir",
+          "Ortak sargı nedeniyle galvanik izolasyon sağlamaz",
+          "Yalnız DC ile çalışır"
+        ],
+        "topic": "02.08",
+        "critical": false,
+        "id": "02.08-check"
+      },
+      "lab": "transformer",
+      "images": [],
+      "diagram": "transformer",
+      "legacy": null
+    },
+    {
+      "id": "02.08-B",
+      "title": "Laboratuvar: transformatör sağlamlık testleri",
+      "minutes": 65,
+      "goal": "Trafo arıza türleri için uygun cihazı seçme ve karşılaştırma raporu düzenleme.",
+      "body": "<p>Transformatör sargı kopukluğu, tur kısa devresi, sargılar arası kaçak, izolasyon yaşlanması, nüve hasarı, lehim ve termal arızalar gösterebilir. DMM yalnızca bir taramadır; düşük direnç bir arıza anlamına gelmeyebilir.</p><table><tr><th>Test</th><th>İncelenen durum</th></tr><tr><td>DCR/Kelvin</td><td>Sargı sürekliliği ve düşük direnç; sıcaklık etkisi</td></tr><tr><td>LCR</td><td>Primer, sekonder L; diğer sargı bağlantı koşulları tanımlanır</td></tr><tr><td>Kaçak L</td><td>Uygun izole eğitim trafosu ve LCR fixture’ında sekonder kısa iken primer L; yalnız düşük test sinyali</td></tr><tr><td>TTR</td><td>Gerilim oranı ve faz/polarite; uygun test seti ve transformatör sınıfı</td></tr><tr><td>Ring / Q</td><td>Sönümlü salınım ve manyetik kayıp; referansla kıyas</td></tr><tr><td>ASA</td><td>V-I imza farkı, sağlam kartla aynı revizyon ve ayar</td></tr><tr><td>İzolasyon direnci</td><td>İzolasyon üzerinden DC kaçak iletimi</td></tr><tr><td>Hipot</td><td>Onaylı gerilim altında dielektrik dayanım</td></tr><tr><td>Surge / kısmi deşarj</td><td>Uygun darbe cevabı veya lokal izolasyon kusurları</td></tr></table><p>Güçlü kuplajda Np/Ns≈√(Lp/Ls) yalnız yaklaşık; TTR oranı doğru gelse de mutlak tur sayısı ve izolasyon sağlamlığı kanıtlanmaz. LCR testinde frekans, seviye, diğer sargı durumu ve fixture kompanzasyonu yazılır. Ring/ASA sonucunun paralel etkileri bağımsız ölçümle doğrulanır.</p><p>Profesyonel cihaz örnekleri: HIOKI IM3533, Voltech AT5600, Huntron Tracker, ABI BoardMaster (uygun konfigürasyon), Ring Tester. İzolasyon test cihazları elektronik devreleri bozabilir; komple karta bağlanmaz. Hipot, surge ve PD için OEM limitleri, güvenlik düzeneği, yetki ve kabul raporu şarttır.</p><h3>Birden fazla parametreyle değerlendirme</h3><p>TTR ilgili sargıların oranını değerlendirir; her iki sargıda eşit oransal tur kaybı gibi durumları tek başına ayırt edemez. Mutlak L, DCR, doğru faz/polarite, gerektiğinde kaçak endüktans ve sargılar arası izolasyon bilgileri ayrıca değerlendirilir. Güçlü kuplaj ve aynı koşul yaklaşımında Lp=400 mH, Ls=100 mH ise √(400/100)=2:1 tahmini elde edilir. Numune üzerinde diğer sargıların ölçüm durumu ve kullanılan test frekansı kayda alınır. Hipot/izolasyon testini sıradan multimetreyle yapılmış direnç ölçümü yerine koymayın; yüksek gerilim testini yalnız yetkili altyapı yapabilir.</p>",
+      "example": "Lp=400 mH, Ls=100 mH → yaklaşık Np/Ns=2. Referans primer DCR 1,21 Ω ve L 2,40 mH; şüpheli 1,20 Ω ve 0,85 mH. DCR yakın, endüktans farklı; daha ileri inceleme gerekir.",
+      "industry": "Atölyede her model/revizyon için sağlam kart imza kütüphanesi, test parametreleri ve bakım geçmişi oluştur. HV modüller ayrı yetkiyle sınıflandırılır.",
+      "safety": "Bilinmeyen trafoya şebeke veya laboratuvar kaynağı bağlama. Yüksek gerilim izolasyon ve radyasyon testlerinin prosedürleri burada verilmez.",
+      "check": {
+        "stem": "Sarım oranı normal olan bir trafoda hangi sonuç kesindir?",
+        "options": [
+          "Tüm izolasyon kusurları yok",
+          "Yalnız uygun koşulda oran kriteri sağlanmış olabilir",
+          "Her sargı mutlak tur sayısı doğru",
+          "Isınma yok"
+        ],
+        "topic": "02.08-B",
+        "critical": false,
+        "id": "02.08-B-check"
+      },
+      "lab": "ttr",
+      "images": [],
+      "diagram": "asa",
+      "legacy": null
+    },
+    {
+      "id": "02.09",
+      "title": "RC, RL ve RLC devreleri",
+      "minutes": 45,
+      "goal": "Zaman sabiti, şarj-deşarj ve seri RLC empedans hesabı.",
+      "body": "<p>RC devresinde direnç ve kondansatör, RL devresinde direnç ve bobin, RLC devresinde üçü bir arada bulunur. Kondansatör gerilimi, bobin akımı ideal modelde aniden değişmez.</p><div class=\"formula\">τRC=RC; τRL=L/R</div><p>İdeal DC basamak altında RC şarjı Vc=V(1−e^(−t/RC)), başlangıç V0 olan deşarj Vc=V0e^(−t/RC). Bir τ sonunda şarj %63,2; deşarj %36,8. Beş τ sonunda yaklaşık %99,3 veya %0,67; gerçek güvenli deşarj doğrulaması değildir.</p><p>RL akım yükselişi I(t)=(V/R)(1−e^(−tR/L)); akım azalması uygun kapalı dirençli yol varsayımında I0e^(−tR/L). Seri RLC’de |Z|=√(R²+(XL−XC)²). R enerji kaybı ve sönümleme; L/C enerji değişimi için etkili. Faz açısı φ=atan((XL−XC)/R). RLC geçici cevabında yetersiz, kritik ve aşırı sönüm durumları olabilir.</p><h3>Sayısal zaman sabiti</h3><p>10 kΩ ve 100 µF ideal RC devresinde τ=RC=1 s. Sabit kaynak ile şarjda bir zaman sabiti sonunda son değerin yaklaşık %63,2'sine ulaşılır; deşarjda başlangıç değerinin %36,8'i kalır. Beş zaman sabiti sonunda deşarjın ideal modelde yaklaşık %0,67'si kalır. Bu matematiksel model gerçek güç devresinin güvenli olduğunu kanıtlamaz; depolanmış enerji ayrıca doğrulanır.</p>",
+      "example": "10 kΩ ve 100 µF: τ=1 s. 100 mH ve 10 Ω: τ=10 ms. 12 V ideal kaynakta RC t=1 s için 7,59 V.",
+      "industry": "X-ray ve telsiz: reset zamanlaması, analog sinyal işleme, röle bobini geçici rejimi, filtre ve snubber.",
+      "safety": "Gerçek yüksek enerjili kondansatörün gerilimi yalnız 5τ tahminiyle güvenli kabul edilmez; ölçerek doğrulama ve onaylı prosedür gerekir.",
+      "check": {
+        "stem": "10 kΩ ve 100 µF devresinin zaman sabiti nedir?",
+        "options": [
+          "0,01 s",
+          "0,1 s",
+          "1 s",
+          "10 s"
+        ],
+        "topic": "02.09",
+        "critical": false,
+        "id": "02.09-check"
+      },
+      "lab": "rc",
+      "images": [],
+      "diagram": "rc",
+      "legacy": null
+    },
+    {
+      "id": "02.10",
+      "title": "Rezonans ve filtreler",
+      "minutes": 50,
+      "goal": "LC rezonansı, RC kesim frekansı, Bode eğrisi, filtre çeşitleri ve snubber görevini açıklama.",
+      "body": "<div class=\"formula\">f₀=1/(2π√LC); fc=1/(2πRC)</div><p>İdeal seri RLC’de rezonans frekansında reaktanslar eşittir, Z minimum ve sabit kaynak geriliminde akım maksimum. İdeal paralel LC’de rezonans empedansı maksimum. Seri modelde Q=ω₀L/R; R büyüdükçe akım tepesinin seçiciliği azalır. Gerçek rezonans parasitikler ve yük tarafından değişebilir.</p><p>Alçak geçiren (LPF), yüksek geçiren (HPF), bant geçiren ve bant durduran filtreler frekans spektrumunda farklı bölgeleri seçer. Birinci dereceden yüksüz RC LPF'de genlik |H|=1/√(1+(f/fc)²); fc’de −3,01 dB ve yaklaşık 0,707 genlik oranı. Yüksüz HPF’de kondansatör seri, direnç çıkışa paraleldir. LC filtrede sönümleme ve yük önemlidir; rezonans yükselmesi oluşabilir.</p><p>FRA/Bode ölçümü fonksiyon jeneratörü ve osiloskop ile düşük gerilim eğitim filtresinde farklı frekanslarda giriş/çıkış genliği/fazı karşılaştırır. RC/RCD snubber anahtarlama salınım ve gerilim zorlanmasını sınırlamaya yardımcı olur. Prob toprak ucu endüktansı sahte ringing oluşturabilir. Kristal osilatörün piezoelektrik rezonansı bir RLC eşdeğeriyle gösterilebilir; X-ray sintilatörü farklı bir kristal işlevine sahiptir.</p><h3>Filtreyi ölçümle ilişkilendir</h3><p>İdeal birinci dereceden RC alçak geçiren filtrede R=1 kΩ ve C=100 nF için fc=1/(2πRC)≈1,59 kHz. Kesim noktasında genlik oranı yaklaşık 0,707'dir. RLC devresinde ideal f0=1/(2π√LC) bağıntısı kullanılır; sönüm, Q, yükleme ve parazitikler gerçek tepkiyi değiştirir. Güvenli düşük gerilim eğitim devresinde giriş/çıkış genliği ve frekansı birlikte kaydet; tek frekanstaki görüntüyü bütün filtre davranışı kabul etme.</p>",
+      "example": "L=100 µH, C=100 nF → f₀≈50,33 kHz. R=1 kΩ, C=100 nF → fc≈1,592 kHz.",
+      "industry": "X-ray analog giriş filtresi, güç kaynağı rezonansı; Hytera RF seçici filtreler, harmonik bastırma ve kristal referansı.",
+      "safety": "Şebeke/HV snubber devrelerinin parça seçimi ve ölçümü OEM prosedürüne göre yapılır. Bu simülasyon güvenli düşük gerilim eğitim modelidir.",
+      "check": {
+        "stem": "Birinci dereceden RC LPF kesim frekansında genlik zayıflaması yaklaşık kaç dB?",
+        "options": [
+          "−3 dB",
+          "−20 dB",
+          "0 dB",
+          "−40 dB"
+        ],
+        "topic": "02.10",
+        "critical": false,
+        "id": "02.10-check"
+      },
+      "lab": "filter",
+      "images": [],
+      "diagram": "filters",
+      "legacy": null
+    },
+    {
+      "id": "02.11",
+      "title": "Kart üzerinde ölçme ve karşılaştırma",
+      "minutes": 50,
+      "goal": "Test noktalarını, referans kodlarını, cihaz seçim kriterlerini ve karşılaştırmalı ölçüm sürecini kullanma.",
+      "body": "<p>PCB üzerindeki R direnç, C kondansatör, L bobin, FB ferrit, T/TR trafo, TH/RT termistör, MOV/ZNR varistör, F sigorta, TP test noktası, Q transistör, U/IC entegre, Y/X kristal referansı olabilir. Üreticiye göre değişir; BOM ve şema ile doğrula.</p><h3>Devre içi ve devre dışı</h3><p>Kart üzerinde paralel yollar, yarı iletken birleşimleri ve bağlı kondansatörler sonucu etkileyebilir. İki 100 Ω paralel direnç birlikte 50 Ω verir; tek direncin 50 Ω olduğu anlamına gelmez. Gerekirse uygun eğitim ESD/söküm prosedürüyle elemanı bağımsız değerlendir.</p><p>Ölçüm sırası: belirtileri kaydet → güvenli enerji izolasyonu → kart revizyonu/şema → görsel ve ohmik tarama → ESR/LCR/ASA gibi seçili yöntem → bağımsız doğrulama → yetkili fonksiyon testi → rapor. ASA: yatay V, dikey I; açık devre yatay çizgi, kısa devre dikey, direnç eğik çizgi, ideal reaktif eleman eliptik imza. Aynı ölçüm frekansı, test gerilimi, kaynak direnci ve referans noktası gerekir. DMM ve LCR ölçüm doğruluğu, fixture, kalibrasyon, sıcaklık ve tolerans kaydedilir.</p><h3>Analog imza analizi (ASA) mantığı</h3><p>V-I grafiğinde yatay ekseni gerilim, dikey ekseni akım kabul eden ideal gösterimde direnç doğrusal eğim, ideal kapasite ve endüktans faz farkı nedeniyle elips biçimi oluşturur. Kısa devre sınırı dikey, açık devre sınırı yatay görünür; gerçek cihazın eksen yönü, aralık ve prob bağlantısı kullanım kılavuzundan doğrulanır. Paralel yollar ve yarı iletkenler imzayı birlikte şekillendirir.</p><p>Enerjisiz, depolanmış enerjisi doğrulanmış kartlar; aynı parça revizyonu, ölçüm noktası, prob referansı, frekans ve test aralığı ile karşılaştırılır. Sapmayı kaydet, devreden ayrılmış ölçümle doğrula. İmza karşılaştırması arızalı elemanı tek başına kesinleştirmez.</p>",
+      "example": "Referans: C25=98 µF/ESR 0,08 Ω; şüpheli 96 µF/2,40 Ω. Aynı koşullarda belirgin sapma; bağımsız test ve gerçek limit ile karar.",
+      "industry": "Güvenlik ve haberleşme atölyelerinin ortak referans kütüphanesi: kart modeli, revizyon, TP, cihaz/seri/kalibrasyon, ölçüm ayarı, fotoğraf, değer, sonuç.",
+      "safety": "Ölçüm kategorisi, test sinyali ve normal enerjinin kapalı olması doğrulanır. İmza analizinin canlı kartın fonksiyon testinin yerini tutmadığını bil.",
+      "check": {
+        "stem": "Kart üzerindeki 100 Ω direncin paralelinde 100 Ω varsa ölçülen toplam nedir?",
+        "options": [
+          "100 Ω",
+          "200 Ω",
+          "50 Ω",
+          "0 Ω"
+        ],
+        "topic": "02.11",
+        "critical": false,
+        "id": "02.11-check"
+      },
+      "lab": "parallel",
+      "images": [],
+      "diagram": "asa",
+      "legacy": null
+    },
+    {
+      "id": "02.12",
+      "title": "Endüstriyel kartlar ve arıza senaryoları",
+      "minutes": 60,
+      "goal": "X-ray ve Hytera kart bloklarına pasif bileşen bilgisi uygulama; muadil ve kayıt kararını açıklama.",
+      "body": "<h3>X-ray güç ve kontrol kartları</h3><p>Giriş koruma (F/MOV/NTC), EMI şoku ve güvenlik kondansatörleri, enerji depolayan DC bara, anahtarlama çevresi, manyetik dönüşüm, çıkış filtreleri ve geri besleme bölümleri yaygın işlevsel bloklardır. Jeneratör mimarileri model bazında farklıdır. Yüksek gerilim dönüşüm ve tüp testleri ayrı yetkilendirme kapsamındadır.</p><h3>Dedektör kartları</h3><p>Sintilatör kristali X-ışınını soğurup ışık üretir; fotodiyot ışığı elektrik sinyaline dönüştürür; yükseltme, ADC ve DAS veriyi işler. CsI(Tl), GOS ve CdWO₄ örnek sintilatör malzemeleridir (tasarımına göre). Düşük gürültülü besleme, RC filtreler, hassas dirençler ve decoupling analog ölçümü destekler. Kuvars osilatör piezoelektrik frekans referansıdır, sintilatör değildir.</p><h3>Hytera telsiz ve röle</h3><p>Giriş koruması, DC-DC, RF LC uyumu, alıcı/verici filtreleme, PA bias, ses ve işlemci beslemesi gibi bloklarda pasif elemanlar bulunur. RF parçada sadece nominal µH/pF değeri yeterli değildir; Q, SRF, ESR/ESL, dielektrik, geometri ve frekans aralığı birlikte önemlidir.</p><h3>Arıza hipotezi ve muadil</h3><p>Belirti: cihaz yeniden başlıyor. Hipotez: besleme düşümü, yük, regülatör veya kondansatör. Ölçüm: üreticiye uygun düşük riskli test ve sağlam örnek kıyası. Belirti: görüntü kanalı bozuk. Hipotez: sensör, analog zincir, besleme veya veri bağlantısı; tek gözlemle parça seçme. Muadil: nominal değer + tolerans + güç/gerilim + sıcaklık + frekans + mekanik/izolasyon/güvenlik sınıfı + OEM onayı. Kalite kontrol ve izlenebilirlik sonra yapılır.</p><h3>Arıza kayıt şablonu</h3><p>Her vakada kart kodu/revizyonu, eleman referansı (örneğin C17), belirti, enerji izolasyon doğrulaması, kullanılan cihaz ve ayar/kalibrasyon, ölçüm koşulları, referans sonucu, şüpheli sonuç, belirsizlik, sonraki karar ve imza kaydedilir. Kararı üç grupta ver: normal ölçüm (yalnız ölçülen parametre), şüpheli/ileri inceleme, onaylı limit dışı. Veriler üreticiye ait değilse parça değiştirme onayı değildir.</p><p>Hytera telsiz RF kartlarında ESD koruması ve doğru empedans/komponent tipi kritik; X-ray’de yüksek gerilim ve radyasyonla ilgili güvenlik, kilitlemeler ve kabul işlemleri uzman yetki modülüne bırakılır. Gerçek cihazda güvenlik devrelerini devre dışı bırakmak eğitim kapsamına girmez.</p>",
+      "example": "Bir örnek kartın 5 V beslemesi normal ortalama, ripple yüksek: ESR artışı olasıdır, ancak kaynak ve yük de araştırılmalıdır. Referans ölçüm ve test şartlarını yaz.",
+      "industry": "İki branşın ortak yaklaşımı: arızayı devre bölgesi, bileşen karakteristiği ve test yöntemiyle ilişkilendirme. Model verileri üretici dokümanı geldikten sonra eklenir.",
+      "safety": "Teorik modül tamamlamak şebeke, X-ray emisyonu, HV veya RF güç testi yetkisi vermez. Interlock ve koruyucu donanım devre dışı bırakılmaz.",
+      "check": {
+        "stem": "Aynı kapasiteyi taşıyan iki RF kondansatör neden her zaman muadil değildir?",
+        "options": [
+          "Q, ESR/ESL, dielektrik ve frekans karakteristiği farklı olabilir",
+          "Değer eşitse her zaman aynı",
+          "Yalnız rengi farklıdır",
+          "Kapasite ölçümü RF’yi tamamen doğrular"
+        ],
+        "topic": "02.12",
+        "critical": false,
+        "id": "02.12-check"
+      },
+      "lab": "case",
+      "images": [],
+      "diagram": "board",
+      "legacy": null
+    }
+  ],
+  "pre": [
+    {
+      "stem": "Direnç birimi nedir?",
+      "options": [
+        "Farad",
+        "Ohm",
+        "Henry",
+        "Tesla"
+      ],
+      "topic": "02.01",
+      "critical": false,
+      "id": "m2-pre-01"
+    },
+    {
+      "stem": "Potansiyometrenin orta ucu nedir?",
+      "options": [
+        "Bobin",
+        "Nüve",
+        "Wiper",
+        "Sigorta"
+      ],
+      "topic": "02.02",
+      "critical": false,
+      "id": "m2-pre-02"
+    },
+    {
+      "stem": "PTC sıcaklık yükseldiğinde tipik olarak nasıl davranır?",
+      "options": [
+        "Direnç artar",
+        "Direnç azalır",
+        "Kapasite artar",
+        "Gerilim üretir"
+      ],
+      "topic": "02.03",
+      "critical": false,
+      "id": "m2-pre-03"
+    },
+    {
+      "stem": "MOV’un ana görevi nedir?",
+      "options": [
+        "Frekans üretimi",
+        "Akım ölçümü",
+        "ADC örnekleme",
+        "Darbe gerilimini sınırlama"
+      ],
+      "topic": "02.04",
+      "critical": false,
+      "id": "m2-pre-04"
+    },
+    {
+      "stem": "Kondansatör kapasite birimi nedir?",
+      "options": [
+        "Henry",
+        "Farad",
+        "Watt",
+        "Ohm"
+      ],
+      "topic": "02.05",
+      "critical": false,
+      "id": "m2-pre-05"
+    },
+    {
+      "stem": "Elektrolitik kondansatörde ESR neyi ifade eder?",
+      "options": [
+        "Doyum akımı",
+        "Tur oranı",
+        "Eşdeğer seri direnç",
+        "Frekans sabiti"
+      ],
+      "topic": "02.05-B",
+      "critical": false,
+      "id": "m2-pre-06"
+    },
+    {
+      "stem": "Endüktansın SI birimi nedir?",
+      "options": [
+        "Henry",
+        "Farad",
+        "Tesla",
+        "Volt"
+      ],
+      "topic": "02.06",
+      "critical": false,
+      "id": "m2-pre-07"
+    },
+    {
+      "stem": "Ortak mod şokunun temel kullanım alanı nedir?",
+      "options": [
+        "Dijital bellek",
+        "Radyasyon üretimi",
+        "Ekran parlaklığı",
+        "EMI bastırma"
+      ],
+      "topic": "02.07",
+      "critical": false,
+      "id": "m2-pre-08"
+    },
+    {
+      "stem": "İdeal transformatörde Vs/Vp hangi orana eşittir?",
+      "options": [
+        "Np/Ns",
+        "Ns/Np",
+        "Np+Ns",
+        "Lp+Ls"
+      ],
+      "topic": "02.08",
+      "critical": false,
+      "id": "m2-pre-09"
+    },
+    {
+      "stem": "Enerjili kartta DMM direnç modu kullanılır mı?",
+      "options": [
+        "Evet, her koşulda",
+        "Yalnız frekans yüksekse",
+        "Hayır, enerjisiz ve artık gerilimi giderilmiş güvenli devre gerekir",
+        "Sadece kırmızı probla"
+      ],
+      "topic": "02.11",
+      "critical": true,
+      "id": "m2-pre-10"
+    }
+  ],
+  "post": [
+    {
+      "stem": "Kahverengi-siyah-kırmızı-altın direnç değeri nedir?",
+      "options": [
+        "100 Ω ±%5",
+        "1 kΩ ±%5",
+        "10 kΩ ±%10",
+        "2 kΩ ±%5"
+      ],
+      "topic": "02.01",
+      "critical": false,
+      "id": "m2-post-01"
+    },
+    {
+      "stem": "12 V altında 2 kΩ dirençte güç kaçtır?",
+      "options": [
+        "0,006 W",
+        "0,72 W",
+        "0,144 W",
+        "0,072 W"
+      ],
+      "topic": "02.01",
+      "critical": false,
+      "id": "m2-post-02"
+    },
+    {
+      "stem": "Yüksüz 5 V potansiyometrede lineer %40 konum çıkışı kaç V?",
+      "options": [
+        "2 V",
+        "4 V",
+        "2,5 V",
+        "0,4 V"
+      ],
+      "topic": "02.02",
+      "critical": false,
+      "id": "m2-post-03"
+    },
+    {
+      "stem": "Wiper ölçümünde ani açık devreler görülüyor. Ne araştırılır?",
+      "options": [
+        "Nüve doyumu",
+        "Sürgü teması veya direnç yolundaki kusur",
+        "ESL",
+        "Diyot ters toparlanması"
+      ],
+      "topic": "02.02",
+      "critical": false,
+      "id": "m2-post-04"
+    },
+    {
+      "stem": "10 kΩ NTC’de R25 neyi ifade eder?",
+      "options": [
+        "25 V dayanımı",
+        "25 W güç",
+        "25 °C’de nominal direnç",
+        "25 Hz frekans"
+      ],
+      "topic": "02.03",
+      "critical": false,
+      "id": "m2-post-05"
+    },
+    {
+      "stem": "NTC sensörün muadili için hangisi önemlidir?",
+      "options": [
+        "Yalnız rengi",
+        "Yalnız fiziksel çapı",
+        "Sadece 25 °C’deki direnç",
+        "R25, eğri/B, tolerans ve termal özellik"
+      ],
+      "topic": "02.03",
+      "critical": false,
+      "id": "m2-post-06"
+    },
+    {
+      "stem": "MCOV hangi varistör özelliğidir?",
+      "options": [
+        "Maksimum sürekli çalışma gerilimi",
+        "Darbe akımındaki sınırlama gerilimi",
+        "Ölçülen DC direnç",
+        "Renk kodu"
+      ],
+      "topic": "02.04",
+      "critical": false,
+      "id": "m2-post-07"
+    },
+    {
+      "stem": "Şebeke koruma MOV’u çatlamışsa hangi yaklaşım doğrudur?",
+      "options": [
+        "Söküp cihazı korumasız çalıştırmak",
+        "Enerjiyi izole edip üretici onaylı koruma tipini doğrulamak",
+        "Rastgele disk kondansatörle değiştirmek",
+        "Sigorta yerine tel kullanmak"
+      ],
+      "topic": "02.04",
+      "critical": true,
+      "id": "m2-post-08"
+    },
+    {
+      "stem": "220 µF, 10 V ideal kondansatör enerjisi?",
+      "options": [
+        "0,11 J",
+        "0,22 J",
+        "0,011 J",
+        "0,022 J"
+      ],
+      "topic": "02.05",
+      "critical": false,
+      "id": "m2-post-09"
+    },
+    {
+      "stem": "MLCC’de etkin kapasite hangi durumdan etkilenebilir?",
+      "options": [
+        "Yalnız kasanın rengi",
+        "Sadece nominal baskı",
+        "Yalnız mekanik boy",
+        "DC bias ve dielektrik/sıcaklık"
+      ],
+      "topic": "02.05",
+      "critical": false,
+      "id": "m2-post-10"
+    },
+    {
+      "stem": "I_rms=2 A, ESR=0,2 Ω için yaklaşık kayıp?",
+      "options": [
+        "0,8 W",
+        "0,4 W",
+        "0,2 W",
+        "4 W"
+      ],
+      "topic": "02.05-B",
+      "critical": false,
+      "id": "m2-post-11"
+    },
+    {
+      "stem": "İzolasyon test cihazını komple, yarı iletkenli karta rastgele bağlama konusunda doğru yaklaşım?",
+      "options": [
+        "Her zaman güvenlidir",
+        "Bağlanmaz; OEM uygunluğu ve ayrı prosedür gerekir",
+        "DMM eşdeğeridir",
+        "Yalnız C değeri düşükse güvenlidir"
+      ],
+      "topic": "02.05-B",
+      "critical": true,
+      "id": "m2-post-12"
+    },
+    {
+      "stem": "100 µH ve 2 A ideal bobinde depolanan enerji nedir?",
+      "options": [
+        "0,02 J",
+        "20 µJ",
+        "200 µJ",
+        "2 µJ"
+      ],
+      "topic": "02.06",
+      "critical": false,
+      "id": "m2-post-13"
+    },
+    {
+      "stem": "Bobinde Isat neyi belirtir?",
+      "options": [
+        "Mutlak DC gerilim",
+        "Sargının rengi",
+        "Kapasite toleransı",
+        "Üreticinin indüktans düşümü kriterine göre doyum akımı"
+      ],
+      "topic": "02.06",
+      "critical": false,
+      "id": "m2-post-14"
+    },
+    {
+      "stem": "0,05 Ω sargı direncinin hassas ölçümü için uygun yöntem?",
+      "options": [
+        "Dört telli Kelvin",
+        "Yalnız süreklilik sesi",
+        "Hipot",
+        "Hertz sayacı"
+      ],
+      "topic": "02.06-B",
+      "critical": false,
+      "id": "m2-post-15"
+    },
+    {
+      "stem": "Ring testinde referansa göre çok hızlı sönüm neyi düşündürür?",
+      "options": [
+        "Kesinlikle sonsuz direnç",
+        "Artmış kayıp veya tur kısa devresi şüphesi",
+        "Kapasitenin kesin artması",
+        "Frekansın sıfır olması"
+      ],
+      "topic": "02.06-B",
+      "critical": false,
+      "id": "m2-post-16"
+    },
+    {
+      "stem": "Ferrit boncuğun 100 MHz empedansı ile DCR ilişkisi?",
+      "options": [
+        "Her zaman eşit",
+        "Frekansla ilgisiz",
+        "Farklı karakteristiklerdir",
+        "Her zaman sıfır"
+      ],
+      "topic": "02.07",
+      "critical": false,
+      "id": "m2-post-17"
+    },
+    {
+      "stem": "Ortak mod şokunda yararlı diferansiyel akımın ideal akısı nasıl davranır?",
+      "options": [
+        "Mutlaka doyum oluşturur",
+        "Aynı yönde toplanır",
+        "DC’yi AC’ye çevirir",
+        "Büyük ölçüde birbirini götürür"
+      ],
+      "topic": "02.07",
+      "critical": false,
+      "id": "m2-post-18"
+    },
+    {
+      "stem": "İdeal 3:1 primer/sekonder trafoda 12 VAC primer gerilimin çıkışı nedir?",
+      "options": [
+        "4 V",
+        "36 V",
+        "3 V",
+        "12 V"
+      ],
+      "topic": "02.08",
+      "critical": false,
+      "id": "m2-post-19"
+    },
+    {
+      "stem": "Flyback’te anahtar iletimdeyken esas olarak ne olur?",
+      "options": [
+        "Enerji sürekli sekondere aktarılır",
+        "Manyetik enerji depolanır",
+        "DC bara her zaman sıfırlanır",
+        "Trafo frekansı değişmez"
+      ],
+      "topic": "02.08",
+      "critical": false,
+      "id": "m2-post-20"
+    },
+    {
+      "stem": "TTR cihazı temel olarak ne ölçer?",
+      "options": [
+        "Sargı izolasyon rengi",
+        "Termal kamera görüntüsü",
+        "Sarım/gerilim oranı",
+        "Kondansatör ESR"
+      ],
+      "topic": "02.08-B",
+      "critical": false,
+      "id": "m2-post-21"
+    },
+    {
+      "stem": "Bilinmeyen trafonun sargısını tanımak için hangi yaklaşım uygundur?",
+      "options": [
+        "Şebekeyi rastgele uygulamak",
+        "Primer olduğu varsayılan uca gerilim vermek",
+        "Sargılar arasında kısa devre yapıp şebekeye bağlamak",
+        "Enerjisiz tanımlama, doküman ve uygun onaylı test düzeni"
+      ],
+      "topic": "02.08-B",
+      "critical": true,
+      "id": "m2-post-22"
+    },
+    {
+      "stem": "47 kΩ ve 10 µF RC devresinin zaman sabiti nedir?",
+      "options": [
+        "0,47 s",
+        "4,7 s",
+        "47 s",
+        "0,047 s"
+      ],
+      "topic": "02.09",
+      "critical": false,
+      "id": "m2-post-23"
+    },
+    {
+      "stem": "RL devresinde L=0,1 H, R=20 Ω. Zaman sabiti?",
+      "options": [
+        "50 ms",
+        "5 ms",
+        "20 ms",
+        "2 ms"
+      ],
+      "topic": "02.09",
+      "critical": false,
+      "id": "m2-post-24"
+    },
+    {
+      "stem": "İdeal seri RLC rezonansında ne olur?",
+      "options": [
+        "Akım sıfır olur",
+        "Empedans maksimum olur",
+        "Empedans minimum olur",
+        "Direnç yok olur"
+      ],
+      "topic": "02.10",
+      "critical": false,
+      "id": "m2-post-25"
+    },
+    {
+      "stem": "RC LPF’de R iki katına çıkarsa, C sabitken fc ne olur?",
+      "options": [
+        "İki katına çıkar",
+        "Dört katına çıkar",
+        "Değişmez",
+        "Yarıya iner"
+      ],
+      "topic": "02.10",
+      "critical": false,
+      "id": "m2-post-26"
+    },
+    {
+      "stem": "200 Ω ile 200 Ω paralel toplamı nedir?",
+      "options": [
+        "100 Ω",
+        "400 Ω",
+        "200 Ω",
+        "50 Ω"
+      ],
+      "topic": "02.11",
+      "critical": false,
+      "id": "m2-post-27"
+    },
+    {
+      "stem": "ASA karşılaştırmasında hangi koşullar aynı olmalıdır?",
+      "options": [
+        "Sadece cihazın markası",
+        "Test seviyesi, frekans, kaynak direnci ve referans noktası",
+        "Yalnız kartın kasası",
+        "Sadece ortam ışığı"
+      ],
+      "topic": "02.11",
+      "critical": false,
+      "id": "m2-post-28"
+    },
+    {
+      "stem": "Sintilatörün temel görevi nedir?",
+      "options": [
+        "RF frekans referansı üretme",
+        "Güç MOSFET sürme",
+        "Soğurulan X-ışını enerjisini ışığa dönüştürme",
+        "Gerilim bölücü olmak"
+      ],
+      "topic": "02.12",
+      "critical": false,
+      "id": "m2-post-29"
+    },
+    {
+      "stem": "RF bobin muadili için yalnız nominal µH eşitliği yeterli midir?",
+      "options": [
+        "Evet, her koşulda",
+        "Evet, boy aynıysa",
+        "Yalnız renk kontrolü yeterli",
+        "Hayır; Q, SRF, DCR, akım ve frekans da incelenir"
+      ],
+      "topic": "02.12",
+      "critical": false,
+      "id": "m2-post-30"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-01"
+  ],
+  "sources": [
+    [
+      "OpenStax – RC devreleri",
+      "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+      "02.05, 02.09"
+    ],
+    [
+      "OpenStax – Seri RLC",
+      "https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac",
+      "02.09–02.10"
+    ],
+    [
+      "HIOKI – Elektrik transformatörü ölçümü",
+      "https://www.hioki.com/global/learning/usage/lcr-meters_8.html",
+      "02.08-B"
+    ],
+    [
+      "Keysight – Impedance Measurement Handbook",
+      "https://go.keysight.com/us/en/assets/7018-06840/application-notes/5950-3000.pdf",
+      "02.05-B, 02.06-B, 02.08-B"
+    ],
+    [
+      "TDK – Ferrit malzemeler",
+      "https://www.tdk-electronics.tdk.com/en/529404/products/product-catalog/ferrites-and-accessories/ferrite-materials",
+      "02.07, 02.08"
+    ],
+    [
+      "Texas Instruments – Flyback converter",
+      "https://www.ti.com/document-viewer/lit/html/SLVAFK6",
+      "02.08"
+    ],
+    [
+      "Hammond – 186C12 trafo teknik verisi ve ürün görseli",
+      "https://www.hammfg.com/part/186C12",
+      "02.08; 12,6 VA ve 12,6 V C.T. örneği"
+    ],
+    [
+      "Voltech – Turns ratio testing",
+      "https://www.voltech.com/resources/technical-articles/turns-ratio/",
+      "02.08-B"
+    ],
+    [
+      "Huntron – Tracker ürünleri ve analog imza",
+      "https://huntron.com/products/trackers.htm",
+      "02.05-B, 02.08-B, 02.11; ürün görselleri"
+    ],
+    [
+      "ABI Electronics – BoardMaster",
+      "https://abielectronics.co.uk/boardmaster/",
+      "02.08-B, 02.11; ürün görselleri"
+    ],
+    [
+      "Fluke – İzolasyon test cihazı güvenlik sınırları",
+      "https://www.fluke.com/en-us/learn/blog/electrical/how-to-choose-an-insulation-resistance-tester",
+      "02.05-B, 02.08-B"
+    ],
+    [
+      "Tektronix – Osiloskopla frekans cevabı",
+      "https://www.tek.com/en/documents/application-note/using-frequency-response-analysis-with-an-oscilloscope",
+      "02.10"
+    ],
+    [
+      "Analog Devices – Precision ADC filtre tasarımı",
+      "https://www.analog.com/en/resources/analog-dialogue/articles/practical-filter-design-precision-adcs.html",
+      "02.12"
+    ],
+    [
+      "IAEA – Diagnostic Radiology Physics, yüksek frekans jeneratör prensipleri",
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1564webNew-74666420.pdf",
+      "02.12; fiziksel prensip, güvenlik X-ray OEM prosedürü değil"
+    ],
+    [
+      "HIOKI – Conductive polymer capacitors / ölçüm koşulları",
+      "https://www.hioki.com/global/learning/usage/lcr-meters_6.html",
+      "02.05-B"
+    ],
+    [
+      "Voltech – AT5600 Transformer testing parameters",
+      "https://www.voltech.com/products/at5600-transformer-tester/at5600-markets/",
+      "02.06-B, 02.08-B"
+    ]
+  ],
+  "objectives": [
+    "Pasif bileşenleri görünüm, kod, sembol ve teknik özellikleriyle tanımak",
+    "C, ESR, L, DCR, Q, empedans ve sarım oranı arasındaki farkı açıklamak",
+    "Doğru test yöntemini seçmek; kart içi/dışı ölçüm farkını yorumlamak",
+    "X-ray ve Hytera kart bloklarında pasif bileşen görevini ve uygun muadil kriterini belirlemek"
+  ],
+  "practical": [
+    "Komponent örneklerini tanıma ve kod okuma; tolerans aralığı hesaplama",
+    "Güvenli enerjisiz, deşarjı doğrulanmış eğitim elemanında DMM, LCR/ESR ölçümü",
+    "Referans örnekte bobin/trafo DCR, L, ring veya ASA sonuçlarının yorumlanması",
+    "RC zaman sabiti ve filtre kesim frekansı hesabı; düşük gerilimli eğitim devresi",
+    "İSG, ölçüm ayarları, referans kart, sonuç ve eskalasyon raporu"
+  ],
+  "revision": "1.1.0-pilot",
+  "durationMinutes": 775,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

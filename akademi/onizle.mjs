@@ -1,0 +1,5 @@
+// node onizle.mjs <çıktı.jpg> <dersId[@oran]>... : sahnelerden denetim panosu üretir
+import { ortam, MODUL } from './ortak.mjs'; import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import os from 'node:os'; import path from 'node:path';
+const [cik, ...ids] = process.argv.slice(2); const o = await ortam(); const p = await o.sayfa(); const d = fs.mkdtempSync(path.join(os.tmpdir(), 'on-')); let n = 0;
+for (const x of ids) { const [id, r = '0.6'] = x.split('@'); const m = MODUL.find((q) => q.lessons.some((l) => l.id === id)); try { const b = await p.evaluate(([a, b2, c, e]) => window.durgun(a, b2, c, e), [id, Number(r), m.lessons.find((l) => l.id === id).title, `MODÜL ${m.no}  ·  ${id}`]); fs.writeFileSync(path.join(d, `${String(n++).padStart(3, '0')}.jpg`), Buffer.from(b, 'base64')); } catch (e) { console.log(id, e.message.split('\n')[0]); } }
+await o.kapat(); const s = 2; execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(d, '%03d.jpg'), '-vf', `scale=800:-1,tile=${s}x${Math.ceil(n / s)}:padding=6`, '-frames:v', '1', '-update', '1', cik]); fs.rmSync(d, { recursive: true });

@@ -1,0 +1,181 @@
+{
+  "id": "ELE-07",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "07.01-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Çıkış/giriş gücü.",
+      "critical": false,
+      "topic": "07.01"
+    },
+    "07.02-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "D<1 ve ideal CCM varsayımı.",
+      "critical": false,
+      "topic": "07.02"
+    },
+    "07.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Hata bilgisi izolasyon üzerinden aktarılır.",
+      "critical": false,
+      "topic": "07.03"
+    },
+    "07.04-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Köprü bacağında iki anahtar vardır.",
+      "critical": false,
+      "topic": "07.04"
+    },
+    "07.05-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Yük ihtiyacı limit üstündeyse kaynak CC'ye geçer.",
+      "critical": false,
+      "topic": "07.05"
+    },
+    "07.01-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "20/24.",
+      "critical": false,
+      "topic": "07.01"
+    },
+    "07.01-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Çıkış düzenlemesine yardım eder.",
+      "critical": false,
+      "topic": "07.01"
+    },
+    "07.01-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Primer tehlikeli gerilim içerir.",
+      "critical": true,
+      "topic": "07.01"
+    },
+    "07.02-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "24×0,5.",
+      "critical": false,
+      "topic": "07.02"
+    },
+    "07.02-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "5/(1−0,5).",
+      "critical": false,
+      "topic": "07.02"
+    },
+    "07.02-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Kontrollü hipotez ve ölçüm gerekir.",
+      "critical": false,
+      "topic": "07.02"
+    },
+    "07.03-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "12/0,8.",
+      "critical": false,
+      "topic": "07.03"
+    },
+    "07.03-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Devreye göre gerilim/çınlama kontrolü.",
+      "critical": false,
+      "topic": "07.03"
+    },
+    "07.03-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "İzolasyon güvenlik fonksiyonudur.",
+      "critical": true,
+      "topic": "07.03"
+    },
+    "07.04-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "P/S.",
+      "critical": false,
+      "topic": "07.04"
+    },
+    "07.04-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "120f/p.",
+      "critical": false,
+      "topic": "07.04"
+    },
+    "07.04-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Yüksek enerji riski vardır.",
+      "critical": true,
+      "topic": "07.04"
+    },
+    "07.05-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Kök neden bağımsız doğrulanır.",
+      "critical": false,
+      "topic": "07.05"
+    },
+    "07.05-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "İzlenebilir ölçüm gerekir.",
+      "critical": false,
+      "topic": "07.05"
+    },
+    "07.05-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Güvenlik riski araştırılmalı.",
+      "critical": true,
+      "topic": "07.05"
+    },
+    "07.01-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Güç anahtarı ve enerji depolama elemanları kullanılır.",
+      "critical": false,
+      "topic": "07.01"
+    },
+    "07.02-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Buck gerilimi düşürür.",
+      "critical": false,
+      "topic": "07.02"
+    },
+    "07.03-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Enerji depolama ve transfer vardır.",
+      "critical": false,
+      "topic": "07.03"
+    },
+    "07.04-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Giriş akımı davranışı düzenlenir.",
+      "critical": false,
+      "topic": "07.04"
+    },
+    "07.05-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Kıyaslanabilir koşullarda ölçülür.",
+      "critical": false,
+      "topic": "07.05"
+    }
+  }
+}

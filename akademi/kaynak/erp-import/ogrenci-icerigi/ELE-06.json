@@ -1,0 +1,450 @@
+{
+  "id": "ELE-06",
+  "number": 6,
+  "title": "Sinyaller, PWM ve dijital elektronik",
+  "subtitle": "Dalga biçiminden sayısal veri ve kuvars kristaline.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "06.01",
+      "title": "Analog ve sayısal dalga biçimleri",
+      "minutes": 55,
+      "goal": "Genlik, RMS, frekans, faz, Vpp ve DC ofseti ölç.",
+      "body": "<p>Analog sinyal sürekli büyüklükle temsil edilir; sayısal sinyal belirli eşiklere göre ayrık seviyelerle yorumlanır. Gerçek lojik darbe sonsuz hızlı değildir: rise/fall time, jitter, çınlama ve yükleme vardır. Sinüs için Vpp=2Vp, ofsetsiz sinüste Vrms=Vp/√2. RMS genel dalga biçiminde kare ortalamasının kareköküdür.</p><h3>Zaman ölçümü</h3><p>T=1/f. Faz farkı aynı frekansta Δφ=360°×Δt/T ile bulunur. Tetikleme, sabit görüntü için tekrar eden olayla eşzamanlar. Örnekleme hızı ve bant genişliği ayrı cihaz özellikleridir; yetersiz örnekleme yanlış görüntü oluşturabilir.</p><h3>Ölçüm</h3><p>Tektronix TBS1102C gibi masaüstü osiloskopta prob oranı eşleştirilir; DC coupling ofseti, AC coupling küçük değişimi incelemeye yardım eder. Uygun toprak referansı onaylanmadan klips bağlanmaz.</p>",
+      "example": "2 kHz sinüste T=0,5 ms; iki sinüs 0,125 ms kayıksa 90° faz farkı.",
+      "industry": "X-ray sensör dalgası ve konveyör enkoder; Hytera ses ve RF baseband.",
+      "safety": "Topraklı osiloskop prob referansını yüzer/şebeke düğümüne bağlama. İzole düşük gerilim düzeneği.",
+      "check": {
+        "stem": "2 kHz sinyal periyodu?",
+        "options": [
+          "500 ms",
+          "0,05 s",
+          "0,5 ms",
+          "2 ms"
+        ],
+        "topic": "06.01",
+        "critical": false,
+        "id": "06.01-check-1"
+      },
+      "lab": "signal",
+      "images": [],
+      "diagram": "topic-06-01",
+      "legacy": null,
+      "visual": [
+        "Analog giriş",
+        "Örnekleme / trigger",
+        "Dalga biçimi"
+      ]
+    },
+    {
+      "id": "06.02",
+      "title": "PWM, duty cycle ve anahtarlama",
+      "minutes": 55,
+      "goal": "Duty, periyot ve ortalama gerilim hesabını yap.",
+      "body": "<p>PWM sabit veya değişken periyot içinde açık kalma oranını kontrol eder. D=ton/T; yüzde için ×100. 0 ve Vs arasında ideal darbede ortalama Vs×D, RMS Vs×√D&#x27;dir. Filtreli buck çıkışı ve motor akımı yük/topolojiye göre değişir; duty tek başına her sistemde çıkış gerilimi değildir.</p><h3>Dalga okuma</h3><p>Ölçümde frekans, duty, rise/fall, overshoot ve pulse genişliği ayrı kaydedilir. Gate driver, MCU PWM sinyalini güç elemanının gerçek Gate koşuluna dönüştürür. Dead-time aynı bacak iki anahtarının birlikte iletimini önlemeye yardımcı olur; yanlış zamanlama ayrı test ve tasarım konusudur.</p><h3>Uygulama</h3><p>Sanal laboratuvarda duty değiştir. İzole düşük enerji PWM eğitim kartında scope ile CH1/Coupling/trigger/timebase ayarlarını kılavuza göre seç. Her ölçüm gerçek cihaz limitleriyle karşılaştırılır.</p>",
+      "example": "12 V, %25 ideal PWM: ortalama 3 V, RMS 6 V. 1 kHz'de ton 250 µs.",
+      "industry": "X-ray motor, güç sürücü ve fan kontrolü; Hytera güç dönüştürücü ve ses.",
+      "safety": "Yalnız düşük enerji eğitim kartı; Gate sürme ayarı veya gerçek güç köprüsü deneyi için üretici talimatı gerekir.",
+      "check": {
+        "stem": "PWM duty formülü?",
+        "options": [
+          "V×I",
+          "f×R",
+          "T/ton×100%",
+          "ton/T×100%"
+        ],
+        "topic": "06.02",
+        "critical": false,
+        "id": "06.02-check-1"
+      },
+      "lab": "pwm",
+      "images": [],
+      "diagram": "topic-06-02",
+      "legacy": null,
+      "visual": [
+        "Kontrol sinyali",
+        "PWM",
+        "Yük / filtre"
+      ]
+    },
+    {
+      "id": "06.03",
+      "title": "Lojik kapılar, seviye ve zamanlama",
+      "minutes": 45,
+      "goal": "AND/OR/NOT/XOR ve lojik eşikleri ayır.",
+      "body": "<p>AND her iki giriş 1 iken 1; OR en az bir giriş 1 iken 1; XOR farklı girişlerde 1; NOT tersler. NAND/NOR tamamlayıcılarıdır. Lojik ailelerde VIH, VIL, VOH, VOL, fan-out, propagasyon gecikmesi ve besleme aralığı farklıdır. 5 V toleranslı olmayan 3,3 V girişe rastgele 5 V verilmez.</p><h3>Açık drenaj</h3><p>Open-drain çıkış hattı aşağı çeker; dış pull-up yukarı seviyeyi sağlar. Pull-up ile hat kapasitesi yükselme süresini etkiler. Floating giriş yanlış durum oluşturabilir; uygun pull-up/down tasarıma göre kullanılır.</p><h3>Ölçüm</h3><p>DMM ortalama seviye gösterir fakat kısa darbeleri kaçırabilir. Osiloskop veya lojik analizör uygun referans ve giriş sınırıyla kullanılır. Servis kaydına seviye ve zamanlama eklenir.</p>",
+      "example": "AND(1,0)=0; XOR(1,0)=1. 3,3 V beslemede bir çıkışın kabul seviyesi ilgili lojik ailenin VOH/VOL değerlerine bağlıdır.",
+      "industry": "X-ray emniyet I/O sinyal mantığı (interlock testini taklit etme); Hytera seri veri ve kontrol.",
+      "safety": "Güvenlik girişini köprüleme; test yalnız ayrık lojik eğitim kartı.",
+      "check": {
+        "stem": "AND(1,0) sonucu?",
+        "options": [
+          "0",
+          "X",
+          "1",
+          "2"
+        ],
+        "topic": "06.03",
+        "critical": false,
+        "id": "06.03-check-1"
+      },
+      "lab": "logic",
+      "images": [],
+      "diagram": "topic-06-03",
+      "legacy": null,
+      "visual": [
+        "A / B giriş",
+        "Lojik kapı",
+        "Y çıkış"
+      ]
+    },
+    {
+      "id": "06.04",
+      "title": "ADC, DAC ve örnekleme",
+      "minutes": 60,
+      "goal": "Bit çözünürlüğü, kuantalama ve aliasing hesabı.",
+      "body": "<p>ADC analog sinyali sayısal koda, DAC sayısal kodu analog seviyeye dönüştürür. İdeal N bit ADC 2^N kademe; LSB≈Vref/2^N. Gerçek ENOB, ofset, kazanç hatası, INL/DNL ve gürültü çözünürlükten farklıdır. Giriş aralığı, örnekleme kapasitesi ve kaynak empedansı önemlidir.</p><h3>Örnekleme</h3><p>Temel bantlı sinyalde Nyquist koşulu fs&gt;2fmax yaklaşımı gerekir; pratik anti-alias filtre geçiş bandı için pay bırakır. Yetersiz fs yüksek bileşeni düşük frekans gibi gösterebilir. Ölçümde analog giriş, Vref ve kod ilişkisi, ortak referans ve filtre incelenir.</p><h3>DAC</h3><p>İdeal çıkış koda orantılıdır; yerleşme süresi ve çıkış buffer sınırı önemlidir. TIA, ADC ve dijital kalibrasyon zinciri farklı hata kaynakları taşır.</p>",
+      "example": "12 bit, 3,3 V referans: yaklaşık LSB=0,806 mV; ideal yarı ölçek kodu 2048 civarı.",
+      "industry": "X-ray 16 kanallı algılama ve ADC zinciri; Hytera ses codec/ADC ve baseband.",
+      "safety": "Gerçek ADC girişine kapasite veya sinyal rastgele bağlama; ESD ve gerilim aralığı.",
+      "check": {
+        "stem": "12 bit ADC kademe sayısı?",
+        "options": [
+          "1024",
+          "4096",
+          "2048",
+          "12"
+        ],
+        "topic": "06.04",
+        "critical": false,
+        "id": "06.04-check-1"
+      },
+      "lab": "adc",
+      "images": [],
+      "diagram": "topic-06-04",
+      "legacy": null,
+      "visual": [
+        "Analog giriş",
+        "ADC / örnekleme",
+        "Dijital kod"
+      ]
+    },
+    {
+      "id": "06.05",
+      "title": "Kuvars, osilatör ve seri haberleşme",
+      "minutes": 60,
+      "goal": "Clock, kristal, TCXO, I²C, SPI ve UART sinyallerini ayır.",
+      "body": "<p>Kuvars piezoelektrik rezonatör mekanik rezonansla hassas frekans seçimi sağlar. Pasif kristal dış osilatör devresi ister; aktif osilatör besleme ve saat çıkışı içerir. TCXO sıcaklık kompanzasyonu yapar. Kristal nominal f, yük kapasitesi, ESR ve drive level ile tanımlanır; sintilatör kristali farklı fizik ve işlevdedir.</p><h3>Seri veri</h3><p>UART asenkron başlangıç/bitiş bitleri ve baud; I²C SDA/SCL open-drain pull-up; SPI SCLK/MOSI/MISO/CS ve mod. Lojik voltaj, pinout, ortak referans ve timing doğrulanmadan cihaz bağlanmaz.</p><h3>Arıza</h3><p>Clock yoksa besleme, enable, reset ve osilatör ağı; probun kapasitesi zayıf kristal düğümünü durdurabilir. Mümkünse üreticinin buffered clock test noktasını kullan. Veri yoksa fiziksel hat, protokol, adres ve yazılım sürümünü ayır.</p>",
+      "example": "16 MHz kristalde T=62,5 ns. 0,5 ppm frekans sapması 16 MHz için 8 Hz'dir; bu örnek toleranstır, ürün limiti değil.",
+      "industry": "X-ray kontrol MCU/FPGA; Hytera TCXO ve PLL referansı.",
+      "safety": "Kristal uçlarına test cihazı yükü ekleme; onaylı buffered nokta, uygun ESD ve düşük enerji.",
+      "check": {
+        "stem": "TCXO hangi özelliği taşır?",
+        "options": [
+          "Sıcaklık kompanzasyonlu osilatör",
+          "X-ray sintilatör",
+          "LED taşıyıcı",
+          "Bobin yerine TRİAC"
+        ],
+        "topic": "06.05",
+        "critical": false,
+        "id": "06.05-check-1"
+      },
+      "lab": "clock",
+      "images": [],
+      "diagram": "topic-06-05",
+      "legacy": null,
+      "visual": [
+        "Kristal / TCXO",
+        "Clock / işlemci",
+        "UART / I²C / SPI"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "Vpp hangi büyüklüktür?",
+      "options": [
+        "Maksimum ile minimum farkı",
+        "Sadece RMS",
+        "DC güç",
+        "Frekans"
+      ],
+      "topic": "06.01",
+      "critical": false,
+      "id": "06.01-pre-1"
+    },
+    {
+      "stem": "12 V ve %25 ideal PWM ortalama?",
+      "options": [
+        "0,25 V",
+        "3 V",
+        "12 V",
+        "6 V"
+      ],
+      "topic": "06.02",
+      "critical": false,
+      "id": "06.02-pre-1"
+    },
+    {
+      "stem": "XOR(1,0) sonucu?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "Belirsiz"
+      ],
+      "topic": "06.03",
+      "critical": false,
+      "id": "06.03-pre-1"
+    },
+    {
+      "stem": "DAC hangi dönüşümü yapar?",
+      "options": [
+        "Optikten X-ray'e",
+        "Dijitalden analoğa",
+        "Sadece DC'den AC'ye",
+        "RF'den motora"
+      ],
+      "topic": "06.04",
+      "critical": false,
+      "id": "06.04-pre-1"
+    },
+    {
+      "stem": "I²C temel hatları?",
+      "options": [
+        "A ve K",
+        "SDA ve SCL",
+        "L1 ve L2",
+        "Gate ve Source"
+      ],
+      "topic": "06.05",
+      "critical": false,
+      "id": "06.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "4 V tepe ofsetsiz sinüs RMS?",
+      "options": [
+        "2,83 V",
+        "2 V",
+        "8 V",
+        "4 V"
+      ],
+      "topic": "06.01",
+      "critical": false,
+      "id": "06.01-post-1"
+    },
+    {
+      "stem": "90° faz kayması periyodun kaçı?",
+      "options": [
+        "1/4",
+        "1/2",
+        "2",
+        "4"
+      ],
+      "topic": "06.01",
+      "critical": false,
+      "id": "06.01-post-2"
+    },
+    {
+      "stem": "Standart scope ground klipsi yüzer primer düğüme bağlanır mı?",
+      "options": [
+        "Sigorta çıkarsa olur",
+        "Evet",
+        "Toprak iptal edilirse olur",
+        "Hayır"
+      ],
+      "topic": "06.01",
+      "critical": true,
+      "id": "06.01-post-3"
+    },
+    {
+      "stem": "12 V %25 PWM RMS?",
+      "options": [
+        "0 V",
+        "9 V",
+        "3 V",
+        "6 V"
+      ],
+      "topic": "06.02",
+      "critical": false,
+      "id": "06.02-post-1"
+    },
+    {
+      "stem": "1 kHz, %25 açık süre?",
+      "options": [
+        "25 ms",
+        "4 ms",
+        "1000 µs",
+        "250 µs"
+      ],
+      "topic": "06.02",
+      "critical": false,
+      "id": "06.02-post-2"
+    },
+    {
+      "stem": "Dead-time neden kullanılır?",
+      "options": [
+        "Diyot ölçmek",
+        "Kapasiteyi artırmak",
+        "RMS'yi daima sıfırlamak",
+        "Aynı bacakta iki anahtarın eşzamanlı iletim riskini azaltmak"
+      ],
+      "topic": "06.02",
+      "critical": false,
+      "id": "06.02-post-3"
+    },
+    {
+      "stem": "Open-drain neden pull-up ister?",
+      "options": [
+        "Gate yükü artar",
+        "Diyot kırılır",
+        "Yüksek seviyeyi direnç sağlar",
+        "ADC çözünürlüğü artar"
+      ],
+      "topic": "06.03",
+      "critical": false,
+      "id": "06.03-post-1"
+    },
+    {
+      "stem": "3,3 V lojik girişe 5 V verilir mi?",
+      "options": [
+        "Hiç kontrol gerekmez",
+        "Kılıf aynıysa",
+        "Her zaman",
+        "Yalnız veri sayfası açık izin verirse"
+      ],
+      "topic": "06.03",
+      "critical": false,
+      "id": "06.03-post-2"
+    },
+    {
+      "stem": "Lojik kısa darbe için hangi cihaz yararlı?",
+      "options": [
+        "ESR metre",
+        "Osiloskop veya lojik analizör",
+        "Tork anahtarı",
+        "İzolasyon testi"
+      ],
+      "topic": "06.03",
+      "critical": false,
+      "id": "06.03-post-3"
+    },
+    {
+      "stem": "3,3 V, 12 bit LSB yaklaşık?",
+      "options": [
+        "12 mV",
+        "0,806 mV",
+        "8,06 V",
+        "3,3 mV"
+      ],
+      "topic": "06.04",
+      "critical": false,
+      "id": "06.04-post-1"
+    },
+    {
+      "stem": "Aliasing neyin sonucudur?",
+      "options": [
+        "Sadece DC hata",
+        "Yetersiz veya uygunsuz örnekleme",
+        "Termal macun",
+        "ESR artışı zorunlu"
+      ],
+      "topic": "06.04",
+      "critical": false,
+      "id": "06.04-post-2"
+    },
+    {
+      "stem": "ADC'de referans gerilimi neden önemli?",
+      "options": [
+        "Gerekmez",
+        "Kodun fiziksel ölçeğini belirler",
+        "Her zaman 0 V",
+        "Kılıf rengidir"
+      ],
+      "topic": "06.04",
+      "critical": false,
+      "id": "06.04-post-3"
+    },
+    {
+      "stem": "16 MHz periyot?",
+      "options": [
+        "16 µs",
+        "62,5 ns",
+        "1 ms",
+        "16 ns"
+      ],
+      "topic": "06.05",
+      "critical": false,
+      "id": "06.05-post-1"
+    },
+    {
+      "stem": "Kristal düğümünde prob neden sorun oluşturabilir?",
+      "options": [
+        "Her zaman frekansı sıfırlar",
+        "GND yoktur",
+        "Kapasitif yük osilasyonu etkiler",
+        "Kristal LED'dir"
+      ],
+      "topic": "06.05",
+      "critical": false,
+      "id": "06.05-post-2"
+    },
+    {
+      "stem": "UART ve SPI arasındaki fark?",
+      "options": [
+        "Aynı fiziksel protokol",
+        "İkisi analog",
+        "İkisi güç anahtarı",
+        "UART asenkron, SPI genellikle ayrı saat hattı kullanır"
+      ],
+      "topic": "06.05",
+      "critical": false,
+      "id": "06.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-05"
+  ],
+  "sources": [
+    [
+      "Tektronix — Prob ve topraklama ilkeleri",
+      "https://www.tek.com/en/documents/whitepaper/abcs-of-probes-primer",
+      "Osiloskop ve prob güvenliği"
+    ],
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Analog Devices — Anti-aliasing temelleri",
+      "https://www.analog.com/en/resources/technical-articles/guide-to-antialiasing-filter-basics.html",
+      "ADC örnekleme"
+    ],
+    [
+      "Analog Devices — Aliasing",
+      "https://www.analog.com/en/resources/glossary/aliasing.html",
+      "Örnekleme teorisi"
+    ]
+  ],
+  "objectives": [
+    "Genlik, periyot, frekans ve faz hesapla",
+    "PWM ve lojik seviyeleri yorumla",
+    "ADC/DAC ve aliasing kavramını açıkla",
+    "Kristal, osilatör ve veri haberleşmesi arızasını ayır"
+  ],
+  "practical": [
+    "Osiloskopta uygun referans ve prob kullanımı için plan oluştur",
+    "Dijital/PWM dalga biçimini hesapla",
+    "ADC kodunu ve örnekleme etkisini yorumla",
+    "Clock, reset ve bus sinyali için ölçüm kaydı oluştur"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 275,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

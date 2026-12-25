@@ -1,0 +1,181 @@
+{
+  "id": "ELE-11",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "11.01-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Elektriksel güvenlik için alternatif değildir.",
+      "critical": false,
+      "topic": "11.01"
+    },
+    "11.02-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Malzeme ve termal limit değişir.",
+      "critical": false,
+      "topic": "11.02"
+    },
+    "11.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Koruma tasarımı korunmalı.",
+      "critical": false,
+      "topic": "11.03"
+    },
+    "11.04-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "İzlenebilir karar.",
+      "critical": false,
+      "topic": "11.04"
+    },
+    "11.05-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Tutarlı KPI anlamlıdır.",
+      "critical": false,
+      "topic": "11.05"
+    },
+    "11.01-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Ölçüm izlenebilirliği korunmalı.",
+      "critical": false,
+      "topic": "11.01"
+    },
+    "11.01-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Önce kayıt ve risk değerlendirmesi.",
+      "critical": false,
+      "topic": "11.01"
+    },
+    "11.01-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "OFF düğmesi izolasyon kanıtı değildir.",
+      "critical": true,
+      "topic": "11.01"
+    },
+    "11.02-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Mekanik kuvvetten kaçınılır.",
+      "critical": false,
+      "topic": "11.02"
+    },
+    "11.02-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Onarımın işçilik/elektriksel doğrulaması gerekir.",
+      "critical": false,
+      "topic": "11.02"
+    },
+    "11.02-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Geri dönüşü olmayan hasar ve güvenlik riski var.",
+      "critical": true,
+      "topic": "11.02"
+    },
+    "11.03-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "3/5.",
+      "critical": false,
+      "topic": "11.03"
+    },
+    "11.03-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Tekrarlı arızayı azaltmak için sistem analizi.",
+      "critical": false,
+      "topic": "11.03"
+    },
+    "11.03-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Güvenlik işlevi korunmalıdır.",
+      "critical": true,
+      "topic": "11.03"
+    },
+    "11.04-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Sonuç kanıtı gerekir.",
+      "critical": false,
+      "topic": "11.04"
+    },
+    "11.04-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Belirsizlikte kabul bekletilir.",
+      "critical": false,
+      "topic": "11.04"
+    },
+    "11.04-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Güvenlik koşulu zorunludur.",
+      "critical": true,
+      "topic": "11.04"
+    },
+    "11.05-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "34/40.",
+      "critical": false,
+      "topic": "11.05"
+    },
+    "11.05-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Ayrı yetki, uygulama ve İSG şartları.",
+      "critical": false,
+      "topic": "11.05"
+    },
+    "11.05-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Kalite ve güvenlik vazgeçilmezdir.",
+      "critical": true,
+      "topic": "11.05"
+    },
+    "11.01-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Gizli hasar zamanla ortaya çıkabilir.",
+      "critical": false,
+      "topic": "11.01"
+    },
+    "11.02-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Görsel işçilik kontrolü.",
+      "critical": false,
+      "topic": "11.02"
+    },
+    "11.03-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Belirti gözlem, neden kanıt gerektirir.",
+      "critical": false,
+      "topic": "11.03"
+    },
+    "11.04-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "İşlevsel kalite doğrulanmalı.",
+      "critical": false,
+      "topic": "11.04"
+    },
+    "11.05-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "16/20.",
+      "critical": false,
+      "topic": "11.05"
+    }
+  }
+}

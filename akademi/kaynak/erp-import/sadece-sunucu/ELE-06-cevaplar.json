@@ -1,0 +1,181 @@
+{
+  "id": "ELE-06",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "06.01-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Peak-to-peak gerilim farkıdır.",
+      "critical": false,
+      "topic": "06.01"
+    },
+    "06.02-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "12×0,25=3.",
+      "critical": false,
+      "topic": "06.02"
+    },
+    "06.03-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Farklı girişlerde 1.",
+      "critical": false,
+      "topic": "06.03"
+    },
+    "06.04-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Sayısal kod analog büyüklük olur.",
+      "critical": false,
+      "topic": "06.04"
+    },
+    "06.05-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Veri ve saat.",
+      "critical": false,
+      "topic": "06.05"
+    },
+    "06.01-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "4/√2.",
+      "critical": false,
+      "topic": "06.01"
+    },
+    "06.01-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "90/360.",
+      "critical": false,
+      "topic": "06.01"
+    },
+    "06.01-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Koruma toprağına bağlı referans ciddi tehlike oluşturabilir.",
+      "critical": true,
+      "topic": "06.01"
+    },
+    "06.02-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "12×√0,25.",
+      "critical": false,
+      "topic": "06.02"
+    },
+    "06.02-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "T=1 ms, 1×0,25.",
+      "critical": false,
+      "topic": "06.02"
+    },
+    "06.02-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Sürücü zamanlaması güvenilir güç dönüşümü sağlar.",
+      "critical": false,
+      "topic": "06.02"
+    },
+    "06.03-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Çıkış genellikle yalnız aşağı çeker.",
+      "critical": false,
+      "topic": "06.03"
+    },
+    "06.03-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Giriş mutlak sınırı ve toleransı doğrulanmalı.",
+      "critical": false,
+      "topic": "06.03"
+    },
+    "06.03-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Zamanlama gözlenir.",
+      "critical": false,
+      "topic": "06.03"
+    },
+    "06.04-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "3,3/4096 V.",
+      "critical": false,
+      "topic": "06.04"
+    },
+    "06.04-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Yüksek frekansın yanlış düşük frekansta görünmesi.",
+      "critical": false,
+      "topic": "06.04"
+    },
+    "06.04-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Referans değişimi ölçüm kazancını etkiler.",
+      "critical": false,
+      "topic": "06.04"
+    },
+    "06.05-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "1/16e6.",
+      "critical": false,
+      "topic": "06.05"
+    },
+    "06.05-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Hassas resonatör devresi yüklenebilir.",
+      "critical": false,
+      "topic": "06.05"
+    },
+    "06.05-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Haberleşme zamanlamaları farklıdır.",
+      "critical": false,
+      "topic": "06.05"
+    },
+    "06.01-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "1/2000 s.",
+      "critical": false,
+      "topic": "06.01"
+    },
+    "06.02-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Açık süre/periyot.",
+      "critical": false,
+      "topic": "06.02"
+    },
+    "06.03-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Her iki giriş 1 olmadıkça çıkış 0.",
+      "critical": false,
+      "topic": "06.03"
+    },
+    "06.04-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "2^12.",
+      "critical": false,
+      "topic": "06.04"
+    },
+    "06.05-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Frekans kararlılığı için kompanzasyon.",
+      "critical": false,
+      "topic": "06.05"
+    }
+  }
+}

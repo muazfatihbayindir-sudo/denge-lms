@@ -1,0 +1,216 @@
+{
+  "id": "ELE-04",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "04.01-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Bu model doyumda geçerli değildir.",
+      "critical": false,
+      "topic": "04.01"
+    },
+    "04.02-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "RDS(on) ölçüm şartı ayrı verilmiştir.",
+      "critical": false,
+      "topic": "04.02"
+    },
+    "04.03-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "G-S durumu kontrol edilmelidir.",
+      "critical": false,
+      "topic": "04.03"
+    },
+    "04.04-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Çalışma şartlarına bağlı watt cinsindedir.",
+      "critical": false,
+      "topic": "04.04"
+    },
+    "04.05-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "İki yönlü güç anahtarıdır.",
+      "critical": false,
+      "topic": "04.05"
+    },
+    "04.06-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Dinamik, termal ve güvenlik parametreleri gerekir.",
+      "critical": false,
+      "topic": "04.06"
+    },
+    "04.01-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "80×0,1=8.",
+      "critical": false,
+      "topic": "04.01"
+    },
+    "04.01-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Datasheet koşulu gerekir.",
+      "critical": false,
+      "topic": "04.01"
+    },
+    "04.01-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "DMM tüm parametreleri ölçmez.",
+      "critical": false,
+      "topic": "04.01"
+    },
+    "04.02-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Kapalı Gate şartında gövde diyodu görünür.",
+      "critical": false,
+      "topic": "04.02"
+    },
+    "04.02-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Sürücü geçiş hızını ve kaybı etkiler.",
+      "critical": false,
+      "topic": "04.02"
+    },
+    "04.02-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "SOA, hız, gate ve termal şartlar gerekir.",
+      "critical": false,
+      "topic": "04.02"
+    },
+    "04.03-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Karakterizasyon cihazı yerine geçmez.",
+      "critical": false,
+      "topic": "04.03"
+    },
+    "04.03-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Canlı enerji tehlikesini önle.",
+      "critical": true,
+      "topic": "04.03"
+    },
+    "04.03-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Tekrarlı arızanın nedeni devrenin başka bölümü olabilir.",
+      "critical": false,
+      "topic": "04.03"
+    },
+    "04.04-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "P=2×20.",
+      "critical": false,
+      "topic": "04.04"
+    },
+    "04.04-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Modül ve paket farklılaşır.",
+      "critical": false,
+      "topic": "04.04"
+    },
+    "04.04-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Yüksek enerji için ayrı yetki ve güvenlik şartı gerekir.",
+      "critical": true,
+      "topic": "04.04"
+    },
+    "04.05-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Kilitleme ve tutma ayrı koşullardır.",
+      "critical": false,
+      "topic": "04.05"
+    },
+    "04.05-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "İşlevsel parametreler ve güvenlik önemlidir.",
+      "critical": false,
+      "topic": "04.05"
+    },
+    "04.05-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Yetkin fonksiyon testi ayrı gerekir.",
+      "critical": false,
+      "topic": "04.05"
+    },
+    "04.06-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Basit toplam kayıp modeli.",
+      "critical": false,
+      "topic": "04.06"
+    },
+    "04.06-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Gate kontrolü anahtarlama davranışını belirler.",
+      "critical": false,
+      "topic": "04.06"
+    },
+    "04.06-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Sistem seviyesinde tasarım gerekli.",
+      "critical": false,
+      "topic": "04.06"
+    },
+    "04.01-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "B-E ve B-C ileri kutuplanır.",
+      "critical": false,
+      "topic": "04.01"
+    },
+    "04.02-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "VGS kanal davranışını kontrol eder.",
+      "critical": false,
+      "topic": "04.02"
+    },
+    "04.03-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "100×0,020=2.",
+      "critical": false,
+      "topic": "04.03"
+    },
+    "04.04-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Bipolar akım yolunu Gate kontrol eder.",
+      "critical": false,
+      "topic": "04.04"
+    },
+    "04.05-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Ana akım tutma akımının altına düşerse kapanabilir.",
+      "critical": false,
+      "topic": "04.05"
+    },
+    "04.06-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Teknoloji ve model farklıdır.",
+      "critical": false,
+      "topic": "04.06"
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "ELE-10",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "10.01-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Akım yokken gerilim değişir.",
+      "critical": false,
+      "topic": "10.01"
+    },
+    "10.02-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Test koşulu imzayı etkiler.",
+      "critical": false,
+      "topic": "10.02"
+    },
+    "10.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Modüler sistemdir.",
+      "critical": false,
+      "topic": "10.03"
+    },
+    "10.04-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Gate gerilimine göre drain akımı.",
+      "critical": false,
+      "topic": "10.04"
+    },
+    "10.05-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Farklı BOM farklı imza verir.",
+      "critical": false,
+      "topic": "10.05"
+    },
+    "10.01-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Gerilim çok düşük, akım değişir.",
+      "critical": false,
+      "topic": "10.01"
+    },
+    "10.01-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "İmza eşdeğer tüm yolların sonucudur.",
+      "critical": false,
+      "topic": "10.01"
+    },
+    "10.01-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Test cihazı ve çalışan güvenliği.",
+      "critical": true,
+      "topic": "10.01"
+    },
+    "10.02-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Görsel kıyaslamayı kolaylaştırır.",
+      "critical": false,
+      "topic": "10.02"
+    },
+    "10.02-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Fark kök neden kanıtı değildir.",
+      "critical": false,
+      "topic": "10.02"
+    },
+    "10.02-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "İzolasyon ve referans sınırları doğrulanır.",
+      "critical": true,
+      "topic": "10.02"
+    },
+    "10.03-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Karşılaştırılabilir iş akışı.",
+      "critical": false,
+      "topic": "10.03"
+    },
+    "10.03-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Fonksiyon testi ayrı.",
+      "critical": false,
+      "topic": "10.03"
+    },
+    "10.03-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Test aracının güvenli sınırı korunur.",
+      "critical": true,
+      "topic": "10.03"
+    },
+    "10.04-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "100×0,05.",
+      "critical": false,
+      "topic": "10.04"
+    },
+    "10.04-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Test amacı ve koşulları farklı.",
+      "critical": false,
+      "topic": "10.04"
+    },
+    "10.04-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Özel güvenlik fikstürleri gerekir.",
+      "critical": true,
+      "topic": "10.04"
+    },
+    "10.05-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "−2/40×100.",
+      "critical": false,
+      "topic": "10.05"
+    },
+    "10.05-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Önce referansın yeterliliği doğrulanır.",
+      "critical": false,
+      "topic": "10.05"
+    },
+    "10.05-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Bileşen ve enerji sınırları şart.",
+      "critical": true,
+      "topic": "10.05"
+    },
+    "10.01-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Analog imza V-I düzlemidir.",
+      "critical": false,
+      "topic": "10.01"
+    },
+    "10.02-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Kıyaslanabilir referans gerekir.",
+      "critical": false,
+      "topic": "10.02"
+    },
+    "10.03-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Analog karşılaştırma modülüdür.",
+      "critical": false,
+      "topic": "10.03"
+    },
+    "10.04-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Düşük enerji analizörü.",
+      "critical": false,
+      "topic": "10.04"
+    },
+    "10.05-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Paralel yollar ve düşük gerilim çekirdek hatları olabilir.",
+      "critical": false,
+      "topic": "10.05"
+    }
+  }
+}

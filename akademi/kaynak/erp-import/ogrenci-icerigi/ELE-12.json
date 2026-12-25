@@ -1,0 +1,535 @@
+{
+  "id": "ELE-12",
+  "number": 12,
+  "title": "Endüstriyel uygulamalar — X-ray güvenlik sistemleri",
+  "subtitle": "Jeneratör, dedektör, kontrol, IPC, konveyör ve radyasyon güvenliği.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "12.01",
+      "title": "X-ray fiziği ve güvenlik cihazı mimarisi",
+      "minutes": 65,
+      "goal": "X ışını üretimi, soğurma ve tarama bloklarını anlamak.",
+      "body": "<p>Wilhelm Conrad Röntgen 1895&#x27;te X ışınlarını keşfetti. X ışını elektromanyetik radyasyondur. Tüp içinde katottan yayılan elektronlar elektrik alanla hızlandırılır, anotta etkileşim sonucu frenleme ve karakteristik fotonlar oluşabilir. Tüp gerilimi, akımı, malzeme ve filtrasyon spektrumu etkiler. Burada fiziksel kavramlar anlatılır; tüp sürme veya HV oluşturma ayarları verilmez.</p><h3>Sistem</h3><p>Kabinli güvenlik tarayıcısında ışın kaynağı, korumalı muhafaza, dedektör, veri toplama, IPC/işlemci, konveyör, I/O ve emniyet devreleri bulunur. Malzeme ve kalınlıklara göre zayıflama farkı görüntü sinyali oluşturur. Marka-model mimarisi, geometri, çoklu görüntü ve algoritma farklıdır.</p><h3>Güvenlik</h3><p>İnterlock, uyarı, ekranlama, perde ve emniyet işlevleri sistemin ayrılmaz parçasıdır. Teori HV veya radyasyon iş izni değildir. Çalışma/servis kabulü Türkiye&#x27;de geçerli yetki, kurum İSG/radyasyon prosedürü ve OEM şartıyla yürütülür.</p>",
+      "example": "Tek enerjili ideal model I/I0=e^(−µx). Normalize µx=0,7 ise yaklaşık %50 sinyal kalır; gerçek polikromatik tarayıcıda bu tek başına görüntü veya doz hesabı değildir.",
+      "industry": "PG DH 5030 AC, Heimann/Smiths, Rapiscan veya diğer kabinli sistemler model belgeye göre farklıdır.",
+      "safety": "Radyasyon üretimi, koruma perdesi/interlock müdahalesi ve HV testleri yalnız ayrı yetkilendirme; eğitimde ışın üretimi yok.",
+      "check": {
+        "stem": "X ışını hangi tür enerjidir?",
+        "options": [
+          "Ses",
+          "Manyetik motor torku",
+          "DC direnç",
+          "Elektromanyetik radyasyon"
+        ],
+        "topic": "12.01",
+        "critical": false,
+        "id": "12.01-check-1"
+      },
+      "lab": "attenuation",
+      "images": [],
+      "diagram": "topic-12-01",
+      "legacy": null,
+      "visual": [
+        "X-ray kaynağı",
+        "Korumalı tarama",
+        "Dedektör / görüntü"
+      ]
+    },
+    {
+      "id": "12.02",
+      "title": "Jeneratörün güç ve kontrol blokları",
+      "minutes": 70,
+      "goal": "Jeneratörün ortak işlevlerini, farklı devre mimarilerini ayır.",
+      "body": "<p>X-ray jeneratörleri kontrollü tüp beslemesini sağlar. Kavramsal olarak giriş/besleme, güç dönüştürücü (tasarıma göre MOSFET/IGBT), sürücü, kontrol/geri besleme, filament işlevi, HV oluşturma/izolasyon ve koruma bulunabilir. Tek tank veya ayrı modül tasarımları vardır. Pinler, gerilimler, HV bağlantıları ve test düzeni marka-model bazlıdır; biri diğerinin servis talimatı değildir.</p><h3>Kart rolleri</h3><p>Güç kartı enerji dönüşümü; kontrol kartı komut ve izleme; gate driver anahtar kontrolü; yardımcı SMPS mantık ve izole rayları; feedback akım/gerilim bilgisi; koruma arıza halinde güvenli koşula geçiş sağlar. Bir alarm yalnızca arızanın görüldüğü işlevi bildirir, kök neden değildir.</p><h3>Atölye sınırı</h3><p>Enerjisiz düşük voltaj kontrol kartı için OEM tanımlı izolasyon ve fixture sonrası görsel/ASA/ayrık komponent analizi yapılabilir. Jeneratör HV tankı açılması, tüp sürülmesi, enerjili primer veya HV çıkış testi bu paketin uygulama kapsamı dışındadır. Üretici yetkisi, kapalı güvenlik altyapısı ve radyasyon güvenlik sorumluluğu önceliktir.</p>",
+      "example": "Kurgusal hata kaydı: “jeneratör hazır değil”; yardımcı besleme, haberleşme, emniyet izinleri ve OEM logları kontrol edilmesi gereken farklı bloklardır. Emniyet izinleri test için taklit edilmez.",
+      "industry": "Her modelde işlevsel güç ve kontrol zinciri ortak olabilir; fiziksel kart eşdeğerliği varsayılmaz.",
+      "safety": "Kabin ve jeneratör emniyet mekanizmaları değiştirilemez; HV/radyasyon test yetkisi bu modül ile kazanılmaz.",
+      "check": {
+        "stem": "Jeneratör kontrol kartı ne yapar?",
+        "options": [
+          "Bütün modellerde aynı pinout",
+          "Komut, geri besleme ve korumayı yönetir",
+          "Sadece konveyör",
+          "Sadece görüntü kaydı"
+        ],
+        "topic": "12.02",
+        "critical": false,
+        "id": "12.02-check-1"
+      },
+      "lab": "workflow",
+      "images": [],
+      "diagram": "topic-12-02",
+      "legacy": null,
+      "visual": [
+        "Güç / kontrol",
+        "İzole jeneratör işlevi",
+        "Tüp / emniyet"
+      ]
+    },
+    {
+      "id": "12.03",
+      "title": "Dedektör kristalleri ve fotodiyot dizileri",
+      "minutes": 70,
+      "goal": "Sintilatör, direkt/dolaylı dönüşüm, dual enerji ve optik koşullar.",
+      "body": "<p>Dolaylı dönüşümlü X-ray algılamada sintilatör soğurduğu X-ray foton enerjisinin bir kısmını görünür ışığa dönüştürür. Silisyum fotodiyot dizileri ışık şiddetine bağlı akım üretir. CsI(Tl) talyum katkılı sezyum iyodür, GOS gadolinyum oksisülfür seramik, CdWO₄ kadmiyum tungstat örnek sintilatör malzemeleridir. Her model aynı malzemeyi kullanmaz. Yoğunluk, ışık verimi, tepki/afterglow, spektral eşleşme ve mekanik/çevresel dayanım değerlendirilir.</p><h3>Kuvars farkı</h3><p>Kuvars rezonatör saat/frekans üretimine hizmet eder; sintilatör radyasyonu ışığa dönüştürür. İkisi kristal olabilir ama işlev ve testleri farklıdır. Hamamatsu bazı Si dizilerini CsI(Tl) veya GOS ile sunar; bazı iki katmanlı modeller dual enerji kullanımına uygundur.</p><h3>Çift enerji</h3><p>Farklı spektral duyarlılık/filtrasyonla iki veri kanalı elde edilebilir; kalibrasyon ve algoritma malzeme sınıflandırmasına yardımcı olur. Renk etiketleri model ve algoritma bağımlıdır. Dedektör kristalini açmak, kırmak, değiştirmek, solventle temizlemek OEM yetkisi/kimyasal güvenlik gerektirir.</p>",
+      "example": "LED optik eğitiminde normalize ışık 50 birim ve duyarlılık 0,02 µA/birim ise örnek akım 1 µA; X-ray dozu veya gerçek dedektör kalibrasyonu değildir.",
+      "industry": "Bagaj X-ray line array/DAS; Hytera kuvars veya TCXO ile kavramsal fark.",
+      "safety": "Radyasyon kullanmadan LED simülasyonu. Kristal/panel açma veya malzeme müdahalesi yok.",
+      "check": {
+        "stem": "CsI(Tl) sintilatör ne yapar?",
+        "options": [
+          "X-ray enerjisini ışık sinyaline dönüştürür",
+          "RF anten uyumu",
+          "Saat frekansı çıkarır",
+          "Motor torku"
+        ],
+        "topic": "12.03",
+        "critical": false,
+        "id": "12.03-check-1"
+      },
+      "lab": "photo",
+      "images": [],
+      "diagram": "topic-12-03",
+      "legacy": null,
+      "visual": [
+        "Sintilatör",
+        "Fotodiyot dizisi",
+        "Kanal akımı"
+      ]
+    },
+    {
+      "id": "12.04",
+      "title": "DAS, TIA, ADC, ASIC ve görüntü arızaları",
+      "minutes": 65,
+      "goal": "Kanal sinyal zinciri, kalibrasyon ve hat tiplerini yorumla.",
+      "body": "<p>Fotodiyot akımı TIA/ön yükselteçle gerilime, filtre ve örnekleme ile ADC koduna dönüştürülebilir. ASIC çoklu kanal işlevlerini entegre edebilir; FPGA zamanlama/veri toplama ve arayüz, DAS veri toplama ve iletişim bloğu, IPC görüntü işleme ve kullanıcı arayüzü görevini üstlenebilir. Her modelde dağılım farklı.</p><h3>Hata sınıfları</h3><p>Tek çizgi/kanal sapması: dedektör kanalı, konnektör, kanal elektroniği veya kalibrasyon. Tüm görüntü yok: kaynak, emniyet izin durumu, besleme, DAS iletişimi, IPC veya kontrol. Gürültü, ofset, doyum, sıcaklık ve besleme ripple benzer belirtiler oluşturabilir. Görüntüdeki şerit kesin kristal arızası değildir.</p><h3>Kalibrasyon</h3><p>Dark/offset ve gain kalibrasyon kavramları farklı kanalların yanıtını normalize etmeye yardım eder. Gerçek blank/dark/gain prosedürü yalnız OEM ve radyasyon yetkilendirmesiyle. Sadece sentetik sayısal kanal verisi kullanarak sapma hesabı yapılır.</p>",
+      "example": "Kurgusal referans kanal 1200 kod, şüpheli 900 kod: −%25 sapma. Bunun nedeni optik, analog, bağlantı veya dijital kalibrasyon olabilir.",
+      "industry": "X-ray dedektör-DAS-IPC arayüzü; telsiz ADC/baseband zinciriyle ortak ölçüm mantığı.",
+      "safety": "Gerçek kalibrasyon ve ışınlı test kapsam dışıdır; güvenli LED/sentetik veri.",
+      "check": {
+        "stem": "TIA'nın görevi?",
+        "options": [
+          "X-ray üretmek",
+          "Fotodiyot akımını gerilime çevirmek",
+          "Motor sürmek",
+          "RF röle kurmak"
+        ],
+        "topic": "12.04",
+        "critical": false,
+        "id": "12.04-check-1"
+      },
+      "lab": "deviation",
+      "images": [],
+      "diagram": "topic-12-04",
+      "legacy": null,
+      "visual": [
+        "Fotodiyot / TIA",
+        "ADC / DAS",
+        "IPC / görüntü"
+      ]
+    },
+    {
+      "id": "12.05",
+      "title": "IPC/PC kurulumu, konfigürasyon ve I/O",
+      "minutes": 65,
+      "goal": "Model bazlı yazılım/ayar kayıtlarını güvenli yönet.",
+      "body": "<p>Endüstriyel PC (IPC) işletim sistemi, görüntü kartı/arayüz, cihaz yazılımı, ağ, veri depolama ve log görevlerini yerine getirebilir. Önce model, seri no, endüstriyel PC donanımı, OEM imaj/yazılım sürümü, lisans, sürücüler ve uyumlu kart revizyonu belirlenir. Model bazında IP/adres, port, kamera/dedektör eşleşmesi ve konveyör ayarı değişebilir.</p><h3>Kurulum kaydı</h3><p>Yetkili servis dokümanı, orijinal yedek/imaj ve checksum, mevcut parametrelerin yetkili yedeği, değişiklik onay numarası, işletim sistemi/driver, OEM uygulama sürümü, bağlantı testi ve geri dönüş planı. Parametreler gerçek belgeyle doldurulur; güvenlik parola/kalibrasyon/interlock ayarları rastgele değiştirilmez. OEM lisans ve erişim hakları korunur.</p><h3>Birim görevi</h3><p>Güvenlik teknik servisinden model bazında PC kurulumu, sistem konfigürasyonu ve gerçek arıza kabul eğitimleri istenmişti. Denge Akademi için model alt eğitimi şablonu oluşturulur; belgeler gelince ayrıntılar üretici tarafından onaylanır.</p>",
+      "example": "Örnek kayıt: PG DH 5030 AC, seri [doldur], IPC imaj sürümü [OEM], konfigürasyon yedeği [yetkili dosya], test sonucu [kriter]. Sayısal ayar uydurulmaz.",
+      "industry": "PG DH, Heimann veya Rapiscan gibi farklı model platformlarında servis dokümanı ile kontrollü kurulum.",
+      "safety": "Yalnız yetkili imaj/firmware, yedek ve erişim; güvenlik sistemleri bypass veya lisans aşma yok.",
+      "check": {
+        "stem": "IPC yeniden kurulumda ilk bilgi?",
+        "options": [
+          "Her cihaz aynı IP",
+          "Rastgele Windows imajı",
+          "Model, seri, OEM sürümü ve yedek",
+          "Kayıtsız yükleme"
+        ],
+        "topic": "12.05",
+        "critical": false,
+        "id": "12.05-check-1"
+      },
+      "lab": "workflow",
+      "images": [],
+      "diagram": "topic-12-05",
+      "legacy": null,
+      "visual": [
+        "Model / seri no",
+        "Onaylı imaj / ayar",
+        "Test / geri dönüş"
+      ]
+    },
+    {
+      "id": "12.06",
+      "title": "Konveyör, motor, sensör ve arıza kabulü",
+      "minutes": 65,
+      "goal": "Motor/VFD, mekanik yük, sensör zinciri ve güvenli kalite.",
+      "body": "<p>Konveyör motoru, redüktör, bant, silindirler, sürücü/role ve sensörler beraber çalışır. Motor etiketi, kutup sayısı, frekans, devir, güç ve akım değerleri model bazlıdır. Asenkron motor senkron hızı 120f/p; kayma nedeniyle rotor hızı daha düşüktür. Motor dönmüyorsa mekanik sıkışma, güç, emniyet izinleri, komut, sürücü ve sensör durumu farklı hipotezlerdir.</p><h3>Kabul</h3><p>Ürün şikâyeti, model/seri, mekanik durum, OEM konveyör test planı, ışınsız eğitim hareket benzetimi ve yetkili kontrol. Kabin koruma, güvenlik uyarıları, interlock ve radyasyon kabulü yalnız yetkili fonksiyon, validasyon ve yerel mevzuatla. Ölçüm cihazı kalibrasyonu kayıtlı olmalı.</p><h3>Atölye altyapısı</h3><p>Enerjisiz ESD kart teşhis ve izole düşük gerilim eğitim alanı; ayrı kontrollü yetkili HV/radyasyon alanı tasarımı, risk değerlendirmesi, üretici test düzeni, ölçüm/dosimetri yetkisi ve kalite serbest bırakma. Bu modül altyapı kapsamını tanımlar, jeneratör test kabini yapım talimatı vermez.</p>",
+      "example": "4 kutup, 50 Hz, rotor 1440 d/d → 1500 d/d senkron, kayma %4. Redüktör 30:1 ideal çıkış hızı 48 d/d; gerçek motor etiketi ve mekanik koşula göre.",
+      "industry": "Güvenlik teknik servisinde X-ray konveyör ve kontrol arızalarını güç/jeneratör arızasından ayırma.",
+      "safety": "Bant/dişli sıkışması için mekanik enerji izolasyonu. Işın/HV/radyasyon ve emniyet testleri ayrı yetki.",
+      "check": {
+        "stem": "4 kutup 50 Hz senkron hız?",
+        "options": [
+          "750 d/d",
+          "50 d/d",
+          "1500 d/d",
+          "3000 d/d"
+        ],
+        "topic": "12.06",
+        "critical": false,
+        "id": "12.06-check-1"
+      },
+      "lab": "slip",
+      "images": [],
+      "diagram": "topic-12-06",
+      "legacy": null,
+      "visual": [
+        "Motor / sürücü",
+        "Redüktör / bant",
+        "Sensör / kontrol"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "Dedektör sistemin görevi?",
+      "options": [
+        "Geçen radyasyonun sinyalini algılamak",
+        "Konveyör sürmek zorunlu",
+        "Kabin açmak",
+        "Tüp gerilimini rastgele artırmak"
+      ],
+      "topic": "12.01",
+      "critical": false,
+      "id": "12.01-pre-1"
+    },
+    {
+      "stem": "IGBT arızası mutlaka kök neden mi?",
+      "options": [
+        "Sadece sigorta",
+        "Hayır, sürücü/yük/termal etkiler olabilir",
+        "Her zaman dedektör",
+        "Evet"
+      ],
+      "topic": "12.02",
+      "critical": false,
+      "id": "12.02-pre-1"
+    },
+    {
+      "stem": "Kuvars kristal ile sintilatör aynı işlev mi?",
+      "options": [
+        "İkisi de fotodiyot",
+        "Hayır",
+        "İkisi akım shuntı",
+        "Evet"
+      ],
+      "topic": "12.03",
+      "critical": false,
+      "id": "12.03-pre-1"
+    },
+    {
+      "stem": "DAS neyi ifade eder?",
+      "options": [
+        "Diyot akım sınırı",
+        "RF anten",
+        "Motor kondansatörü",
+        "Veri toplama sistemi"
+      ],
+      "topic": "12.04",
+      "critical": false,
+      "id": "12.04-pre-1"
+    },
+    {
+      "stem": "Checksum hangi amaçla kullanılır?",
+      "options": [
+        "Diyot ölçmeye",
+        "Dosya bütünlüğünü doğrulamaya",
+        "Radyasyonu azaltmaya",
+        "RF güç artırmaya"
+      ],
+      "topic": "12.05",
+      "critical": false,
+      "id": "12.05-pre-1"
+    },
+    {
+      "stem": "Motor 1440 d/d, senkron 1500 ise kayma?",
+      "options": [
+        "%60",
+        "%96",
+        "%4",
+        "%0"
+      ],
+      "topic": "12.06",
+      "critical": false,
+      "id": "12.06-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "µx=0,7 ideal iletim yaklaşık?",
+      "options": [
+        "%70",
+        "%0",
+        "%140",
+        "%50"
+      ],
+      "topic": "12.01",
+      "critical": false,
+      "id": "12.01-post-1"
+    },
+    {
+      "stem": "Markalar arası test limitleri aynı mı?",
+      "options": [
+        "Sadece kV aynı",
+        "Hayır, model ve revizyona göre",
+        "Evet",
+        "Jeneratör aynıysa kesin"
+      ],
+      "topic": "12.01",
+      "critical": false,
+      "id": "12.01-post-2"
+    },
+    {
+      "stem": "Interlock devre dışı bırakılarak eğitim yapılır mı?",
+      "options": [
+        "Evet",
+        "Kesinlikle hayır",
+        "Perde varsa olur",
+        "Sadece kısa süre"
+      ],
+      "topic": "12.01",
+      "critical": true,
+      "id": "12.01-post-3"
+    },
+    {
+      "stem": "“Jeneratör hazır değil” ne anlama gelir?",
+      "options": [
+        "Güvenlik atlanabilir",
+        "Tüp kesin arızalı",
+        "İşlevsel belirti; OEM log ve izinleri incelemek gerekir",
+        "Her zaman motordur"
+      ],
+      "topic": "12.02",
+      "critical": false,
+      "id": "12.02-post-1"
+    },
+    {
+      "stem": "Güç kartları farklı marka arasında birebir muadil mi?",
+      "options": [
+        "Konnektör aynıysa",
+        "Evet",
+        "Sadece aynı paket yeterli",
+        "Hayır"
+      ],
+      "topic": "12.02",
+      "critical": false,
+      "id": "12.02-post-2"
+    },
+    {
+      "stem": "Jeneratör HV tankı/çıktısı bu eğitimde canlı test edilir mi?",
+      "options": [
+        "Evet",
+        "Kabin kapalıysa her zaman",
+        "Hayır",
+        "Sadece DMM yeterli"
+      ],
+      "topic": "12.02",
+      "critical": true,
+      "id": "12.02-post-3"
+    },
+    {
+      "stem": "Dual enerji ne kullanabilir?",
+      "options": [
+        "Aynı renk etiketi her cihazda",
+        "Farklı spektral duyarlılığa sahip kanallar",
+        "Yalnız kalınlık",
+        "İki motor"
+      ],
+      "topic": "12.03",
+      "critical": false,
+      "id": "12.03-post-1"
+    },
+    {
+      "stem": "50 birim×0,02 µA/birim?",
+      "options": [
+        "0,02 µA",
+        "1 µA",
+        "50 µA",
+        "100 µA"
+      ],
+      "topic": "12.03",
+      "critical": false,
+      "id": "12.03-post-2"
+    },
+    {
+      "stem": "Dedektör kristalini açıp kırarak inceleme?",
+      "options": [
+        "Radyasyonla kontrol",
+        "Hayır; OEM onayı ve uygun güvenlik gerekir",
+        "Normal eğitim",
+        "Solvent uygula"
+      ],
+      "topic": "12.03",
+      "critical": true,
+      "id": "12.03-post-3"
+    },
+    {
+      "stem": "1200→900 kod sapma?",
+      "options": [
+        "−%75",
+        "+%33",
+        "−%25",
+        "+%25"
+      ],
+      "topic": "12.04",
+      "critical": false,
+      "id": "12.04-post-1"
+    },
+    {
+      "stem": "Tek çizgi görüntü kusuru kesin kristal arızası mı?",
+      "options": [
+        "Hayır; kanal, bağlantı ve kalibrasyon da olabilir",
+        "Yalnız IPC",
+        "Evet",
+        "Yalnız konveyör"
+      ],
+      "topic": "12.04",
+      "critical": false,
+      "id": "12.04-post-2"
+    },
+    {
+      "stem": "Gerçek dark/gain ışınlı kalibrasyon kim yapar?",
+      "options": [
+        "Yetkili rol, OEM prosedürü ve uygun radyasyon güvenliğiyle",
+        "Sadece DMM ile",
+        "Interlock iptal edilerek",
+        "Her kursiyer"
+      ],
+      "topic": "12.04",
+      "critical": true,
+      "id": "12.04-post-3"
+    },
+    {
+      "stem": "Parametre yedeği neden alınır?",
+      "options": [
+        "Parola paylaşımı için",
+        "Gerekmez",
+        "Güvenlik iptali için",
+        "Kontrollü geri dönüş ve kayıt"
+      ],
+      "topic": "12.05",
+      "critical": false,
+      "id": "12.05-post-1"
+    },
+    {
+      "stem": "Marka/model ayarları bilinmiyorsa?",
+      "options": [
+        "Tahmin edilir",
+        "OEM belge/servis eğitimi istenir",
+        "Rastgele değere ayarlanır",
+        "Diğer cihazdan aynen alınır"
+      ],
+      "topic": "12.05",
+      "critical": false,
+      "id": "12.05-post-2"
+    },
+    {
+      "stem": "Emniyet konfigürasyonu erişim kısıtı aşılır mı?",
+      "options": [
+        "Evet",
+        "Hayır",
+        "Sadece servis etiketi varsa",
+        "Kısa süreli"
+      ],
+      "topic": "12.05",
+      "critical": true,
+      "id": "12.05-post-3"
+    },
+    {
+      "stem": "Konveyör hareket yoksa ilk yaklaşım?",
+      "options": [
+        "Sadece motoru değiştir",
+        "Mekanik, kontrol, emniyet ve besleme hipotezleri",
+        "Jeneratör voltajını artır",
+        "Interlock köprüle"
+      ],
+      "topic": "12.06",
+      "critical": false,
+      "id": "12.06-post-1"
+    },
+    {
+      "stem": "Kalite kabulü için hangi belge?",
+      "options": [
+        "Kayıt gereksiz",
+        "Sadece fan dönüyor",
+        "OEM test planı ve yetkili güvenlik doğrulaması",
+        "Sadece görüntü var"
+      ],
+      "topic": "12.06",
+      "critical": false,
+      "id": "12.06-post-2"
+    },
+    {
+      "stem": "Radyasyon/HV test altyapısı nasıl olmalıdır?",
+      "options": [
+        "Interlock'suz",
+        "Ayrı yetkilendirilmiş ve risk değerlendirmeli",
+        "Yalnız sıradan DMM",
+        "Açık atölye tezgâhı"
+      ],
+      "topic": "12.06",
+      "critical": true,
+      "id": "12.06-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-11"
+  ],
+  "sources": [
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "FDA — Cabinet X-ray systems, güvenlik fonksiyonları",
+      "https://www.fda.gov/radiation-emitting-products/security-systems/cabinet-x-ray-systems-closed-x-ray-systems",
+      "Uluslararası teknik referans; Türkiye mevzuatı ve OEM yetkisi ayrı"
+    ],
+    [
+      "Hamamatsu — Si fotodiyot dizileri",
+      "https://www.hamamatsu.com/us/en/product/optical-sensors/x-ray-sensor/x-ray-si-photodiode-array.html",
+      "CsI(Tl), GOS ve baggage inspection"
+    ],
+    [
+      "Hamamatsu — S12363-321",
+      "https://www.hamamatsu.com/us/en/product/optical-sensors/photodiodes/si-photodiode-array/si-photodiode-array/S12363-321.html",
+      "İki katmanlı dual energy uygulaması"
+    ],
+    [
+      "IAEA — Diagnostic Radiology Physics (temel fizik)",
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1564webNew-74666420.pdf",
+      "Fizik prensipleri; güvenlik X-ray servis talimatı değil"
+    ]
+  ],
+  "objectives": [
+    "X-ray fizik ve fonksiyonel blokları açıkla",
+    "Jeneratör, dedektör, IPC ve konveyör arızalarını ayır",
+    "Kristal, fotodiyot, TIA/ADC/DAS zincirini yorumla",
+    "OEM model bazlı bakım/PC konfigürasyon ve kabul sınırlarını bil"
+  ],
+  "practical": [
+    "Örnek X-ray sisteminde işlev bloklarını çiz",
+    "LED optik benzetiminde dedektör sinyal zincirini açıkla",
+    "Kurgusal hata kayıtlarından güvenli hipotez oluştur",
+    "OEM model dosyası ve konfigürasyon kayıt şablonunu doldur",
+    "Radyasyon/HV güvenlik yetki sınırını eksiksiz belirt"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 400,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

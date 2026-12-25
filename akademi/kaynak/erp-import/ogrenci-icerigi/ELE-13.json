@@ -1,0 +1,545 @@
+{
+  "id": "ELE-13",
+  "number": 13,
+  "title": "Endüstriyel uygulamalar — Hytera telsiz ve röle sistemleri",
+  "subtitle": "RF, DMR, RX/TX zinciri, ölçüm ve üretici kabulü.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "13.01",
+      "title": "RF temelleri, VHF/UHF ve dB/dBm",
+      "minutes": 65,
+      "goal": "Dalga boyu, logaritmik güç ve anten kazancını anlayabil.",
+      "body": "<p>RF elektromanyetik dalgaların radyo frekansı aralığını ifade eder. Serbest uzayda λ=c/f; kablo/PCB&#x27;de yayılma hızı ortamla değişir. VHF ve UHF bant sınıfları farklı frekans aralıklarıdır; cihazın gerçek bandı ve yetkili frekans bilgisi model/yerel mevzuata bağlıdır. RF ölçümünde 50 Ω karakteristik empedans yaygındır.</p><h3>dB büyüklükleri</h3><p>Güç oranı dB=10log10(P2/P1); eşit empedansta gerilim/genlik için 20log10(V2/V1). dBm 1 mW referanslı mutlak güç: P(mW)=10^(dBm/10). dBi izotropik antene göre kazançtır, güç dBm ile aynı değildir. Kablo/attenuator kaybı uygun koşulda dB olarak link hesabına eklenir.</p><h3>Örnek</h3><p>Anten, koaksiyel kablo, matching, konnektör ve ekranlama RF sisteminin bir parçasıdır. RF sinyalini rastgele DMM/scope girişine bağlama.</p>",
+      "example": "450 MHz serbest uzay dalga boyu ≈0,667 m; 30 dBm=1000 mW=1 W. 3 dB yaklaşık iki kat güç oranıdır.",
+      "industry": "Hytera VHF/UHF el telsizi ve röleleri; model bandı, ülke izinleri ve cihaz limitleri ayrı.",
+      "safety": "RF yayın ancak yetkili frekans/uygun kontrollü test altyapısında; bu ders hesaplama/sanal uygulamadır.",
+      "check": {
+        "stem": "dBm referansı nedir?",
+        "options": [
+          "1 V",
+          "1 Ω",
+          "1 W",
+          "1 mW"
+        ],
+        "topic": "13.01",
+        "critical": false,
+        "id": "13.01-check-1"
+      },
+      "lab": "rfpower",
+      "images": [],
+      "diagram": "topic-13-01",
+      "legacy": null,
+      "visual": [
+        "RF frekans",
+        "Dalga boyu / dB",
+        "Anten / yük"
+      ]
+    },
+    {
+      "id": "13.02",
+      "title": "50 Ω, VSWR, return loss ve duplexer",
+      "minutes": 65,
+      "goal": "Yansıma katsayısı, uyum ve anten hattını yorumla.",
+      "body": "<p>Karakteristik empedans ile yük empedansı uyumsuzsa dalganın bir kısmı yansır. Γ=(ZL−Z0)/(ZL+Z0) (ideal dirençli örnek); VSWR=(1+|Γ|)/(1−|Γ|); return loss=−20log10|Γ|. Yansıyan güç oranı |Γ|². Kompleks empedans ve frekans bağımlılığı VNA ile incelenebilir.</p><h3>Hat elemanları</h3><p>Dummy load RF gücünü güvenli yükte sonlandırır; frekans, sürekli/darbe güç ve soğutma şartı önemlidir. Attenuator giriş limitini ve ölçüm aralığını korumaya yardım eder; toplam kayıp kalibrasyonla değerlendirilir. Duplexer aynı anten sisteminde RX/TX frekans yollarının ayrılmasına yardım eder; ayar ve izolasyon gerçek OEM frekans/cihaz koşullarına bağlıdır.</p><h3>Ölçüm</h3><p>VNA ölçümünde uygun referans düzlemi OSL kalibrasyonu ve kablo/konnektör kontrolü. VNA portuna aktif verici güç uygulanmaz. Dummy load ve uygun RF wattmetre/attenuator yalnız yetkili test fixture ile kullanılır.</p>",
+      "example": "Z0=50 Ω, ZL=100 Ω ideal gerçek direnç → |Γ|=1/3, VSWR=2:1, yansıyan güç yaklaşık %11,1.",
+      "industry": "Hytera el telsizi anten portu, röle duplexer ve feeder; ayar limitleri OEM.",
+      "safety": "VNA/spektrum cihazına doğrudan verici bağlama. RF yük, güç sınıfı, zayıflatıcı ve giriş sınırı onaylanır.",
+      "check": {
+        "stem": "50 Ω hatta 50 Ω ideal yük VSWR?",
+        "options": [
+          "0:1",
+          "2:1",
+          "50:1",
+          "1:1"
+        ],
+        "topic": "13.02",
+        "critical": false,
+        "id": "13.02-check-1"
+      },
+      "lab": "vswr",
+      "images": [],
+      "diagram": "topic-13-02",
+      "legacy": null,
+      "visual": [
+        "50 Ω kaynak",
+        "RF hat / duplexer",
+        "Yük / yansıma"
+      ]
+    },
+    {
+      "id": "13.03",
+      "title": "RX zinciri: filtre, LNA, mixer, PLL ve DSP",
+      "minutes": 70,
+      "goal": "Alıcı hassasiyeti, gürültü ve sinyal işleme.",
+      "body": "<p>Tipik RX yolu anten/duplexer veya T/R switch, RF band filtresi, LNA (low-noise amplifier), mixer/LO, ara frekans veya doğrudan dönüşüm, filtre/ADC, DSP/baseband ve ses çıkışı. SAW/LC filtre istenmeyen frekansları azaltır. Mixer toplama/fark bileşeni oluşturur; yerel osilatör (LO) PLL/VCO ile kontrol edilebilir. TCXO kararlı referans sağlar.</p><h3>Parametreler</h3><p>Hassasiyet belirli SINAD veya BER koşulunda ölçülebilir; noise figure, selectivity, intermodulation ve blocking farklı performanslardır. Girişte aşırı güçlü RF sinyali LNA/mixer hasarı veya doyum oluşturabilir. RF eşleşme ağı komponent değiştirilince etkilenir.</p><h3>Arıza hipotezi</h3><p>Alıcı zayıfsa anten, konnektör, filtre, LNA besleme/bias, PLL lock, baseband, firmware ve ses bölümü ayrılır. Yalnız kalibre edilmiş, uygun test giriş limiti ve model OEM koşulu ile RX performansı test edilir.</p>",
+      "example": "İdeal mixer örneği fRF=450 MHz, fLO=440 MHz → fark 10 MHz, toplam 890 MHz; gerçek cihazın IF planı bu sayı değildir.",
+      "industry": "Hytera PD/HP, MD/HM veya RD/HR aileleri farklı mimaride aynı temel RX işlevlerini barındırabilir.",
+      "safety": "RF sinyal seviyesi ve bağlantı OEM test düzeneğiyle sınırlıdır; gerçek frekans ve kalibrasyon tahmin edilmez.",
+      "check": {
+        "stem": "LNA görevi?",
+        "options": [
+          "Anten kesme",
+          "Aküyü şarj etme",
+          "Düşük gürültülü RF yükseltme",
+          "Konveyör"
+        ],
+        "topic": "13.03",
+        "critical": false,
+        "id": "13.03-check-1"
+      },
+      "lab": "mixer",
+      "images": [],
+      "diagram": "topic-13-03",
+      "legacy": null,
+      "visual": [
+        "Anten/filtre/LNA",
+        "Mixer / PLL",
+        "ADC / DSP / ses"
+      ]
+    },
+    {
+      "id": "13.04",
+      "title": "TX zinciri: PA, RF MOSFET/LDMOS ve anten anahtarı",
+      "minutes": 65,
+      "goal": "Verici güç, modülasyon, eşleşme ve termal koruma.",
+      "body": "<p>TX genel zinciri ses/baseband → modülatör/uygun RF üretimi → driver → PA → harmonik/çıkış filtreleri → anten anahtarı/duplexer → yük. RF MOSFET/LDMOS ve entegre PA modülleri frekans/güç/lineerlik, matching, bias ve soğutma şartlarına bağlıdır. PIN diyot veya RF switch anten yolunu değiştirebilir.</p><h3>Ölçüm</h3><p>RF güç, frekans hatası, modülasyon, spurious/adjacent channel, akım tüketimi ve sıcaklık OEM test planında ayrı değerlendirilebilir. PA çıkışı yüksek güçte olabilir; doğrudan spektrum analizörü veya VNA&#x27;ya bağlamak tehlikelidir. Doğru dummy load/attenuator/coupler ve giriş limiti ile kapalı yetkili test düzeni şarttır.</p><h3>Arıza</h3><p>TX yok/düşük güçte batarya/besleme, PTT/izin, PLL, driver/PA, matching, anten switch, filtre ve firmware hipotezleri. RF kalibrasyon değerlerini veri sayfasız değiştirme. Yanlış muadil S parametresi ve bias ile performansı bozabilir.</p>",
+      "example": "Örnek teorik güç bütçesi: 1 W (30 dBm), 30 dB zayıflatma → 0 dBm (1 mW). Bu, gerçek attenuator/analizör güvenli bağlantı talimatı değildir; güç ve frekans sınırları ayrıca hesaplanır.",
+      "industry": "Hytera el/mobil telsiz PA ve röle vericisi; model bazlı PA paket/bias ve limitler OEM dokümanı ile.",
+      "safety": "RF yük ve giriş limitleri onaylanmadan PTT/iletim yok. Antensiz veya uygunsuz yükte test yapılmaz.",
+      "check": {
+        "stem": "PA işlevi?",
+        "options": [
+          "ADC referansı sabitlemek",
+          "Konveyör sürmek",
+          "RF güç yükseltmek",
+          "Kristal ışık"
+        ],
+        "topic": "13.04",
+        "critical": false,
+        "id": "13.04-check-1"
+      },
+      "lab": "rfpower",
+      "images": [],
+      "diagram": "topic-13-04",
+      "legacy": null,
+      "visual": [
+        "Baseband / modülatör",
+        "Driver / PA",
+        "Filtre / RF yük"
+      ]
+    },
+    {
+      "id": "13.05",
+      "title": "Analog FM, DMR, TDMA, XPT ve IP röle",
+      "minutes": 65,
+      "goal": "Standartlar, sistem kapasitesi ve uyumluluk sınırları.",
+      "body": "<p>Analog FM&#x27;de ses sinyali taşıyıcı frekansını değiştirir; deviation, ses kalitesi ve kanal şartları önemlidir. DMR dijital radyo standardı 4FSK modülasyon ve ilgili profilinde 12,5 kHz kanalda iki zaman dilimli TDMA kullanır. Analog sinyal kalite metriği SINAD, dijital hata oranı BER olabilir. DMR conventional, trunking, üreticiye özgü genişletmeler ve IP bağlantılı röle altyapısı farklı yetenekler sunar.</p><h3>Röle sistemi</h3><p>Röle RX sinyalini alır ve kontrol, zamanlama ve izin koşullarına göre TX üzerinden yeniden iletir. Duplexer, RF kablo, güç kaynağı, ağ ve kontrol yazılımı ayrı işlevlerdir. Hytera XPT ve IP bağlantılı sistemler model, lisans ve ağ tasarımıyla değerlendirilir. DMR standardı aynı olsa bile tüm üretici trunking özellikleri otomatik uyumlu değildir.</p><h3>Servis</h3><p>OEM model/firmware, kanal profili, lisans ve müşteri ağ yetkisi doğrulanır. HR1065 ürün ailesinde IP bağlantı seçenekleri bulunur; ayrıntı model ve sürüm belgesinden alınır. İzinsiz kanal, kimlik, ağ yapılandırması veya yayın yapılmaz.</p>",
+      "example": "Örnek BER: 10.000 bit içinde 50 hata → %0,5. Test pattern, güç ve kabul BER sınırı ilgili OEM prosedürüyle.",
+      "industry": "Hytera HR1065 / RD985S röle, HP685 ve PD/MD aileleri; PNC/PoC cihazları farklı IP hizmetleri kullanabilir.",
+      "safety": "Müşteri RF/ağ yapılandırması ve lisanslı frekans yalnız yetkili işlem; yayın testleri kontrollü yükte.",
+      "check": {
+        "stem": "DMR 4FSK hangi kavramdır?",
+        "options": [
+          "Dijital modülasyon",
+          "Kondansatör tipi",
+          "Diyot test modu",
+          "Analog motor sürme"
+        ],
+        "topic": "13.05",
+        "critical": false,
+        "id": "13.05-check-1"
+      },
+      "lab": "ber",
+      "images": [],
+      "diagram": "topic-13-05",
+      "legacy": null,
+      "visual": [
+        "Analog FM / DMR",
+        "Röle / TDMA",
+        "IP / sistem"
+      ]
+    },
+    {
+      "id": "13.06",
+      "title": "RF test cihazları ve model bazlı kalite",
+      "minutes": 75,
+      "goal": "Service monitor, VNA, spektrum, RF wattmetre ve kabul.",
+      "body": "<p>VIAVI CX300 ComXpert, uygun seçenekleriyle DMR ve analog radyo testleri yapabilen service monitor örneğidir. Önce model ve DMR seçeneği, kalibrasyon, bağlantı/fikstür, RF giriş gücü ve OEM test pattern/limitleri doğrulanır. RX BER/SINAD, TX güç/frekans/modülasyon ayrı ölçümlerdir. VIAVI 3920B eski platform örneğidir; güncel servis/destek durumu üreticiden teyit edilir.</p><h3>Spektrum ve VNA</h3><p>Spektrum analizöründe center/span, reference level, RBW, VBW ve input attenuation doğru kullanılır. RF wattmetre uygun band/güç sensörüyle güç gösterir. VNA pasif hat/filtreden S11/S21 ve uyum/yansıma bilgisi verir; aktif TX sinyali doğrudan portuna uygulanmaz. Dummy load/attenuator güç ve termal sınıfı doğrulanır.</p><h3>OEM kalite kaydı</h3><p>Hytera model (örn. HP685, HR1065, PNC370/P30 gibi farklı ürün aileleri), seri no, HW/FW sürümü, arıza, prosedür numarası, test cihazı/kalibrasyon, RF band, test koşulu, RX/TX değerleri, OEM sınır, pass/fail/hold, tamir ve kalite onayı. Gerçek test seviyesi/ayar/sınır belgeler geldikten sonra doldurulur.</p>",
+      "example": "Kurgusal BER ve güç verileri: referans %0,4 BER, şüpheli %2,0; aynı şartlar doğrulanır. %2 burada gerçek kabul limiti değildir.",
+      "industry": "Haberleşme teknik servisi model bazlı arıza giderme ve kalite kontrol eğitimlerini OEM servis dokümanları ile tamamlar.",
+      "safety": "RF çıkışı ve cihaz girişini koruyan onaylı düzenek olmadan iletim yok. Batarya ve RF güç güvenliği ayrı yetkinlik.",
+      "check": {
+        "stem": "Service monitor hangi işlevi destekleyebilir?",
+        "options": [
+          "RF RX/TX kalite ölçümü",
+          "Motor torku",
+          "Kondansatör mekanik ölçümü",
+          "X-ray doz testi"
+        ],
+        "topic": "13.06",
+        "critical": false,
+        "id": "13.06-check-1"
+      },
+      "lab": "ber",
+      "images": [],
+      "diagram": "topic-13-06",
+      "legacy": null,
+      "visual": [
+        "OEM test planı",
+        "Service monitor / VNA",
+        "Kabul kaydı"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "450 MHz serbest uzay λ yaklaşık?",
+      "options": [
+        "6,67 m",
+        "0,067 mm",
+        "0,667 m",
+        "45 m"
+      ],
+      "topic": "13.01",
+      "critical": false,
+      "id": "13.01-pre-1"
+    },
+    {
+      "stem": "VSWR hangi olayı gösterir?",
+      "options": [
+        "DC direnç kesin",
+        "Sadece ses",
+        "Empedans uyumsuzluğunda yansıma",
+        "ADC bit sayısı"
+      ],
+      "topic": "13.02",
+      "critical": false,
+      "id": "13.02-pre-1"
+    },
+    {
+      "stem": "Mixer hangi bileşenleri üretebilir?",
+      "options": [
+        "Hiç değişmez",
+        "Sadece DC 0 V",
+        "Toplam ve fark frekansları",
+        "Sadece dBm"
+      ],
+      "topic": "13.03",
+      "critical": false,
+      "id": "13.03-pre-1"
+    },
+    {
+      "stem": "30 dBm−30 dB sonuç?",
+      "options": [
+        "60 dBm",
+        "0 dBm",
+        "30 W",
+        "1 dBm"
+      ],
+      "topic": "13.04",
+      "critical": false,
+      "id": "13.04-pre-1"
+    },
+    {
+      "stem": "BER neyi ölçer?",
+      "options": [
+        "Kapasiteyi",
+        "Bit hata oranını",
+        "Frekans sapmasını V",
+        "Motor torkunu"
+      ],
+      "topic": "13.05",
+      "critical": false,
+      "id": "13.05-pre-1"
+    },
+    {
+      "stem": "RBW spektrumda neden önemli?",
+      "options": [
+        "PCB lehim",
+        "Frekans ayrımı/gürültü ve ölçüm hızı",
+        "Diyot Vf",
+        "Batarya kimyası"
+      ],
+      "topic": "13.06",
+      "critical": false,
+      "id": "13.06-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "30 dBm kaç W?",
+      "options": [
+        "0,03 W",
+        "100 W",
+        "30 W",
+        "1 W"
+      ],
+      "topic": "13.01",
+      "critical": false,
+      "id": "13.01-post-1"
+    },
+    {
+      "stem": "dBi neyi ifade eder?",
+      "options": [
+        "V cinsinden gerilim",
+        "İzotropik antene göre kazanç",
+        "Akım dB",
+        "Diyot Vf"
+      ],
+      "topic": "13.01",
+      "critical": false,
+      "id": "13.01-post-2"
+    },
+    {
+      "stem": "RF yayın/test hangi koşulda?",
+      "options": [
+        "Her güçte",
+        "Her frekansta rastgele",
+        "Yetkili kontrollü altyapı ve frekans şartında",
+        "Anten yokken"
+      ],
+      "topic": "13.01",
+      "critical": true,
+      "id": "13.01-post-3"
+    },
+    {
+      "stem": "50 Ω hatta 100 Ω ideal yük VSWR?",
+      "options": [
+        "100:1",
+        "2:1",
+        "1:1",
+        "0,5:1"
+      ],
+      "topic": "13.02",
+      "critical": false,
+      "id": "13.02-post-1"
+    },
+    {
+      "stem": "Dummy load ne işe yarar?",
+      "options": [
+        "CPU reset",
+        "Sinyali lisanssız yayar",
+        "Kristal ısıtır",
+        "RF enerjisini uygun yükte sonlandırır"
+      ],
+      "topic": "13.02",
+      "critical": false,
+      "id": "13.02-post-2"
+    },
+    {
+      "stem": "VNA portuna aktif verici güç uygulanır mı?",
+      "options": [
+        "Evet",
+        "Her güçte",
+        "Hayır; giriş sınırları korunur",
+        "Sadece kablo kısaysa"
+      ],
+      "topic": "13.02",
+      "critical": true,
+      "id": "13.02-post-3"
+    },
+    {
+      "stem": "450−440 MHz fark?",
+      "options": [
+        "10 MHz",
+        "0 MHz",
+        "890 MHz",
+        "440 MHz"
+      ],
+      "topic": "13.03",
+      "critical": false,
+      "id": "13.03-post-1"
+    },
+    {
+      "stem": "Zayıf RX yalnız LNA arızası mı?",
+      "options": [
+        "Sadece yazılım",
+        "Hayır; anten, filtre, PLL, baseband de olabilir",
+        "Her zaman kulaklık",
+        "Evet"
+      ],
+      "topic": "13.03",
+      "critical": false,
+      "id": "13.03-post-2"
+    },
+    {
+      "stem": "SINAD veya BER hangi performansta kullanılır?",
+      "options": [
+        "Yalıtım direnci",
+        "Konveyör devir",
+        "Model/standarda göre alıcı kalite/hassasiyet",
+        "ESR hesabı"
+      ],
+      "topic": "13.03",
+      "critical": false,
+      "id": "13.03-post-3"
+    },
+    {
+      "stem": "0 dBm güç?",
+      "options": [
+        "1 W",
+        "100 W",
+        "0 W",
+        "1 mW"
+      ],
+      "topic": "13.04",
+      "critical": false,
+      "id": "13.04-post-1"
+    },
+    {
+      "stem": "TX düşük güçte ne araştırılır?",
+      "options": [
+        "Sadece mikrofon",
+        "Besleme, PLL, driver/PA, matching ve filtre",
+        "Her zaman yalnız PA",
+        "Yalnız ses seviyesi"
+      ],
+      "topic": "13.04",
+      "critical": false,
+      "id": "13.04-post-2"
+    },
+    {
+      "stem": "PA çıkışı spektrum analizörüne nasıl bağlanır?",
+      "options": [
+        "Yalnız onaylı RF test düzeni ve giriş koruması ile",
+        "Doğrudan her güçte",
+        "Anten olmadan",
+        "VNA portuna rastgele"
+      ],
+      "topic": "13.04",
+      "critical": true,
+      "id": "13.04-post-3"
+    },
+    {
+      "stem": "10.000 bitte 50 hata BER?",
+      "options": [
+        "%0,05",
+        "%5",
+        "%0,5",
+        "%50"
+      ],
+      "topic": "13.05",
+      "critical": false,
+      "id": "13.05-post-1"
+    },
+    {
+      "stem": "DMR uyumlu her telsiz tüm trunking özelliklerinde kesin çalışır mı?",
+      "options": [
+        "Her zaman XPT",
+        "Evet",
+        "Hayır, profil/lisans/altyapı uyumu gerekir",
+        "Sadece frekans aynıysa"
+      ],
+      "topic": "13.05",
+      "critical": false,
+      "id": "13.05-post-2"
+    },
+    {
+      "stem": "Müşteri kanal/ağ ayarları hangi koşulda değiştirilir?",
+      "options": [
+        "Kayıtsız uzaktan",
+        "Yetki, onay, yedek ve kayıtla",
+        "Rastgele",
+        "Frekans lisansı olmadan"
+      ],
+      "topic": "13.05",
+      "critical": true,
+      "id": "13.05-post-3"
+    },
+    {
+      "stem": "%0,4→%2 BER değişimi nasıl yorumlanır?",
+      "options": [
+        "Kesin arızalı her model",
+        "Kesin sağlam",
+        "Aynı şartta kötüleşme hipotezi; OEM limit gerekir",
+        "Akım oranı"
+      ],
+      "topic": "13.06",
+      "critical": false,
+      "id": "13.06-post-1"
+    },
+    {
+      "stem": "Model bazlı kalite raporunda hangisi bulunur?",
+      "options": [
+        "Sadece telefonda çalıştı",
+        "Yalnız teknisyen",
+        "Model/revizyon, ölçüm, birim, OEM limit, cihaz/kalibrasyon",
+        "Sadece fiyat"
+      ],
+      "topic": "13.06",
+      "critical": false,
+      "id": "13.06-post-2"
+    },
+    {
+      "stem": "Verici RF gücü analizöre bağlanmadan önce?",
+      "options": [
+        "VNA'ya tak ve PTT bas",
+        "Doğrudan bağla",
+        "Onaylı fixture, yük/attenuator ve giriş sınırları doğrula",
+        "Her cihaz dayanır"
+      ],
+      "topic": "13.06",
+      "critical": true,
+      "id": "13.06-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-11"
+  ],
+  "sources": [
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Hytera Türkiye — HR1065 DMR röle",
+      "https://www.hytera.com/tr/product-new/digital-radio/dmr-system/hr106x.html",
+      "Model ailesi ve ürün özellikleri"
+    ],
+    [
+      "Hytera Türkiye — HP685",
+      "https://www.hytera.com/tr/product-new/digital-radio/dmr-radio/hp68x.html",
+      "El telsizi örneği"
+    ],
+    [
+      "Hytera — Üretimi sonlanan ürünler",
+      "https://www.hytera.com/tr/services/discontinued-products.html",
+      "PD/MD/RD ailesi model kontrolü"
+    ],
+    [
+      "Rohde & Schwarz — Spectrum analyzer operation",
+      "https://www.rohde-schwarz.com/us/products/test-and-measurement/essentials-test-equipment/spectrum-analyzers/understanding-basic-spectrum-analyzer-operation_256005.html",
+      "RF frekans alanı"
+    ],
+    [
+      "VIAVI CX300 — DMR Option Guide",
+      "https://www.viavisolutions.com/en-us/literature/cx300-dmr-option-guide-manuals-user-guides-en.pdf",
+      "BER ve RF ölçüm yöntemleri, OEM koşulları"
+    ],
+    [
+      "Analog Devices — Digital radio receiver",
+      "https://www.analog.com/en/resources/technical-articles/basics-designing-digital-radio-receiver.html",
+      "RX, mixer, ADC"
+    ]
+  ],
+  "objectives": [
+    "RF birimleri ve 50 Ω uyumu hesapla",
+    "RX, TX, PA/LNA, PLL ve baseband bloklarını tanı",
+    "DMR, analog FM ve IP röle kavramlarını ayır",
+    "OEM RF ölçüm ve kalite kabul sınırını bil"
+  ],
+  "practical": [
+    "RF dalga boyu/dBm/VSWR hesapla",
+    "Örnek Hytera el telsizi ve röle blok haritası oluştur",
+    "RX ve TX kalite ölçüm planını OEM koşullarına göre taslakla",
+    "Kontrollü RF ekipmanında giriş sınırı ve yük gereksinimlerini belirt",
+    "Model bazlı arıza ve kalite kayıt şablonunu doldur"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 405,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

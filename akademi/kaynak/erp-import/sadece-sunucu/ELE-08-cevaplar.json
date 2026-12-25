@@ -1,0 +1,181 @@
+{
+  "id": "ELE-08",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "08.01-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Üretici kodları doğrulanır.",
+      "critical": false,
+      "topic": "08.01"
+    },
+    "08.02-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Sinyal koşullandırma yapılabilir.",
+      "critical": false,
+      "topic": "08.02"
+    },
+    "08.03-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Pad ve komponent konumları görülür.",
+      "critical": false,
+      "topic": "08.03"
+    },
+    "08.04-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Sonlu giriş empedansı gerilimi değiştirir.",
+      "critical": false,
+      "topic": "08.04"
+    },
+    "08.05-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Revizyon pin ve değer farkı yaratabilir.",
+      "critical": false,
+      "topic": "08.05"
+    },
+    "08.01-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Fiziksel yakınlık bağlantı değildir.",
+      "critical": false,
+      "topic": "08.01"
+    },
+    "08.01-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "İç bağlantılar görünmez olabilir.",
+      "critical": false,
+      "topic": "08.01"
+    },
+    "08.01-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Enerjisiz ve deşarj doğrulanmış kart gerekir.",
+      "critical": true,
+      "topic": "08.01"
+    },
+    "08.02-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Sistematik sinyal yolu.",
+      "critical": false,
+      "topic": "08.02"
+    },
+    "08.02-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "RF davranışı fiziksel geometriye bağlıdır.",
+      "critical": false,
+      "topic": "08.02"
+    },
+    "08.02-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Topraklar aynı potansiyelde olmayabilir.",
+      "critical": false,
+      "topic": "08.02"
+    },
+    "08.03-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "5×10/100.",
+      "critical": false,
+      "topic": "08.03"
+    },
+    "08.03-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Şema standardı ile bağlantı kontrol edilir.",
+      "critical": false,
+      "topic": "08.03"
+    },
+    "08.03-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Ground topolojisi sinyal ve güvenlik açısından önemlidir.",
+      "critical": false,
+      "topic": "08.03"
+    },
+    "08.04-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "1M/(1M+100k).",
+      "critical": false,
+      "topic": "08.04"
+    },
+    "08.04-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Değer ve koşul izlenebilir olmalı.",
+      "critical": false,
+      "topic": "08.04"
+    },
+    "08.04-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Tehlikeli kısa ve şok riski oluşabilir.",
+      "critical": true,
+      "topic": "08.04"
+    },
+    "08.05-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Nicel fark ölçüm koşuluyla kayıt edilir.",
+      "critical": false,
+      "topic": "08.05"
+    },
+    "08.05-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "İmza bir hipotez sağlar.",
+      "critical": false,
+      "topic": "08.05"
+    },
+    "08.05-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Gerilim, pinout ve risk doğrulanmalı.",
+      "critical": true,
+      "topic": "08.05"
+    },
+    "08.01-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Çok katlı PCB elektriksel bağları.",
+      "critical": false,
+      "topic": "08.01"
+    },
+    "08.02-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Güç/ısı iletimine işaret; şema doğrular.",
+      "critical": false,
+      "topic": "08.02"
+    },
+    "08.03-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Malzeme listesi eşleştirmedir.",
+      "critical": false,
+      "topic": "08.03"
+    },
+    "08.04-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Amaca uygun bağlantı gerekir.",
+      "critical": false,
+      "topic": "08.04"
+    },
+    "08.05-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Arıza alanını daralt.",
+      "critical": false,
+      "topic": "08.05"
+    }
+  }
+}

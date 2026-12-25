@@ -1,0 +1,13 @@
+# Bu bloğu /etc/caddy/Caddyfile dosyasının SONUNA ekleyin; ERP bloğuna dokunmayın.
+akademi.dengeelektronik.com.tr {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	# Eğitim videoları 2 GB'a kadar olabilir.
+	request_body {
+		max_size 2100MB
+	}
+	reverse_proxy 127.0.0.1:3100
+}

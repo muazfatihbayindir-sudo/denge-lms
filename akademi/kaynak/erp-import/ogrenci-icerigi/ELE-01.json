@@ -1,0 +1,1006 @@
+{
+  "id": "ELE-01",
+  "number": 1,
+  "title": "Elektrik, elektronik ve elektromanyetizmanın temelleri",
+  "subtitle": "Maxwell’den asenkron motora; güç, sinyal, ölçüm ve mühendislik hesabı.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "01.01",
+      "title": "Elektriğin ve elektroniğin doğuşu",
+      "minutes": 35,
+      "goal": "Elektrik ile elektroniği ayırt etme; modern güç ve haberleşme sistemlerinin tarihsel gelişimini açıklama.",
+      "body": "<h3>Elektrik nedir?</h3><p>Elektrik, elektrik yüklerinin varlığı, etkileşimi ve hareketiyle ilgili fiziksel olayların bütünüdür. Elektronik ise elektriksel sinyalleri ve enerji akışını kontrollü biçimde işleyen devre ve sistemlerin mühendisliğidir. Şebeke bir enerji taşıma ağıdır; SMPS, telsiz ve dedektör kartı ise bu enerjiyi veya sinyali işleyen elektronik sistemlerdir.</p><h3>Keşiflerden mühendisliğe</h3><dl><dt>1800 — Alessandro Volta</dt><dd>Volta pili, sürekli DC akım elde edilmesinin önünü açtı.</dd><dt>1827 — Georg Ohm</dt><dd>Ohmik iletkenlerde gerilim, akım ve direnç arasındaki deneysel ilişkiyi ortaya koydu.</dd><dt>1831 — Michael Faraday</dt><dd>Elektromanyetik indüksiyonu gösterdi; jeneratör ve transformatörün fiziksel temeli.</dd><dt>1860'lar — James Clerk Maxwell</dt><dd>Elektrik ve manyetizmayı ortak alan teorisinde birleştirdi; elektromanyetik dalgaları öngördü.</dd><dt>1880'ler — Heinrich Hertz ve Nikola Tesla</dt><dd>Hertz elektromanyetik dalgaları deneysel olarak gösterdi. Tesla çok fazlı AC motor ve enerji sistemlerinin gelişimine büyük katkı sağladı.</dd><dt>1904–1958 — Vakum tüpü, transistör, entegre devre</dt><dd>Fleming diyodu, Lee de Forest triyodu, 1947 transistörü ve 1958 entegre devresi, sinyal işleme ve miniaturizasyonu hızlandırdı.</dd></dl><p>Bu gelişmeler tek bir mucidin eseri değildir: enerji üretimi, işletme ekonomisi, malzeme ve kontrol teknolojileri birlikte gelişmiştir.</p>",
+      "example": "Bir telsiz bataryası elektrik enerjisi sağlar; sesin RF sinyaline dönüşmesi ise elektronik devrelerin görevidir.",
+      "industry": "X-ray: şebekeden güç dönüşümü ve görüntü verisi. Hytera: batarya, RF yükselteci ve sayısal ses. Ortak temel fizik; farklı işlevler.",
+      "safety": "Elektriksel enerji ile elektromanyetik radyasyon aynı kavram değildir. X-ray iyonlaştırıcı radyasyon içerir; ayrı yetki gerektirir.",
+      "check": {
+        "stem": "Faraday’ın keşfi hangi teknolojinin temelindedir?",
+        "options": [
+          "Elektromanyetik indüksiyon",
+          "Yalnızca dijital bellek",
+          "Termistörün negatif katsayısı",
+          "Sıvı basıncı"
+        ],
+        "topic": "01.01",
+        "critical": false,
+        "id": "01.01-check"
+      },
+      "lab": null,
+      "images": [],
+      "diagram": "history",
+      "legacy": null
+    },
+    {
+      "id": "01.02",
+      "title": "Atom, yük ve malzemeler",
+      "minutes": 40,
+      "goal": "Yük, akım ve malzeme özelliklerini fiziksel olarak açıklama.",
+      "body": "<h3>Atom yapısı</h3><p>Atom çekirdeğinde pozitif protonlar ve nötr nötronlar; çevresinde negatif elektronlar yer alır. Yük korunur. Elektron yükünün büyüklüğü e = 1,602 176 634 × 10⁻¹⁹ C’dir. Elektrik akımı, belirli bir kesitten geçen net yükün zamana göre değişimidir: I = dQ/dt. Metalde elektron sürüklenmesi geleneksel akım yönünün tersidir.</p><h3>İletken, yalıtkan, yarı iletken</h3><p>İletkende hareket edebilen yük taşıyıcıları fazladır. Yalıtkanın normal çalışma alanında iletimi düşüktür; fakat yeterince yüksek elektrik alanı izolasyonu bozabilir. Silisyum gibi yarı iletkenlerde iletkenlik sıcaklık, katkılama ve elektrik alanıyla değiştirilebilir.</p><table><tr><th>Malzeme</th><th>Örnek</th><th>Uygulama</th></tr><tr><td>İletken</td><td>Bakır, alüminyum</td><td>PCB yolları, kablo</td></tr><tr><td>Yalıtkan</td><td>Seramik, polimer</td><td>Dielektrik ve elektriksel bariyer</td></tr><tr><td>Yarı iletken</td><td>Si, Ge, SiC, GaN</td><td>Diyot, transistör, entegre</td></tr></table><p>Özdirenç ρ, malzemeye bağlı bir parametredir. İdeal düzgün kesitli iletkende R = ρℓ/A. Uzunluk arttıkça direnç artar, kesit arttıkça azalır. Sıcaklık değişimi de direnci etkiler.</p>",
+      "example": "2 C yük 1 s’de kesitten geçerse ortalama akım 2 A’dır. 1 A = 1 C/s. Elektron sürüklenme hızı ile sinyal yayılma hızı aynı değildir.",
+      "industry": "X-ray: güç hattı kesiti ve izolasyon. Hytera: ince PCB yollarının ve RF toprak düzlemlerinin önemi.",
+      "safety": "Yüksek gerilimde yalıtkanlar da delinebilir. PCB temizliği, creepage/clearance ve izolasyon tasarımı OEM onayı gerektirir.",
+      "check": {
+        "stem": "Geleneksel akım yönü metalde elektron sürüklenmesine göre nasıldır?",
+        "options": [
+          "Aynı",
+          "Ters",
+          "90° farkla",
+          "Her durumda sıfır"
+        ],
+        "topic": "01.02",
+        "critical": false,
+        "id": "01.02-check"
+      },
+      "lab": "charge",
+      "images": [
+        {
+          "src": "assets/m1-05-20.webp",
+          "caption": "Atom ve malzeme davranışının şematik açıklaması."
+        }
+      ],
+      "diagram": null,
+      "legacy": null
+    },
+    {
+      "id": "01.03",
+      "title": "Elektrik ve manyetik alan, Faraday ve Maxwell",
+      "minutes": 55,
+      "goal": "Alan, akı, indüksiyon ve elektromanyetik teoriyi ilişkilendirme.",
+      "body": "<h3>Alan ne demektir?</h3><p>Elektrik alanı E, pozitif birim yüke etki eden kuvvettir (N/C veya V/m). Manyetik alan B tesla ile ifade edilir. Hareketli yükler ve değişen elektrik alanı manyetik alan oluşturur. Manyetik akı Φ = ∫ B·dA; düzgün alan için BA cos θ.</p><h3>Faraday ve Lenz</h3><div class=\"formula\">ε = −N·dΦ/dt</div><p>Sarım sayısı veya akı değişim hızı arttıkça indüklenen EMK büyür. Eksi işareti Lenz yasasını, yani indüklenmenin akı değişimine karşı koyan yönde olmasını anlatır. Sabit akı, kararlı durumda sürekli sekonder gerilimi oluşturmaz.</p><h3>Maxwell’in dört denklemi</h3><table><tr><th>Vakumda diferansiyel biçim</th><th>Fiziksel anlam</th></tr><tr><td>∇·E = ρ/ε₀</td><td>Elektrik yükleri elektrik alan kaynağıdır.</td></tr><tr><td>∇·B = 0</td><td>Manyetik alan çizgileri kapalıdır; klasik modelde tek kutup yoktur.</td></tr><tr><td>∇×E = −∂B/∂t</td><td>Değişen manyetik alan elektrik alanı oluşturur.</td></tr><tr><td>∇×B = μ₀J + μ₀ε₀∂E/∂t</td><td>Akım ve değişen elektrik alanı manyetik alan oluşturur.</td></tr></table><p>Özel olarak boşlukta elektromanyetik dalga c = 1/√(μ₀ε₀) ile yayılır. Maxwell, Faraday’ın deneysel sonuçlarını genelleştirdi; RF, anten, motor, trafo ve kondansatörler aynı alan teorisine dayanır.</p>",
+      "example": "100 turda manyetik akı 0,002 Wb değişimi 0,1 s’de gerçekleşirse ortalama indüklenen gerilim büyüklüğü 2 V’tur.",
+      "industry": "X-ray: motor ve trafo indüksiyonu. Hytera: RF dalgasının yayılımı, bobin ve anten alanı.",
+      "safety": "Laboratuvar uygulaması yalnızca izole, akım sınırlı eğitim kitiyle yapılır; gerçek jeneratör veya şebeke üzerinde değildir.",
+      "check": {
+        "stem": "Sabit manyetik akı için ideal bir sargıda sürekli indüklenen EMK nedir?",
+        "options": [
+          "Sonsuz",
+          "N ile orantılı ancak sabit",
+          "Sıfır",
+          "Daima 230 V"
+        ],
+        "topic": "01.03",
+        "critical": false,
+        "id": "01.03-check"
+      },
+      "lab": "faraday",
+      "images": [
+        {
+          "src": "assets/m1-06-20.webp",
+          "caption": "Elektrik ve manyetik alan"
+        },
+        {
+          "src": "assets/m1-07-20.webp",
+          "caption": "Faraday indüksiyon prensibi"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        1
+      ]
+    },
+    {
+      "id": "01.04",
+      "title": "Elektromanyetik spektrum ve dalga boyu",
+      "minutes": 40,
+      "goal": "Frekans, periyot, dalga boyu ve elektromanyetik spektrum hesabı.",
+      "body": "<p>Elektromanyetik dalga, birbirine ve yayılma yönüne dik elektrik ve manyetik alan bileşenleriyle boşlukta ilerleyebilir. Radyo, mikrodalga, kızılötesi, görünür ışık, UV, X-ışını ve gama aynı elektromanyetik spektrumun bölgeleridir.</p><div class=\"formula\">T = 1/f &nbsp; | &nbsp; λ = v/f &nbsp; | &nbsp; c ≈ 3×10⁸ m/s (boşluk)</div><p>Frekans f, saniyedeki çevrim (Hz), periyot T bir çevrimin süresi, dalga boyu λ bir çevrimin uzaysal uzunluğudur. Kablo veya dielektrikte hız v boşluktan küçüktür. Dalganın foton enerjisi E = hf; yüksek frekansta foton başına enerji artar.</p><table><tr><th>Frekans</th><th>Boşluk dalga boyu</th><th>Uygulama</th></tr><tr><td>50 Hz</td><td>≈6000 km</td><td>Şebekenin temel frekansı</td></tr><tr><td>150 MHz</td><td>≈2 m</td><td>VHF örneği</td></tr><tr><td>450 MHz</td><td>≈0,667 m</td><td>UHF örneği</td></tr></table><p>Şebeke frekansının seçimi dalga boyundan kaynaklanan tek bir fiziksel zorunluluk değildir. Üretim makineleri, transformatör boyutu, motor hızı, kayıplar, aydınlatma ve tarihsel standartlaşma arasındaki dengeyle oluşmuştur.</p>",
+      "example": "450 MHz için serbest uzayda λ ≈ 0,667 m, çeyrek dalga ≈ 0,167 m. Gerçek anten boyu, ortam ve tasarım nedeniyle farklı olabilir.",
+      "industry": "Hytera: anten, RF kablosu ve kanal bandı. X-ray: yüksek foton enerjisiyle malzemeden geçiş ve dedektörde soğurma.",
+      "safety": "Radyasyon spektrum bilgisi, X-ray üretme veya servis emisyon testi yetkisi sağlamaz.",
+      "check": {
+        "stem": "Serbest uzayda frekans iki katına çıkarsa dalga boyuna ne olur?",
+        "options": [
+          "Dört katına çıkar",
+          "Değişmez",
+          "İki katına çıkar",
+          "Yarıya iner"
+        ],
+        "topic": "01.04",
+        "critical": false,
+        "id": "01.04-check"
+      },
+      "lab": "wave",
+      "images": [
+        {
+          "src": "assets/m1-09-20.webp",
+          "caption": "Elektromanyetik dalga ve spektrum"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        2
+      ]
+    },
+    {
+      "id": "01.05",
+      "title": "Gerilim, akım, direnç, güç ve Kirchhoff",
+      "minutes": 60,
+      "goal": "Ohm kanunu, güç ve seri-paralel devreleri hesaplama ve ölçüm seçimi.",
+      "body": "<p>Gerilim, iki nokta arasındaki potansiyel farktır; akım yük aktarımıdır; direnç elektriksel iletime karşı etkidir. Ohmik doğrusal direnç için V = IR. DC güç P = VI = I²R = V²/R. Enerji E = Pt; 1 kWh = 3,6 MJ. Watt güç, watt-saat enerji birimidir.</p><h3>Seri ve paralel</h3><p>Seri devrede akım aynıdır, Rtop = R₁+R₂. Paralel dirençlerde gerilim aynıdır, 1/Rtop = Σ1/Rᵢ. Kirchhoff akım yasası: bir düğümde giren akımların toplamı çıkanlarla eşittir. Gerilim yasası: toplu eleman modeli geçerli bir kapalı çevrimde cebirsel gerilim toplamı sıfırdır.</p><p>Gerilim bölücüde yüksüz çıkış Vout = Vin R₂/(R₁+R₂). Yük bağlıysa R₂ ile yük paralel düşünülmelidir. Kontak direnci ve bağlantı düşümü yüksek akımda önem kazanır.</p><h3>Birimler</h3><table><tr><th>Prefix</th><th>Katsayı</th><th>Örnek</th></tr><tr><td>k (kilo)</td><td>10³</td><td>1 kΩ = 1000 Ω</td></tr><tr><td>m (mili)</td><td>10⁻³</td><td>1 mA = 0,001 A</td></tr><tr><td>µ (mikro)</td><td>10⁻⁶</td><td>100 µF = 0,0001 F</td></tr><tr><td>n (nano)</td><td>10⁻⁹</td><td>100 nF = 0,1 µF</td></tr></table>",
+      "example": "12 V ve 470 Ω için I = 25,53 mA, P ≈ 0,306 W. 0,25 W direnç için bu güç nominalin üzerindedir; gerçek seçim derating eğrisiyle yapılır.",
+      "industry": "Güç kartı: akım algılama direnci, gerilim bölücü. RF kartı: besleme akımı, bias ve 50 Ω empedans kavramına geçiş.",
+      "safety": "Gerilim paralel, akım uygun seri yöntemle ölçülür. Akım kademesindeki multimetreyi doğrudan güç kaynağına bağlamak kısa devre oluşturabilir.",
+      "check": {
+        "stem": "12 V ve 1 kΩ için ideal DC akım nedir?",
+        "options": [
+          "12 mA",
+          "1,2 A",
+          "120 mA",
+          "0,012 mA"
+        ],
+        "topic": "01.05",
+        "critical": false,
+        "id": "01.05-check"
+      },
+      "lab": "ohm",
+      "images": [
+        {
+          "src": "assets/m1-12-20.webp",
+          "caption": "Ohm kanunu ve devre"
+        },
+        {
+          "src": "assets/m1-13-10.webp",
+          "caption": "Seri bağlantı"
+        },
+        {
+          "src": "assets/m1-13-14.webp",
+          "caption": "Paralel bağlantı"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        3
+      ]
+    },
+    {
+      "id": "01.06",
+      "title": "Jeneratör, AC/DC ve RMS",
+      "minutes": 45,
+      "goal": "Jeneratörün çalışma prensibi, AC/DC dalga biçimleri ve RMS hesabı.",
+      "body": "<p>Jeneratör mekanik enerjiyi elektrik enerjisine dönüştürür. Bobin ve manyetik alan arasındaki göreli hareket akıyı değiştirir. İdeal dönen bobinde Φ = BAcos(ωt), EMK = NBAωsin(ωt). Akı ile EMK sinüzoidal durumda 90° elektriksel faz farkına sahiptir.</p><p>DC sabit veya tek yönlü olabilir; AC yön değiştirir. Doğrultulmuş dalga tek yönlü, ancak zamanla değişen darbeli DC olabilir. Filtrelenmiş DC’de ripple (dalgalanma) kalabilir. RMS, dirençte eşdeğer ısıl etkiyi veren değer: V<sub>RMS</sub> = √ortalama(v²). Sinüzoidal Vtepe = √2·Vrms; bu katsayı her dalga biçimine uygulanmaz.</p><p>50 Hz için T = 20 ms; 60 Hz için T ≈ 16,67 ms. PWM sinyalinde frekans ve görev çevrimi ayrıdır. 0–V darbe dizisinde ideal Vort = DV, Vrms = V√D.</p>",
+      "example": "12 V RMS sinüsün tepe değeri 16,97 V; tepe-tepe 33,94 V. Şebeke örnekleri sadece hesap içindir.",
+      "industry": "X-ray: jeneratör ve doğrultma/güç katı, motor sürücü. Hytera: DC batarya, ses sinyali, anahtarlamalı besleme.",
+      "safety": "Gerçek şebeke veya güç katında doğrudan osiloskop ölçümü yapma; uygun kategori, gerilim ve izolasyonlu ölçüm ekipmanı ile yetkili prosedür şarttır.",
+      "check": {
+        "stem": "12 V RMS sinüzoidal dalga tepe değeri yaklaşık kaç volttur?",
+        "options": [
+          "8,49 V",
+          "16,97 V",
+          "12 V",
+          "24 V"
+        ],
+        "topic": "01.06",
+        "critical": false,
+        "id": "01.06-check"
+      },
+      "lab": "rms",
+      "images": [
+        {
+          "src": "assets/m1-14-20.webp",
+          "caption": "Jeneratörde bobin ve alan"
+        },
+        {
+          "src": "assets/m1-15-10.webp",
+          "caption": "DC dalga biçimi"
+        },
+        {
+          "src": "assets/m1-15-13.webp",
+          "caption": "AC dalga biçimi"
+        },
+        {
+          "src": "assets/m1-16-20.webp",
+          "caption": "Sinüzoidal dalganın RMS ve periyot ilişkisi"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "01.07",
+      "title": "Neden 50 Hz? AC/DC iletim, üç faz ve trafo",
+      "minutes": 60,
+      "goal": "Şebeke standartlaşmasını, iletim kayıplarını ve trafo oranını açıklama.",
+      "body": "<p>50 ve 60 Hz şebeke sistemleri tarihsel olarak farklı üretim ve standartlaşma tercihleriyle gelişti. Düşük frekansta motor, trafo ve aydınlatma tasarımı; yüksek frekansta kayıplar, mekanik hız ve parazitik etkiler farklılaşır. 50 Hz, dalga boyu nedeniyle seçilmiş bir zorunluluk değildir.</p><p>Yüksek gerilimle aynı aktif güç taşındığında daha düşük akım gerekebilir; ohmik hat kaybı I²R ile azalır. AC gerilimi trafolarla dönüşür. HVDC ise dönüştürücü istasyonları sayesinde uzun mesafe, denizaltı kablosu ve asenkron şebeke bağlantılarında tercih edilebilir. Ekonomik seçim proje bazındadır.</p><h3>Üç faz</h3><p>Dengeli 3 fazda gerilimler 120° faz farklıdır. Sinüzoidal ve dengeli sistemde P = √3 V<sub>hat</sub>I<sub>hat</sub>cosφ. Türkiye'de nominal 230 V faz-nötr, 400 V faz-faz ve 50 Hz yaygındır. Gerçek tesis ölçümü ve etiket doğrulanmalıdır.</p><h3>Transformatör</h3><p>İdeal trafo için Vs/Vp = Ns/Np ve yük akımı oranı Is/Ip = Np/Ns. Sabit DC ile sürekli trafo dönüşümü olmaz; doyum ve aşırı akım riski vardır. Ototrafo galvanik izolasyon sağlamaz. Ayrıntılı karakteristikler Modül 2’de.</p>",
+      "example": "Teorik DC ya da PF=1 örneğinde P=100 kW ve toplam hat direnci 2 Ω: 1 kV için I=100 A, kayıp=20 kW; 10 kV için I=10 A, kayıp=200 W. Bu basit model dönüştürücü kayıplarını içermez.",
+      "industry": "X-ray güç dağıtımı ve üç fazlı konveyörler. Telsiz röle güç beslemeleri: AC/DC güç dönüşümü.",
+      "safety": "Şebeke ve yüksek gerilim örnekleri hesap amaçlıdır. Tesis veya cihaz üzerinde bağlantı talimatı değildir.",
+      "check": {
+        "stem": "Aynı güç ve sabit hat direncinde akım yarıya inerse I²R kaybı nasıl değişir?",
+        "options": [
+          "Yarıya iner",
+          "Değişmez",
+          "Dörtte bire iner",
+          "Dört katına çıkar"
+        ],
+        "topic": "01.07",
+        "critical": false,
+        "id": "01.07-check"
+      },
+      "lab": "line",
+      "images": [
+        {
+          "src": "assets/m1-20-20.webp",
+          "caption": "Üç faz gerilimleri"
+        },
+        {
+          "src": "assets/m1-21-20.webp",
+          "caption": "Transformatör yapısı"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        6
+      ]
+    },
+    {
+      "id": "01.08",
+      "title": "Motorlar ve asenkron motorun anatomisi",
+      "minutes": 55,
+      "goal": "Motor çeşitlerini, stator-rotor yapısını ve döner alanın oluşumunu açıklama.",
+      "body": "<p>Elektrik motoru elektrik enerjisini mekanik enerjiye dönüştürür. DC fırçalı, BLDC, senkron ve asenkron motorların yapıları ve kontrol yöntemleri farklıdır. Asenkron motor endüstride dayanıklı yapısı nedeniyle yaygındır.</p><h3>Stator ve rotor</h3><p>Stator sabit bölümde yalıtımlı ince sac nüve ve sargılar içerir. Sincap kafesli rotorun iletken çubukları uç halkalarıyla kısa devre edilir; mekanik fırça gerekmez. Hava aralığı, mil, rulman, fan, gövde ve klemens motorun diğer ana parçalarıdır.</p><p>Üç faz sargıları uzaysal olarak uygun biçimde dağıtılır. 120° elektriksel faz farklı akımların bileşkesi, sabit genlikte ideal döner manyetik alan oluşturur. Faraday indüksiyonu rotor akımı meydana getirir; manyetik alan ile akım etkileşimi tork üretir. Faz sırası döner alan yönünü belirler; gerçek motor bağlantısı OEM ve tesis prosedürüne bağlıdır.</p><div class=\"formula\">nₛ = 120f/p (rpm; p toplam kutup sayısı)</div><p>50 Hz’de 2 kutup 3000, 4 kutup 1500, 6 kutup 1000, 8 kutup 750 rpm senkron alan hızına sahiptir. Rotorun gerçek hızı yük ve motor tipine göre ayrıdır.</p>",
+      "example": "50 Hz, 4 kutuplu motorun senkron hızı 1500 rpm; nominal rotor devri örneğin 1450 rpm olabilir.",
+      "industry": "X-ray konveyörünün motor, redüktör, sürücü ve bant zincirini ayrı fonksiyonlar olarak tanı. Hytera röle fanlarında farklı motor tipleri kullanılabilir.",
+      "safety": "Hareketli aksamın beklenmedik hareketi ve yeniden enerjilenme riski vardır. Mekanik müdahaleden önce yetkili enerji izolasyonu uygulanır.",
+      "check": {
+        "stem": "50 Hz ve 6 kutuplu asenkron motorda senkron alan hızı nedir?",
+        "options": [
+          "1000 rpm",
+          "1500 rpm",
+          "3000 rpm",
+          "750 rpm"
+        ],
+        "topic": "01.08",
+        "critical": false,
+        "id": "01.08-check"
+      },
+      "lab": "motor",
+      "images": [
+        {
+          "src": "assets/m1-23-20.webp",
+          "caption": "Asenkron motor anatomisi"
+        },
+        {
+          "src": "assets/m1-24-20.webp",
+          "caption": "Döner manyetik alan"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        7
+      ]
+    },
+    {
+      "id": "01.09",
+      "title": "Asenkron motor: kayma, eşdeğer devre ve tork",
+      "minutes": 60,
+      "goal": "Kayma, rotor frekansı, elektriksel eşdeğer model ve yük-tork ilişkisini yorumlama.",
+      "body": "<div class=\"formula\">s = (nₛ−nᵣ)/nₛ &nbsp; | &nbsp; fᵣ = s·f</div><p>Normal motor bölgesinde rotor alan hızının biraz gerisinde döner. Kayma rotor indüksiyonunu sağlar. Durmuş rotor s=1, ideal senkron hızda s=0’dır. Yük artarken normal kararlı bölgede rotor biraz yavaşlar ve tork artar. Devrilme torkunun aşılması motoru kararsız bölgeye sürükleyebilir.</p><h3>Elektriksel eşdeğer devre</h3><p>Statora indirgenmiş faz başına model: R₁ ve X₁ stator bakır ve kaçak reaktansı; Rc ve Xm çekirdek kayıpları ve mıknatıslanma; R₂′/s ve X₂′ rotorun yüke bağlı elektriksel davranışını temsil eder. Bu kararlı durum modeli PWM harmoniklerinin ve geçici rejimin tamamını içermez.</p><p>Doğrudan yol vermede ilk akım nominalin birkaç katı olabilir (motor tipine göre, sık karşılaşılan 5–8 kat örnektir). Sıkışmış rotor, aşırı yük, faz kaybı ve düşük gerilim gibi durumlar ısınmaya yol açabilir.</p><div class=\"formula\">P₁ = P₂/η; I = P₂/(√3·V·η·PF); T = 9550·P₂(kW)/n(rpm)</div><p>Burada P₂ mekanik mil gücü, P₁ elektrik giriş gücü, η verimdir. Dengeli sinüzoidal 3 faz koşullarında akım bağıntısı uygulanır.</p>",
+      "example": "2,2 kW mil gücü, 400 V, η=0,85, PF=0,82 ve 1450 rpm: giriş ≈2,588 kW, hat akımı ≈4,56 A, mil torku ≈14,49 N·m.",
+      "industry": "Konveyör hız kaybında sıkışma, bant gerilimi, motor, redüktör, sürücü veya besleme ayrı değerlendirilir. Tek belirti bir arıza kanıtı değildir.",
+      "safety": "Motor sıcaklık, izolasyon ve canlı ölçümleri yetkili prosedürle yapılır. Sürücü çıkışındaki PWM için uygun ölçüm cihazı gerekir.",
+      "check": {
+        "stem": "1500 rpm senkron, 1450 rpm rotor hızı için kayma yaklaşık nedir?",
+        "options": [
+          "%0,33",
+          "%3,33",
+          "%33,3",
+          "%96,7"
+        ],
+        "topic": "01.09",
+        "critical": false,
+        "id": "01.09-check"
+      },
+      "lab": "slip",
+      "images": [
+        {
+          "src": "assets/m1-26-20.webp",
+          "caption": "Kayma ve rotor frekansı"
+        },
+        {
+          "src": "assets/m1-28-20.webp",
+          "caption": "Motor eşdeğer devresi"
+        },
+        {
+          "src": "assets/m1-29-20.webp",
+          "caption": "Hız–tork eğrisi"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "01.10",
+      "title": "Yıldız/üçgen, kondansatör ve yol verme",
+      "minutes": 60,
+      "goal": "Motor etiketi, sargı gerilimi, yol verme ve tek fazlı motor kondansatörlerini yorumlama.",
+      "body": "<p>Yıldız bağlantıda Vsargı=Vhat/√3; üçgen bağlantıda Vsargı=Vhat. Bir motorun gerilim etiketine göre izin verilen bağlantı değişir. Örneğin Δ230/Y400 etiketli motor 400 V nominal şebekede yıldız çalışma için tasarlanmıştır. Δ400/Y690 etiketli motorun 400 V nominal çalışma bağlantısı üçgendir. Bu bilgiler fiziksel bağlantı talimatı değil etiket yorumudur.</p><h3>Yol verme</h3><table><tr><th>Yöntem</th><th>Prensip</th></tr><tr><td>DOL</td><td>Doğrudan şebeke; yüksek kalkış akımı olabilir.</td></tr><tr><td>Yıldız-üçgen</td><td>Uygun etiket ve yükte yıldız kalkış, üçgen nominal çalışma. İdeal kalkış hat akımı ve tork yaklaşık doğrudan üçgenin 1/3’ü.</td></tr><tr><td>Soft starter</td><td>Etkin gerilimi rampalar; normal çalışma hızı kontrolü değildir.</td></tr><tr><td>VFD</td><td>Motorun temel frekansını ve gerilimini değiştirir.</td></tr></table><h3>Tek fazlı asenkron motor</h3><p>Ana sargı tek başına ideal durağan durumda net kalkış torku oluşturmaz. Uzaysal olarak farklı yardımcı sargı ve uygun kondansatör, akımlar arasında faz farkı oluşturarak kalkış torku sağlar. Start kondansatörü kısa süreli, run kondansatörü sürekli görev için üretilir; birbirinin yerine rastgele kullanılmaz.</p><div class=\"formula\">Xc = 1/(2πfC)</div><p>Motor kondansatöründe µF, VAC, tip, sıcaklık, çalışma rejimi ve üretici şartı bir arada değerlendirilir.</p>",
+      "example": "400 V yıldızda her sargı ≈231 V görür; üçgende 400 V. 10 µF, 50 Hz için ideal kapasitif reaktans ≈318 Ω.",
+      "industry": "Konveyör motor etiketini okuyup sürücü ve motor tipini belirleme. Yanlış kondansatör seçimi ısınma ve düşük kalkış torkuna yol açabilir.",
+      "safety": "Etiket bilgisi olmadan motor klemenslerine enerji uygulama. Kondansatörler enerji kesildikten sonra yüklü kalabilir.",
+      "check": {
+        "stem": "Δ230/Y400 etiketli motorun 400 V nominal şebekedeki çalışma bağlantısı hangisidir?",
+        "options": [
+          "Üçgen",
+          "Seri DC",
+          "Yıldız",
+          "Her ikisi de aynı"
+        ],
+        "topic": "01.10",
+        "critical": false,
+        "id": "01.10-check"
+      },
+      "lab": "star",
+      "images": [
+        {
+          "src": "assets/m1-31-10.webp",
+          "caption": "Yıldız bağlantı"
+        },
+        {
+          "src": "assets/m1-31-14.webp",
+          "caption": "Üçgen bağlantı"
+        },
+        {
+          "src": "assets/m1-33-20.webp",
+          "caption": "Tek faz motor kondansatörü"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "01.11",
+      "title": "Frekans konvertörü, V/f ve PWM",
+      "minutes": 60,
+      "goal": "VFD güç bloklarını ve hız kontrolünün temel ilkesini ayırt etme.",
+      "body": "<p>VFD (Variable Frequency Drive), motorun hız ve tork davranışını yönetmek için güç dönüştürür. Tipik gerilim kaynaklı yapıda AC giriş, doğrultucu, DC bara, inverter ve motor bulunur. Kontrol kartı gate driver üzerinden MOSFET veya IGBT anahtarlarını sürer. Akım, gerilim, sıcaklık ve hız gibi geri beslemeler kullanılabilir.</p><p>PWM bir periyot içindeki açık kalma süresini kontrol eder. D=tON/T; görev çevrimi ve anahtarlama frekansı ayrı kavramlardır. İnverterin PWM taşıyıcı frekansı motorun temel elektriksel frekansı değildir.</p><h3>V/f kontrolü</h3><p>Sinüzoidal modele benzer şekilde uygun gerilim/frekans oranı motorun manyetik akısının kontrolünde kullanılır. Örneğin 400 V/50 Hz için 8 V/Hz; temel bölge altında yaklaşık oran korunur, düşük hızda gerilim düşümleri ve soğutma göz önünde tutulur. Nominal gerilimin üzerinde gerilim artmıyorsa alan zayıflatma bölgesi oluşabilir; tork kapasitesi azalabilir. Vektör kontrolü daha gelişmiş bir yöntemdir.</p><p>Yük hızı, redüktör ve mekanik sınırlar sürücü ayarlarıyla birlikte değerlendirilir. VFD ile motorun her hızda aynı gücü ve torku vereceği düşünülmemelidir.</p>",
+      "example": "İdeal 400 V/50 Hz V/f eğrisinde 25 Hz için yaklaşık 200 V ve 4 kutupta 750 rpm senkron hız; gerçek rotor hızı kaymaya bağlıdır.",
+      "industry": "X-ray konveyöründe hız kontrolü, sürücü arıza kodu ve mekanik yük ilişkisi. Hytera SMPS kontrolünde PWM’nin enerji dönüşümü ilkesi ortaktır.",
+      "safety": "VFD DC barası enerji kesildikten sonra tehlikeli gerilim tutabilir. Belirlenen bekleme, enerji izolasyonu ve gerilim doğrulama üretici prosedürüne göre yapılır.",
+      "check": {
+        "stem": "PWM taşıyıcı frekansı ile motorun temel frekansı için hangisi doğrudur?",
+        "options": [
+          "Her zaman eşit",
+          "Yalnızca DC değerler",
+          "Her zaman 50 Hz",
+          "Farklı büyüklüklerdir"
+        ],
+        "topic": "01.11",
+        "critical": false,
+        "id": "01.11-check"
+      },
+      "lab": "pwm",
+      "images": [
+        {
+          "src": "assets/m1-35-20.webp",
+          "caption": "PWM darbeleri"
+        },
+        {
+          "src": "assets/m1-36-40.webp",
+          "caption": "V/f yaklaşımı"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "01.12",
+      "title": "Empedans, ölçüm ve endüstriyel vaka analizi",
+      "minutes": 65,
+      "goal": "Empedans ve güç faktörünü yorumlama; güvenli ölçüm ve konveyör hesabı.",
+      "body": "<p>AC devrelerinde empedans Z, direnç ve reaktansın karmaşık toplamıdır. Seri RLC için Z=R+j(XL−XC), XL=2πfL, XC=1/(2πfC). İdeal R’de akım-gerilim aynı fazda; L’de akım 90° geride, C’de 90° ileridedir. Tek fazlı sinüzoidal koşullarda S=VI (VA), P=S cosφ (W), Q=S sinφ (var). Harmonikli yüklerde gerçek güç faktörü PF=P/S ve yalnızca cosφ değildir.</p><p>Kompanzasyon, uygun koşullarda endüktif reaktif gücü dengeleyebilir. İdeal hesap Qc=P(tanφ₁−tanφ₂). Gerçek kompanzasyon harmonik, rezonans ve standart gereksinimleriyle uzman tarafından tasarlanır.</p><h3>Ölçü aletleri</h3><table><tr><th>Büyüklük</th><th>Uygun yöntem (eğitim devresi)</th></tr><tr><td>Gerilim</td><td>Multimetre, uygun referansla paralel</td></tr><tr><td>Akım</td><td>Uygun seri ölçüm veya akım probu</td></tr><tr><td>Direnç ve süreklilik</td><td>Enerjisiz ve deşarjı doğrulanmış devrede</td></tr><tr><td>Frekans/dalga biçimi</td><td>Osiloskop ve uygun prob</td></tr></table><h3>Konveyör / redüktör</h3><p>nçıkış=nmotor/i; tamburun bant hızında kayma ihmal edilirse v=πDn/60. Tçıkış≈Tmotor·i·ηg. Mühendislikte ölçülen hız, mekanik yük ve motor etiketini birlikte değerlendir.</p>",
+      "example": "1450 rpm, 50:1 redüktör, 0,10 m tambur: n=29 rpm, v≈0,152 m/s. Bu, örnek hesap; gerçek X-ray modelinin kabul kriteri değildir.",
+      "industry": "X-ray: motor dönmüyor, akım yüksek veya bant hızı düşük; önce belirtiyi ve koşulu kaydet, besleme/sürücü/mekanik/sargı ihtimallerini ayrı değerlendir. Hytera: güç tüketimi ve RF empedansı farklı ölçüm alanlarıdır.",
+      "safety": "İlk pratikler SELV, akım sınırlı eğitim devresinde. Koruyucu toprak iptal edilmez; HV, radyasyon ve RF testleri ayrı yetkilendirme gerektirir.",
+      "check": {
+        "stem": "1450 rpm motor 50:1 redüktörle ideal olarak kaç rpm çıkış verir?",
+        "options": [
+          "725 rpm",
+          "145 rpm",
+          "29 rpm",
+          "50 rpm"
+        ],
+        "topic": "01.12",
+        "critical": false,
+        "id": "01.12-check"
+      },
+      "lab": "conveyor",
+      "images": [
+        {
+          "src": "assets/m1-39-20.webp",
+          "caption": "Redüktör ve konveyör"
+        },
+        {
+          "src": "assets/m1-40-11.webp",
+          "caption": "AC faz ilişkileri"
+        },
+        {
+          "src": "assets/m1-41-10.webp",
+          "caption": "Güç üçgeni"
+        }
+      ],
+      "diagram": null,
+      "legacy": [
+        14,
+        15
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "Elektronik ile elektrik arasındaki temel fark hangisidir?",
+      "options": [
+        "Elektronik elektriksel sinyal ve enerji akışını kontrollü işler",
+        "Elektronik yalnız yüksek gerilimdir",
+        "Elektrik sadece bilgisayar içindedir",
+        "İkisi hiçbir şekilde ilişkili değildir"
+      ],
+      "topic": "01.01",
+      "critical": false,
+      "id": "m1-pre-01"
+    },
+    {
+      "stem": "Akımın SI birimi nedir?",
+      "options": [
+        "Volt",
+        "Amper",
+        "Ohm",
+        "Watt"
+      ],
+      "topic": "01.02",
+      "critical": false,
+      "id": "m1-pre-02"
+    },
+    {
+      "stem": "Transformatör sekonder geriliminin temel nedeni hangisidir?",
+      "options": [
+        "Direnç ısınması",
+        "Rotor sürtünmesi",
+        "Değişen manyetik akı",
+        "Sabit sıcaklık"
+      ],
+      "topic": "01.03",
+      "critical": false,
+      "id": "m1-pre-03"
+    },
+    {
+      "stem": "Frekansın birimi hangisidir?",
+      "options": [
+        "Tesla",
+        "Watt",
+        "Newton",
+        "Hertz"
+      ],
+      "topic": "01.04",
+      "critical": false,
+      "id": "m1-pre-04"
+    },
+    {
+      "stem": "10 V ve 100 Ω direncin akımı kaçtır?",
+      "options": [
+        "0,1 A",
+        "10 A",
+        "1 A",
+        "100 A"
+      ],
+      "topic": "01.05",
+      "critical": false,
+      "id": "m1-pre-05"
+    },
+    {
+      "stem": "Sabit DC ile AC arasındaki temel fark nedir?",
+      "options": [
+        "AC sadece yüksek gerilimdir",
+        "AC periyodik yön değiştirebilir, sabit DC değiştirmez",
+        "DC’nin enerji taşıması mümkün değildir",
+        "DC mutlaka sinüstür"
+      ],
+      "topic": "01.06",
+      "critical": false,
+      "id": "m1-pre-06"
+    },
+    {
+      "stem": "Yüksek gerilimle sabit güç taşımanın temel avantajı nedir?",
+      "options": [
+        "Her zaman sıfır kayıp",
+        "Hattın direncini sıfırlar",
+        "Daha düşük akımla I²R kaybı azabilir",
+        "Frekansı sıfırlar"
+      ],
+      "topic": "01.07",
+      "critical": false,
+      "id": "m1-pre-07"
+    },
+    {
+      "stem": "Asenkron motorda sabit kısım hangisidir?",
+      "options": [
+        "Rotor",
+        "Mil",
+        "Fan",
+        "Stator"
+      ],
+      "topic": "01.08",
+      "critical": false,
+      "id": "m1-pre-08"
+    },
+    {
+      "stem": "Motor kondansatörü hangi görev için kullanılabilir?",
+      "options": [
+        "Yardımcı sargı akımının fazını değiştirmek",
+        "Şebeke frekansını tek başına değiştirmek",
+        "Tümüyle mekanik rulman görevi",
+        "İzolasyonu köprülemek"
+      ],
+      "topic": "01.10",
+      "critical": false,
+      "id": "m1-pre-09"
+    },
+    {
+      "stem": "Direnç ölçümünden önce ne yapılmalıdır?",
+      "options": [
+        "Canlı şebekeye ohm modunda bağlanmalı",
+        "Enerji izolasyonu ve artık gerilimin giderildiği doğrulanmalı",
+        "Toprak iptal edilmeli",
+        "Akım girişleri köprülenmeli"
+      ],
+      "topic": "01.12",
+      "critical": true,
+      "id": "m1-pre-10"
+    }
+  ],
+  "post": [
+    {
+      "stem": "1831 yılında elektromanyetik indüksiyonu deneysel olarak gösteren bilim insanı kimdir?",
+      "options": [
+        "Georg Ohm",
+        "Michael Faraday",
+        "Heinrich Hertz",
+        "Alessandro Volta"
+      ],
+      "topic": "01.01",
+      "critical": false,
+      "id": "m1-post-01"
+    },
+    {
+      "stem": "Maxwell’in temel katkısı hangisidir?",
+      "options": [
+        "İlk pilin üretimi",
+        "Rotor rulmanının tasarımı",
+        "Elektrik ve manyetizmayı birleştiren alan teorisi",
+        "İlk entegre devrenin yapımı"
+      ],
+      "topic": "01.01",
+      "critical": false,
+      "id": "m1-post-02"
+    },
+    {
+      "stem": "3 C net yük 2 s’de geçerse ortalama akım nedir?",
+      "options": [
+        "0,67 A",
+        "6 A",
+        "3 A",
+        "1,5 A"
+      ],
+      "topic": "01.02",
+      "critical": false,
+      "id": "m1-post-03"
+    },
+    {
+      "stem": "Aynı malzeme ve sıcaklıkta düzgün bir iletkenin kesiti iki katına çıkarsa direnci ne olur?",
+      "options": [
+        "Yarıya iner",
+        "İki katına çıkar",
+        "Dört katına çıkar",
+        "Değişmez"
+      ],
+      "topic": "01.02",
+      "critical": false,
+      "id": "m1-post-04"
+    },
+    {
+      "stem": "200 turlu sargıda akı 0,001 Wb kadar 0,05 s’de değişiyor. Ortalama EMK büyüklüğü nedir?",
+      "options": [
+        "0,4 V",
+        "4 V",
+        "40 V",
+        "2 V"
+      ],
+      "topic": "01.03",
+      "critical": false,
+      "id": "m1-post-05"
+    },
+    {
+      "stem": "Lenz kanunu hangi ilişkiyi açıklar?",
+      "options": [
+        "Elektrik alan yokluğunu",
+        "Elektronun kütlesini",
+        "İndüklenen etkinin akı değişimine karşı koyan yönünü",
+        "Sargı direncinin sıfırlanmasını"
+      ],
+      "topic": "01.03",
+      "critical": false,
+      "id": "m1-post-06"
+    },
+    {
+      "stem": "Serbest uzayda 300 MHz sinyal dalga boyu yaklaşık nedir?",
+      "options": [
+        "0,1 m",
+        "10 m",
+        "100 m",
+        "1 m"
+      ],
+      "topic": "01.04",
+      "critical": false,
+      "id": "m1-post-07"
+    },
+    {
+      "stem": "50 Hz şebeke frekansının seçim nedeni hangisidir?",
+      "options": [
+        "Tarihsel standartlaşma ve mühendislik dengesi",
+        "Sadece dalga boyu zorunluluğu",
+        "DC’nin fiziksel olarak taşınamaması",
+        "Foton enerjisinin sabit olması"
+      ],
+      "topic": "01.04",
+      "critical": false,
+      "id": "m1-post-08"
+    },
+    {
+      "stem": "5 V ve 100 Ω ideal dirençte güç nedir?",
+      "options": [
+        "0,05 W",
+        "0,25 W",
+        "0,5 W",
+        "2,5 W"
+      ],
+      "topic": "01.05",
+      "critical": false,
+      "id": "m1-post-09"
+    },
+    {
+      "stem": "100 Ω ve 300 Ω direnç seri. Toplam direnç?",
+      "options": [
+        "75 Ω",
+        "200 Ω",
+        "400 Ω",
+        "300 Ω"
+      ],
+      "topic": "01.05",
+      "critical": false,
+      "id": "m1-post-10"
+    },
+    {
+      "stem": "Bir düğüme 5 A giriyor; bir koldan 2 A çıkıyor. Başka tek çıkış kolunun akımı nedir?",
+      "options": [
+        "7 A",
+        "2,5 A",
+        "10 A",
+        "3 A"
+      ],
+      "topic": "01.05",
+      "critical": false,
+      "id": "m1-post-11"
+    },
+    {
+      "stem": "60 Hz sinüsün periyodu yaklaşık nedir?",
+      "options": [
+        "16,67 ms",
+        "20 ms",
+        "60 ms",
+        "0,6 ms"
+      ],
+      "topic": "01.06",
+      "critical": false,
+      "id": "m1-post-12"
+    },
+    {
+      "stem": "20 V tepe sinüsün RMS değeri yaklaşık nedir?",
+      "options": [
+        "28,28 V",
+        "14,14 V",
+        "10 V",
+        "20 V"
+      ],
+      "topic": "01.06",
+      "critical": false,
+      "id": "m1-post-13"
+    },
+    {
+      "stem": "Aynı hat direncinde akım 20 A’dan 10 A’ya düşerse kayıp oranı nedir?",
+      "options": [
+        "1/2",
+        "2",
+        "1/4",
+        "4"
+      ],
+      "topic": "01.07",
+      "critical": false,
+      "id": "m1-post-14"
+    },
+    {
+      "stem": "Dengeli sinüzoidal üç faz, 400 V hat, 10 A hat, PF=0,8. Aktif güç yaklaşık?",
+      "options": [
+        "3,2 kW",
+        "4,0 kW",
+        "6,93 kW",
+        "5,54 kW"
+      ],
+      "topic": "01.07",
+      "critical": false,
+      "id": "m1-post-15"
+    },
+    {
+      "stem": "İdeal trafoda Np/Ns=4 ve Vp=12 VAC. Vs nedir?",
+      "options": [
+        "3 V",
+        "48 V",
+        "6 V",
+        "4 V"
+      ],
+      "topic": "01.07",
+      "critical": false,
+      "id": "m1-post-16"
+    },
+    {
+      "stem": "4 kutuplu motor 60 Hz’de kaç rpm senkron hıza sahiptir?",
+      "options": [
+        "1500",
+        "1800",
+        "3600",
+        "900"
+      ],
+      "topic": "01.08",
+      "critical": false,
+      "id": "m1-post-17"
+    },
+    {
+      "stem": "Sincap kafesli rotorun çubukları nasıl bağlanır?",
+      "options": [
+        "Açık bırakılır",
+        "Harici pil kullanılır",
+        "Uç halkalarıyla kapalı iletken devre oluşturur",
+        "Her çubukta ayrı anahtar vardır"
+      ],
+      "topic": "01.08",
+      "critical": false,
+      "id": "m1-post-18"
+    },
+    {
+      "stem": "1500 rpm senkron, 1425 rpm rotor. Kayma?",
+      "options": [
+        "%0,5",
+        "%10",
+        "%95",
+        "%5"
+      ],
+      "topic": "01.09",
+      "critical": false,
+      "id": "m1-post-19"
+    },
+    {
+      "stem": "50 Hz motorun kayması %4 ise rotor frekansı nedir?",
+      "options": [
+        "2 Hz",
+        "12,5 Hz",
+        "4 Hz",
+        "50 Hz"
+      ],
+      "topic": "01.09",
+      "critical": false,
+      "id": "m1-post-20"
+    },
+    {
+      "stem": "Mil gücü 1,5 kW, hız 1500 rpm. Tork yaklaşık nedir?",
+      "options": [
+        "6,37 N·m",
+        "9,55 N·m",
+        "14,33 N·m",
+        "15 N·m"
+      ],
+      "topic": "01.09",
+      "critical": false,
+      "id": "m1-post-21"
+    },
+    {
+      "stem": "400 V hat geriliminde yıldız bağlı sargı gerilimi yaklaşık nedir?",
+      "options": [
+        "400 V",
+        "690 V",
+        "231 V",
+        "133 V"
+      ],
+      "topic": "01.10",
+      "critical": false,
+      "id": "m1-post-22"
+    },
+    {
+      "stem": "Motor etiketi okunamıyor. En güvenli yaklaşım hangisidir?",
+      "options": [
+        "Deneme için şebekeye üçgen bağlamak",
+        "Klemens uçlarını rastgele eşlemek",
+        "Koruma elemanını iptal etmek",
+        "Enerjilendirmemek ve model/etiket/üretici bilgilerini doğrulamak"
+      ],
+      "topic": "01.10",
+      "critical": true,
+      "id": "m1-post-23"
+    },
+    {
+      "stem": "Start ve run motor kondansatörleri için hangisi doğrudur?",
+      "options": [
+        "Çalışma rejimi ve uygun nominal özellikleri farklı olabilir",
+        "Her zaman birbirinin muadili",
+        "Sadece renk farkı vardır",
+        "Yalnız DC kullanım içindir"
+      ],
+      "topic": "01.10",
+      "critical": false,
+      "id": "m1-post-24"
+    },
+    {
+      "stem": "0–12 V PWM, %25 görev çevrimi. İdeal ortalama gerilim nedir?",
+      "options": [
+        "6 V",
+        "3 V",
+        "9 V",
+        "12 V"
+      ],
+      "topic": "01.11",
+      "critical": false,
+      "id": "m1-post-25"
+    },
+    {
+      "stem": "400 V / 50 Hz ideal sabit V/f bölgesinde 20 Hz gerilim yaklaşık nedir?",
+      "options": [
+        "400 V",
+        "80 V",
+        "160 V",
+        "20 V"
+      ],
+      "topic": "01.11",
+      "critical": false,
+      "id": "m1-post-26"
+    },
+    {
+      "stem": "Tipik VFD’nin enerji zinciri hangisidir?",
+      "options": [
+        "Motor–şebeke–ADC",
+        "Trafo–pil–motor",
+        "İnverter–AC giriş–sensör",
+        "AC giriş–doğrultucu–DC bara–inverter–motor"
+      ],
+      "topic": "01.11",
+      "critical": false,
+      "id": "m1-post-27"
+    },
+    {
+      "stem": "50 Hz ve 100 µF ideal kondansatörün XC değeri yaklaşık nedir?",
+      "options": [
+        "31,8 Ω",
+        "318 Ω",
+        "3,18 Ω",
+        "50 Ω"
+      ],
+      "topic": "01.12",
+      "critical": false,
+      "id": "m1-post-28"
+    },
+    {
+      "stem": "1000 VA ve toplam PF=0,8 aktif güç nedir?",
+      "options": [
+        "1250 W",
+        "800 W",
+        "1000 W",
+        "200 W"
+      ],
+      "topic": "01.12",
+      "critical": false,
+      "id": "m1-post-29"
+    },
+    {
+      "stem": "Toprak referanslı osiloskopla yüzen güç devresinde ölçüm gerektiğinde doğru yaklaşım?",
+      "options": [
+        "Koruyucu toprağı kaldırmak",
+        "Prob klipsini rastgele bağlamak",
+        "Yetkili prosedür ve uygun gerilim/kategori değerli diferansiyel veya izole ölçüm düzeni",
+        "Osiloskopu topraksız adaptörle kullanmak"
+      ],
+      "topic": "01.12",
+      "critical": true,
+      "id": "m1-post-30"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [],
+  "sources": [
+    [
+      "OpenStax – University Physics 2: Ohm kanunu",
+      "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law",
+      "01.02, 01.05"
+    ],
+    [
+      "OpenStax – Maxwell ve elektromanyetik dalgalar",
+      "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves",
+      "01.03–01.04"
+    ],
+    [
+      "OpenStax – AC devreler ve trafolar",
+      "https://openstax.org/books/university-physics-volume-2/pages/15-introduction",
+      "01.06–01.07, 01.12"
+    ],
+    [
+      "Royal Institution – Faraday’ın indüksiyon halkası",
+      "https://www.rigb.org/explore-science/explore/collection/michael-faradays-ring-coil-apparatus",
+      "01.01, 01.03"
+    ],
+    [
+      "Hitachi Energy – HVDC teknik açıklamaları",
+      "https://www.hitachienergy.com/us/en/products-and-solutions/hvdc/faq",
+      "01.07"
+    ],
+    [
+      "Tektronix – Floating measurements ve koruyucu toprak",
+      "https://www.tek.com/en/documents/technical-brief/floating-oscilloscope-measurements-and-operator-protection",
+      "01.06, 01.12"
+    ],
+    [
+      "Denge Teknik Akademi – gözden geçirilmiş Modül 01 sunumu, Aralık 2026",
+      null,
+      "47 slayt, orijinal çizimler ve örnekler; kullanıcıya ait önceki çalışma."
+    ],
+    [
+      "Denge Modül 01 Laboratuvar V2",
+      null,
+      "15 önceki interaktif uygulama; paket içinde ek kaynak olarak korunur."
+    ]
+  ],
+  "objectives": [
+    "Elektriksel ve elektromanyetik fizik prensiplerini açıklamak",
+    "Ohm, Kirchhoff, güç, RMS, frekans ve dalga boyu hesaplamak",
+    "Asenkron motor yapısı, kayma, tork, yıldız/üçgen ve VFD ilişkisini yorumlamak",
+    "Güvenli temel ölçüm yöntemini seçip X-ray/Hytera devrelerine ilişkilendirmek"
+  ],
+  "practical": [
+    "İzole düşük gerilim eğitim devresinde gerilim, akım ve direnç için doğru cihaz/mod seçimi",
+    "Ohm, güç ve seri/paralel örneklerinin çözülmesi",
+    "Örnek motor etiketinin okunması; senkron hız, kayma ve tork hesaplama",
+    "Konveyör redüktörü ve bant hızı hesabı; arıza belirtilerinin sınıflandırılması",
+    "İSG kontrolü, ölçüm sonucu ve belirsizliğinin raporlanması"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 680,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

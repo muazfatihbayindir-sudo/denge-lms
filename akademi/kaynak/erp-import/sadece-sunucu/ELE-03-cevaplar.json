@@ -1,0 +1,216 @@
+{
+  "id": "ELE-03",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "03.01-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Birleşimde iç alan oluşur.",
+      "critical": false,
+      "topic": "03.01"
+    },
+    "03.02-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Bu parametre gerilim sınıfıdır.",
+      "critical": false,
+      "topic": "03.02"
+    },
+    "03.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Schottky bir bariyer birleşimidir.",
+      "critical": false,
+      "topic": "03.03"
+    },
+    "03.04-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "LED I-V eğrisi dik olduğundan akım kontrolü gerekir.",
+      "critical": false,
+      "topic": "03.04"
+    },
+    "03.05-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Fotonlar taşıyıcı oluşturur.",
+      "critical": false,
+      "topic": "03.05"
+    },
+    "03.06-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Tip ve cihaz sınırı doğrulanmalıdır.",
+      "critical": false,
+      "topic": "03.06"
+    },
+    "03.01-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "İleri kutuplama akım artışına imkân verir.",
+      "critical": false,
+      "topic": "03.01"
+    },
+    "03.01-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Katkı, taşıyıcı türünü değiştirir; toplam yük dengesini değil.",
+      "critical": false,
+      "topic": "03.01"
+    },
+    "03.01-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Gerçek jonksiyonun V-I eğrisi doğrusal değildir.",
+      "critical": false,
+      "topic": "03.01"
+    },
+    "03.02-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Ters toparlanma ve kapasite işlevi etkiler.",
+      "critical": false,
+      "topic": "03.02"
+    },
+    "03.02-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Paralel yolları elemeden hüküm verilmez.",
+      "critical": false,
+      "topic": "03.02"
+    },
+    "03.02-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Multimetre düşük enerjili ön taramadır.",
+      "critical": false,
+      "topic": "03.02"
+    },
+    "03.03-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Vrms×√2.",
+      "critical": false,
+      "topic": "03.03"
+    },
+    "03.03-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Ters toparlanma anahtarlama kaybını etkiler.",
+      "critical": false,
+      "topic": "03.03"
+    },
+    "03.03-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Tehlikeli gerilim ayrı yetki ve güvenli prosedür gerektirir.",
+      "critical": true,
+      "topic": "03.03"
+    },
+    "03.04-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "R=3/0,01.",
+      "critical": false,
+      "topic": "03.04"
+    },
+    "03.04-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Test sinyali kırılma gerilimine erişmeyebilir.",
+      "critical": false,
+      "topic": "03.04"
+    },
+    "03.04-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "İşlevsel ve güvenlik kriterleri birlikte belirleyicidir.",
+      "critical": false,
+      "topic": "03.04"
+    },
+    "03.05-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "I×R=0,2.",
+      "critical": false,
+      "topic": "03.05"
+    },
+    "03.05-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "RF empedans davranışı kullanılır.",
+      "critical": false,
+      "topic": "03.05"
+    },
+    "03.05-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Birleşim testi optik performansı doğrulamaz.",
+      "critical": false,
+      "topic": "03.05"
+    },
+    "03.06-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Koşulları standart tutmak farkın anlamını güçlendirir.",
+      "critical": false,
+      "topic": "03.06"
+    },
+    "03.06-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Enerjili karta ASA sinyali uygulanmaz.",
+      "critical": true,
+      "topic": "03.06"
+    },
+    "03.06-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Kaba statik tarama ile gerçek çalışma ayrıdır.",
+      "critical": false,
+      "topic": "03.06"
+    },
+    "03.01-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Verici katkısı hareketli elektron yoğunluğunu artırır.",
+      "critical": false,
+      "topic": "03.01"
+    },
+    "03.02-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Yine de modele göre veri sayfası doğrulanır.",
+      "critical": false,
+      "topic": "03.02"
+    },
+    "03.03-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "İki yarı dalga aynı yönde çevrilir.",
+      "critical": false,
+      "topic": "03.03"
+    },
+    "03.04-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Darbe enerjisini sınırlamak için kullanılır.",
+      "critical": false,
+      "topic": "03.04"
+    },
+    "03.05-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Ters polarma ile kapasite ayarlanabilir.",
+      "critical": false,
+      "topic": "03.05"
+    },
+    "03.06-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "V-I grafiğinde yatay V, dikey I.",
+      "critical": false,
+      "topic": "03.06"
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "ELE-12",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "12.01-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Görüntü verisine dönüşüm.",
+      "critical": false,
+      "topic": "12.01"
+    },
+    "12.02-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Hipotez gerekir.",
+      "critical": false,
+      "topic": "12.02"
+    },
+    "12.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Kuvars saat rezonansı, sintilatör optik dönüşüm.",
+      "critical": false,
+      "topic": "12.03"
+    },
+    "12.04-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Dedektör sinyalleri veri zincirine aktarılır.",
+      "critical": false,
+      "topic": "12.04"
+    },
+    "12.05-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Veri bütünlüğü.",
+      "critical": false,
+      "topic": "12.05"
+    },
+    "12.06-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "60/1500×100.",
+      "critical": false,
+      "topic": "12.06"
+    },
+    "12.01-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "e^-0,7≈0,497.",
+      "critical": false,
+      "topic": "12.01"
+    },
+    "12.01-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "OEM belgeleri belirleyicidir.",
+      "critical": false,
+      "topic": "12.01"
+    },
+    "12.01-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Koruma fonksiyonları vazgeçilmezdir.",
+      "critical": true,
+      "topic": "12.01"
+    },
+    "12.02-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Alarm veri; kök neden ayrı.",
+      "critical": false,
+      "topic": "12.02"
+    },
+    "12.02-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Tasarımlar ve güvenlik şartları farklı.",
+      "critical": false,
+      "topic": "12.02"
+    },
+    "12.02-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Ayrı yetkili altyapı gerekir.",
+      "critical": true,
+      "topic": "12.02"
+    },
+    "12.03-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "İşleme ve kalibrasyon ayrıdır.",
+      "critical": false,
+      "topic": "12.03"
+    },
+    "12.03-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Basit optik benzetim.",
+      "critical": false,
+      "topic": "12.03"
+    },
+    "12.03-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Malzeme ve hasar riskleri var.",
+      "critical": true,
+      "topic": "12.03"
+    },
+    "12.04-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "−300/1200.",
+      "critical": false,
+      "topic": "12.04"
+    },
+    "12.04-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Bağımsız hipotez ve OEM test.",
+      "critical": false,
+      "topic": "12.04"
+    },
+    "12.04-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Bu teori ayrı yetkinlik yerine geçmez.",
+      "critical": true,
+      "topic": "12.04"
+    },
+    "12.05-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Değişiklik yönetimine yardımcı olur.",
+      "critical": false,
+      "topic": "12.05"
+    },
+    "12.05-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Ayarlar model bağımlıdır.",
+      "critical": false,
+      "topic": "12.05"
+    },
+    "12.05-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Yetki, lisans ve güvenlik fonksiyonları korunur.",
+      "critical": true,
+      "topic": "12.05"
+    },
+    "12.06-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Sistematik blok analizi.",
+      "critical": false,
+      "topic": "12.06"
+    },
+    "12.06-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Emniyet fonksiyonları ayrıca doğrulanır.",
+      "critical": false,
+      "topic": "12.06"
+    },
+    "12.06-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Yüksek riskli çalışma farklı yetkinlik ve güvenlik ister.",
+      "critical": true,
+      "topic": "12.06"
+    },
+    "12.01-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Foton enerjisidir.",
+      "critical": false,
+      "topic": "12.01"
+    },
+    "12.02-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Fonksiyonel kontrol.",
+      "critical": false,
+      "topic": "12.02"
+    },
+    "12.03-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Dolaylı algılamada ışık üretir.",
+      "critical": false,
+      "topic": "12.03"
+    },
+    "12.04-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Analog koşullandırma.",
+      "critical": false,
+      "topic": "12.04"
+    },
+    "12.05-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Uyum ve izlenebilirlik.",
+      "critical": false,
+      "topic": "12.05"
+    },
+    "12.06-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "120f/p.",
+      "critical": false,
+      "topic": "12.06"
+    }
+  }
+}

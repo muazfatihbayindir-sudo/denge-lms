@@ -1,0 +1,14 @@
+# kod|ad|ERP'deki unvanlar
+SAH|Saha teknisyenleri|Saha Teknisyeni;Kıdemli Saha Teknisyeni;Bariyer Teknisyeni;Saha Sorumlusu
+LAB|Laboratuvar ve atölye|Laboratuvar Teknisyeni;Kıdemli Laboratuvar Teknisyeni;Atölye Ustası;Teknik Servis Uzmanı
+TLS|Telsiz, OKTH ve POC uzmanları|OKTH Uzmanı;POC Destek Uzmanı
+SRV|Servis planlama ve operasyon|Operasyon Destek Uzmanı;Teknik Servis Operasyon Uzmanı;Servis Operasyon Uzmanı;Montaj Noktası Koordinatörü;Hat (SIM) Sorumlusu
+SAT|Satış ekibi|Satış Temsilcisi;Kurumsal Satış Uzmanı
+DES|Satış destek ve kiralama|Satış Destek Uzmanı;Kiralama Operasyon Personeli
+DEP|Depo ve lojistik|Depo ve Lojistik Sorumlusu;Kiralama Depo Sorumlusu;Yedek Parça Depo Sorumlusu
+FIN|Muhasebe ve finans|Muhasebe Uzmanı
+IDR|İK, idari işler ve iletişim|İK ve Eğitim Uzmanı;Genel Müdür Asistanı
+BIL|Bilgi işlem|Bilgi İşlem Sorumlusu;Sistem Mühendisi
+LID|Takım liderleri ve şefler|Saha Takım Lideri;Laboratuvar Takım Lideri;Teknik Servis Şefi;Güvenlik Sistemleri Saha Şefi;Set Bariyer Saha Şefi
+YON|Müdürler ve üst yönetim|Genel Müdür;Genel Müdür Yardımcısı;Genel Koordinatör;Operasyon Müdürü;Satış Müdürü;Haberleşme Satış Yöneticisi;Teknik Servis Müdürü;Teknik Servis Yöneticisi;Finans Müdürü;Muhasebe Yöneticisi;Depo ve Lojistik Yöneticisi;İnsan Kaynakları ve İdari İşler Yöneticisi;Kurumsal İletişim ve Müşteri İlişkileri Yöneticisi
+GEN|Santral, güvenlik, destek ve stajyer|Danışma ve Santral Görevlisi;Gece Güvenlik ve Destek Görevlisi;Temizlik ve Servis Görevlisi;Stajyer (Lise)

@@ -1,0 +1,451 @@
+{
+  "id": "ELE-11",
+  "number": 11,
+  "title": "Elektronik kart tamiri ve kök neden analizi",
+  "subtitle": "ESD, kontrollü lehimleme, muadil, RCA, onarım sonrası kalite.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "11.01",
+      "title": "ESD ve kontrollü tamir ortamı",
+      "minutes": 55,
+      "goal": "Atölye ölçüm güvenliği, ESD ve iş istasyonu kontrolü.",
+      "body": "<p>Elektrostatik deşarj, fark edilmeyen latent hasar veya ani arıza oluşturabilir. ESD korumalı alanda onaylanmış topraklama, çalışma yüzeyi, bileklik ve uygun test/izleme, iyonizasyon (gerekiyorsa), ESD ambalaj ve personel eğitimi birlikte kullanılır. Bileklik kullanımının elektriksel tehlike olan ortamda risk değerlendirmesi gerekir; canlı tehlikeli devrede kullanılmaz.</p><h3>Atölye düzeni</h3><p>Teslim alma/karantina; ESD görsel/temizlik; enerjisiz ölçüm; düşük enerji fonksiyon; lehim/rework ve duman emiş; bağımsız kalite; paketleme. Yüksek enerji ve radyasyon ayrı erişimli, onaylı laboratuvar. Kalibrasyon envanteri, hasarlı cihaz karantinası ve iş talimatı bulunmalı.</p><h3>Enerji izolasyonu</h3><p>Şebeke, batarya ve bağlı harici kaynaklar dahil enerji kaynakları belirlenir, yetkili prosedürle izole edilir, depolanmış yük güvenli durum doğrulanır. Etiket/seri no ve teslim durumu kayıt altına alınır.</p>",
+      "example": "Örnek teslim: kart revizyon A, seri 014; ESD ambalaj, tanımlı şikâyet, enerji izolasyon kaydı, fotoğraf. Eksik bilgi varsa karantinada beklet.",
+      "industry": "X-ray kart ve haberleşme atölyesi ortak ESD/kayıt standardı; HV/RF özel alan ayrımı.",
+      "safety": "Bileklik şok tehlikesine karşı koruyucu ekipman değildir. Canlı tehlikeli devre çalışması bu modülde yok.",
+      "check": {
+        "stem": "ESD hasarı her zaman anında görülür mü?",
+        "options": [
+          "Hayır, latent olabilir",
+          "Sadece 50 Hz'de",
+          "Sadece metalde",
+          "Evet"
+        ],
+        "topic": "11.01",
+        "critical": false,
+        "id": "11.01-check-1"
+      },
+      "lab": "workflow",
+      "images": [],
+      "diagram": "topic-11-01",
+      "legacy": null,
+      "visual": [
+        "Karantina / kayıt",
+        "ESD ölçüm / rework",
+        "Bağımsız kalite"
+      ]
+    },
+    {
+      "id": "11.02",
+      "title": "Görsel inceleme, THT ve SMD rework",
+      "minutes": 65,
+      "goal": "Onarım işçiliği, pad/via hasarı, lehim ve termal süreç.",
+      "body": "<p>Mikroskopla lehim köprüsü, soğuk/çatlak lehim, pad kalkması, korozyon, kılıf çatlağı, yanık, yanlış yerleşim ve eksik parça incelenir. THT ve SMD onarımı farklı araç/fikstür gerektirir. Sıcak hava, havya, lehim emişi, uygun flux ve uç seçimi malzeme/OEM özelliklerine bağlıdır; tek sıcaklık tüm bileşenlere uymaz.</p><h3>Kontrollü süreç</h3><p>Enerjisiz ESD eğitim PCB&#x27;de hedef komponenti, yön ve yedek parça kodunu doğrula. Etraf eleman ve PCB termal sınırlarını koruyan onaylı rework yöntemi kullan. Pad&#x27;i mekanik kuvvetle kaldırma. Flux temizleme, mikroskobik görsel kontrol, continuity/short ve yön doğrulaması. BGA veya güvenlik kritik PCB ayrı süreç ve yetkinlik ister.</p><h3>Standart</h3><p>IPC-7711/7721 rework/repair süreçlerinin referans çerçevesidir; kuruluş güncel lisanslı standart ve ürün sınıfını belirler. İşçilik kabul kriterleri şirket/OEM prosedüründen alınır.</p>",
+      "example": "Onarılan R17 için BOM değeri, yön (varsa), öncesi/sonrası fotoğraf, pad ve kısa devre sonucu kaydedilir.",
+      "industry": "X-ray jeneratör kartı ve Hytera RF SMD: RF pad/toprak geometrisine ve termal sınırlarına dikkat.",
+      "safety": "Havalandırma/duman emiş ve sıcak yüzey riski kontrolü. Akü/HV/enerjili kartta rework yok.",
+      "check": {
+        "stem": "Soğuk lehim/çatlak incelemesinde cihaz?",
+        "options": [
+          "Tork ölçer",
+          "RF wattmetre",
+          "İzolasyon test cihazı",
+          "Mikroskop"
+        ],
+        "topic": "11.02",
+        "critical": false,
+        "id": "11.02-check-1"
+      },
+      "lab": "workflow",
+      "images": [],
+      "diagram": "topic-11-02",
+      "legacy": null,
+      "visual": [
+        "Görsel / mikroskop",
+        "Onaylı rework",
+        "Lehim / pad kontrolü"
+      ]
+    },
+    {
+      "id": "11.03",
+      "title": "Muadil seçimi ve arıza ağacı",
+      "minutes": 65,
+      "goal": "Belirti, olası neden, kanıt ve kök neden ayrımı.",
+      "body": "<p>Muadil seçimi işlev, elektriksel parametre, transient, tolerans, termal derating, pinout, paket, güvenlik ve üretici onayına dayanır. Bir sigorta, X/Y kapasitör, MOV, izolasyon elemanı ya da fusible direnç sıradan parça ile değiştirilmez. RF elemanı için frekans, S parametreleri, uyum ağı ve paket parazitleri de önemlidir.</p><h3>RCA</h3><p>Belirti (cihaz açılmıyor) kök neden değildir. Olası nedenleri bloklara ayır: giriş, koruma, besleme, kontrol, yük, termal, mekanik ve yazılım. Ölçüm hipotezini önceden belirt, doğrula veya reddet. 5 neden veya balık kılçığı kalite aracı olarak kullanılır ama kanıt gereklidir.</p><h3>Vaka</h3><p>MOSFET kısa arızalıysa Gate driver ve yükte sorun olup olmadığı doğrulanmadan yalnız parça değişimi tekrarlı arızaya neden olabilir. Onarım sonrası gerçek kabul planı belirlenir.</p>",
+      "example": "5 aynı arızadan 3’ü soğutucu temas kusuru doğrulanmış → %60 doğrulanmış kategori; örnek veri. Kanıtlanmamış iki iş ayrı kalır.",
+      "industry": "X-ray sık jeneratör kaynaklı arıza ve Hytera PA/DC-DC arızasında tekrar önleme.",
+      "safety": "Güvenlik elemanını toleransı bilinmeyen parça ile değiştirme; OEM onayı ve yöntem şart.",
+      "check": {
+        "stem": "Kök neden ile belirti aynı mı?",
+        "options": [
+          "Her zaman komponent",
+          "Sadece cihaz açılmazsa",
+          "Evet",
+          "Hayır"
+        ],
+        "topic": "11.03",
+        "critical": false,
+        "id": "11.03-check-1"
+      },
+      "lab": "deviation",
+      "images": [],
+      "diagram": "topic-11-03",
+      "legacy": null,
+      "visual": [
+        "Belirti",
+        "Hipotez + kanıt",
+        "Kök neden / önlem"
+      ]
+    },
+    {
+      "id": "11.04",
+      "title": "Onarım sonrası fonksiyon, kalite ve kabul",
+      "minutes": 55,
+      "goal": "Önce/sonra ölçüm, bağımsız kalite ve eskalasyon.",
+      "body": "<p>Onarım tamamlandıktan sonra görsel/işçilik, doğru parça ve polarite, enerji yokken kısa taraması ve uygun fonksiyon testi planlanır. Önceki arızanın geri dönmediği doğrulanır; gerekli yük/süre/sıcaklık koşulları OEM test planındadır. “Açıldı” demek kalite kabulü değildir. Güvenlik ve kalibrasyon testleri ilgili yetkili rolce yürütülür.</p><h3>Kabul kayıtları</h3><p>Ekipman seri/etiket, kart revizyon, olay ID, şikâyet, test planı ve limit kaynağı, önce/sonra değer, parça lotu, cihaz/kalibrasyon, tarih/teknisyen/eğitmen/kalite sorumlusu. Pass/fail/hold/escalated ayrımı. İstisna ve müşteri onayı güvenlik testlerinin yerine geçmez.</p><h3>Yetkinlik</h3><p>Düşük riskli eğitim kartı uygulamasını eğitmen gözlemler. Kritik İSG hatasında uygulama durur; teori sınav puanı yüksek olsa bile yeterlilik verilmez.</p>",
+      "example": "Örnek kabul: 5 V hattı öncesi 4,6 V, sonrası 5,01 V; ripple ve yük test kaynağı belirtilmeli. Yalnız bu iki değer gerçek OEM kabulü sağlamaz.",
+      "industry": "Güvenlik ve haberleşme servisinde tekrar arıza ve ilk seferde çözüm takibi.",
+      "safety": "Kritik emniyet/izolasyon/radyasyon/RF kabulü yetkili personel ve üretici prosedürüne göre.",
+      "check": {
+        "stem": "Onarım sonrası cihaz açıldıysa yeterli mi?",
+        "options": [
+          "Sadece LED yeterli",
+          "Sadece fan yeterli",
+          "Hayır; kabul koşulları ve fonksiyon testi gerekir",
+          "Evet"
+        ],
+        "topic": "11.04",
+        "critical": false,
+        "id": "11.04-check-1"
+      },
+      "lab": "ripple",
+      "images": [],
+      "diagram": "topic-11-04",
+      "legacy": null,
+      "visual": [
+        "Görsel / kısa tarama",
+        "Onaylı fonksiyon",
+        "Kalite / sevk kararı"
+      ]
+    },
+    {
+      "id": "11.05",
+      "title": "Atölye kapasitesi, kalite KPI ve öğrenme kaydı",
+      "minutes": 50,
+      "goal": "Raporlama, yetkinlik matrisi ve tekrar eğitim ilişkisi.",
+      "body": "<p>Atölye kalite yönetimi arıza, ölçüm, parça, onarım ve kabul kaydını tek iş emrinde ilişkilendirir. Referans kart kütüphanesi değişiklik kontrollü; test cihazı kalibrasyonu ve personel yetkinliği ayrı kayıtlıdır. Öğrenme yönetimi atama, başlangıç, aktif okuma, soru denemeleri, son sınav, hatalı konu tekrarı ve uygulama onayını izler.</p><h3>KPI örnekleri</h3><p>İlk seferde çözüm = belirlenen dönem ve tanıma göre tekrar gelmeyen başarılı iş / uygun kapanan iş. Tekrar arıza oranı, ortalama onarım süresi, bekleme nedeni, kalite bekleyen iş ve eğitim tamamlanma oranı. KPI tanımı ve kapsam sabit olmalı; güvenlik gereksinimi hız hedefi için azaltılmaz.</p><h3>İş dağılımı</h3><p>Personelin modül ve yetkinlik kaydı, hangi test veya onarımı gözetimli/bağımsız yapabileceğini destekler. Teorik başarı tek başına gerçek yetki değildir; İSG ve OEM yetkilendirmeleri ayrı tutulur.</p>",
+      "example": "40 uygun iş, 34 ilk seferde çözüldü → %85. Eğitim atanan 20 kişi, 16 tamamladı → %80. Veri tanımı ve dönem rapora eklenir.",
+      "industry": "Denge Akademi + teknik servis ERP; güvenlik ve haberleşme ortak kalite kayıtları.",
+      "safety": "Kişisel veriler sadece yetkili rol ve kurum politikasına göre; güvenlik ihlali başarı sayılmaz.",
+      "check": {
+        "stem": "20 atamadan 16 tamamlanırsa oran?",
+        "options": [
+          "%16",
+          "%125",
+          "%80",
+          "%20"
+        ],
+        "topic": "11.05",
+        "critical": false,
+        "id": "11.05-check-1"
+      },
+      "lab": "kpi",
+      "images": [],
+      "diagram": "topic-11-05",
+      "legacy": null,
+      "visual": [
+        "İş emri / ölçüm",
+        "Kalite KPI",
+        "Yetkinlik / yeniden eğitim"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "ESD bilekliği hangi işlevi görür?",
+      "options": [
+        "Elektrik çarpmasına karşı yalıtım",
+        "ESD kontrolü",
+        "Lehim emiş",
+        "RF güç testi"
+      ],
+      "topic": "11.01",
+      "critical": false,
+      "id": "11.01-pre-1"
+    },
+    {
+      "stem": "Tek sabit havya sıcaklığı tüm parçalara uygun mu?",
+      "options": [
+        "Paket aynıysa her zaman",
+        "Yalnız markaya bağlı",
+        "Evet",
+        "Hayır"
+      ],
+      "topic": "11.02",
+      "critical": false,
+      "id": "11.02-pre-1"
+    },
+    {
+      "stem": "Muadil sigortada hangi kriter gerekli?",
+      "options": [
+        "Sadece boyut",
+        "Tip, akım/gerilim, kesme kapasitesi, zaman karakteristiği ve onay",
+        "Daha büyük akım",
+        "Sadece renk"
+      ],
+      "topic": "11.03",
+      "critical": false,
+      "id": "11.03-pre-1"
+    },
+    {
+      "stem": "Pass/fail kararı neye dayanır?",
+      "options": [
+        "Personel sayısı",
+        "Sadece süre",
+        "Onaylı kriter ve kayıtlı ölçüm",
+        "Tahmin"
+      ],
+      "topic": "11.04",
+      "critical": false,
+      "id": "11.04-pre-1"
+    },
+    {
+      "stem": "İlk seferde çözüm tanımı neden sabit olmalı?",
+      "options": [
+        "Kriter gereksiz",
+        "Yalnız rapor rengi",
+        "Her iş farklı yazılır",
+        "Dönemler arası karşılaştırma için"
+      ],
+      "topic": "11.05",
+      "critical": false,
+      "id": "11.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "Kalibrasyonu geçersiz cihaz ne yapılır?",
+      "options": [
+        "Kullanım dışı bırakılır ve değerlendirilir",
+        "Etiketi sökülür",
+        "Rastgele kullanılmaya devam",
+        "Daha yüksek gerilim verilir"
+      ],
+      "topic": "11.01",
+      "critical": false,
+      "id": "11.01-post-1"
+    },
+    {
+      "stem": "Karantina hangi durumda uygundur?",
+      "options": [
+        "Belirsiz güvenlik/kimlik/hasar",
+        "Her cihazı açma",
+        "Her sağlam kartı çöpe atma",
+        "Topraklamayı kesme"
+      ],
+      "topic": "11.01",
+      "critical": false,
+      "id": "11.01-post-2"
+    },
+    {
+      "stem": "Enerji izolasyonunda ne kontrol edilir?",
+      "options": [
+        "Sadece kablo dışı",
+        "Sadece ön panel OFF",
+        "Tüm kaynaklar ve depolanmış enerji",
+        "Sadece LED söndü"
+      ],
+      "topic": "11.01",
+      "critical": true,
+      "id": "11.01-post-3"
+    },
+    {
+      "stem": "SMD bileşen sökümünde pad zorlanırsa?",
+      "options": [
+        "Kılıf gerilimi artar",
+        "ESR azalır",
+        "Devre kesin düzelir",
+        "Pad/via hasarı oluşabilir"
+      ],
+      "topic": "11.02",
+      "critical": false,
+      "id": "11.02-post-1"
+    },
+    {
+      "stem": "Rework sonrası ne yapılır?",
+      "options": [
+        "Sigorta büyütme",
+        "Görsel, yön, continuity/kısa kontrolü",
+        "Hemen sevkiyat",
+        "Yalnız temiz görünüm"
+      ],
+      "topic": "11.02",
+      "critical": false,
+      "id": "11.02-post-2"
+    },
+    {
+      "stem": "BGA ve güvenlik kritik bileşen onarımı?",
+      "options": [
+        "Şebeke enerjiliyken",
+        "Her çalışan rastgele ısıtır",
+        "Görsel yeterli",
+        "Ayrı yetkinlik ve onaylı süreç"
+      ],
+      "topic": "11.02",
+      "critical": true,
+      "id": "11.02-post-3"
+    },
+    {
+      "stem": "5 arızanın 3'ü bir kategori ise oran?",
+      "options": [
+        "%150",
+        "%60",
+        "%30",
+        "%40"
+      ],
+      "topic": "11.03",
+      "critical": false,
+      "id": "11.03-post-1"
+    },
+    {
+      "stem": "MOSFET kısa arızasında ne incelenmeli?",
+      "options": [
+        "Yalnız fan rengi",
+        "Yalnız MOSFET tipi",
+        "Sürücü, yük, güç ve termal kök nedenleri",
+        "Sadece şarj"
+      ],
+      "topic": "11.03",
+      "critical": false,
+      "id": "11.03-post-2"
+    },
+    {
+      "stem": "Güvenlik kapasitörü sıradan kapasitör ile değişir mi?",
+      "options": [
+        "Sadece büyükse",
+        "Evet",
+        "C aynıysa",
+        "Hayır; uygun sertifikalı OEM özellikleri"
+      ],
+      "topic": "11.03",
+      "critical": true,
+      "id": "11.03-post-3"
+    },
+    {
+      "stem": "Kalite raporunda hangisi gerekli?",
+      "options": [
+        "Yalnız fiyat",
+        "Sadece imza",
+        "Önce/sonra ölçümler, kriter ve cihaz bilgisi",
+        "Sadece fotoğraf"
+      ],
+      "topic": "11.04",
+      "critical": false,
+      "id": "11.04-post-1"
+    },
+    {
+      "stem": "Hold hangi durum için uygundur?",
+      "options": [
+        "Her zaman sevk",
+        "Kriter yoksa geç",
+        "Belge, güvenlik veya ölçüm doğrulaması bekliyor",
+        "Mutlaka arızalıdır"
+      ],
+      "topic": "11.04",
+      "critical": false,
+      "id": "11.04-post-2"
+    },
+    {
+      "stem": "Kritik İSG hatası olursa?",
+      "options": [
+        "Uygulama durur, yeniden eğitim/değerlendirme",
+        "Sevk edilir",
+        "Kayıt silinir",
+        "Yüksek teori puanı telafi eder"
+      ],
+      "topic": "11.04",
+      "critical": true,
+      "id": "11.04-post-3"
+    },
+    {
+      "stem": "40 işten 34 başarı oranı?",
+      "options": [
+        "%85",
+        "%34",
+        "%15",
+        "%117"
+      ],
+      "topic": "11.05",
+      "critical": false,
+      "id": "11.05-post-1"
+    },
+    {
+      "stem": "Teorik modül tamamlanması gerçek HV yetkisi mi?",
+      "options": [
+        "Hayır",
+        "Personel isterse",
+        "Sadece sertifika ile her zaman",
+        "Evet"
+      ],
+      "topic": "11.05",
+      "critical": false,
+      "id": "11.05-post-2"
+    },
+    {
+      "stem": "KPI hız hedefi için emniyet kontrolü atlanır mı?",
+      "options": [
+        "Evet",
+        "Geçici olabilir",
+        "Sadece yoğun günde",
+        "Hayır"
+      ],
+      "topic": "11.05",
+      "critical": true,
+      "id": "11.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-10"
+  ],
+  "sources": [
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "EOS/ESD Association — ESD kontrol planı",
+      "https://www.esda.org/store/standards/product/310/esd-control-plan-bundle/",
+      "ESD programı"
+    ],
+    [
+      "IPC-7711C/7721C — Onarım ve rework kapsamı",
+      "https://www.ipc.org/TOC/IPC-TOC-7711-21C.pdf",
+      "Standart kapsamı; kuruluşun lisanslı güncel nüshası gerekir"
+    ],
+    [
+      "Huntron — Tracker 2800",
+      "https://huntron.com/products/2800.htm",
+      "Analog imza ve karşılaştırma"
+    ]
+  ],
+  "objectives": [
+    "ESD ve iş istasyonu koşullarını açıklamak",
+    "Arıza belirtisi, hipotez, kanıt ve kök nedenleri ayırmak",
+    "THT/SMD onarım ve muadil kriterlerini değerlendirmek",
+    "Kabul ve izlenebilir servis raporu hazırlamak"
+  ],
+  "practical": [
+    "ESD ve güvenli çalışma alanı kontrol listesi",
+    "Eğitim PCB üzerinde görsel inceleme ve hasar sınıflandırma",
+    "Onaylı lehim uygulamasında işçilik kontrolü",
+    "Bir vaka için neden ağacı ve ölçüm kaydı",
+    "Onarım sonrası kabul veya eskalasyon kararı"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 290,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

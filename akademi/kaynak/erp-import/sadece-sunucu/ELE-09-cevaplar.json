@@ -1,0 +1,181 @@
+{
+  "id": "ELE-09",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "09.01-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Ampermetre düşük dirençli akım yolu oluşturur.",
+      "critical": false,
+      "topic": "09.01"
+    },
+    "09.02-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "1/1000.",
+      "critical": false,
+      "topic": "09.02"
+    },
+    "09.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Frekans ve sıcaklık karşılaştırılmalı.",
+      "critical": false,
+      "topic": "09.03"
+    },
+    "09.04-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Akım limitinde gerilim düşebilir.",
+      "critical": false,
+      "topic": "09.04"
+    },
+    "09.05-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Ölçüm izlenebilirliği.",
+      "critical": false,
+      "topic": "09.05"
+    },
+    "09.01-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "I=V/R=0,012 A.",
+      "critical": false,
+      "topic": "09.01"
+    },
+    "09.01-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Net manyetik alan ölçülür.",
+      "critical": false,
+      "topic": "09.01"
+    },
+    "09.01-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Kısa devre ve ark tehlikesi oluşabilir.",
+      "critical": true,
+      "topic": "09.01"
+    },
+    "09.02-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Oranlar eşleşmelidir.",
+      "critical": false,
+      "topic": "09.02"
+    },
+    "09.02-post-2": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Kaynak ve yük empedansı etkiler.",
+      "critical": false,
+      "topic": "09.02"
+    },
+    "09.02-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Şok riski yaratır.",
+      "critical": true,
+      "topic": "09.02"
+    },
+    "09.03-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "I²R.",
+      "critical": false,
+      "topic": "09.03"
+    },
+    "09.03-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Fikstür parazitini telafi eder.",
+      "critical": false,
+      "topic": "09.03"
+    },
+    "09.03-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Yüksek test gerilimi hasar ve tehlike oluşturabilir.",
+      "critical": true,
+      "topic": "09.03"
+    },
+    "09.04-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "P=VI.",
+      "critical": false,
+      "topic": "09.04"
+    },
+    "09.04-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Parlak metal yansıma oluşturabilir.",
+      "critical": false,
+      "topic": "09.04"
+    },
+    "09.04-post-3": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "CC koruma iş güvenliği yerine geçmez.",
+      "critical": true,
+      "topic": "09.04"
+    },
+    "09.05-post-1": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "0,05+0,02.",
+      "critical": false,
+      "topic": "09.05"
+    },
+    "09.05-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Genlik, eşik ve cihaz limitleri.",
+      "critical": false,
+      "topic": "09.05"
+    },
+    "09.05-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Güvenlik ve kalite kaydı gereklidir.",
+      "critical": true,
+      "topic": "09.05"
+    },
+    "09.01-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Gerilim potansiyel farkıdır.",
+      "critical": false,
+      "topic": "09.01"
+    },
+    "09.02-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Dalga genliğinin ekrandaki ölçeği.",
+      "critical": false,
+      "topic": "09.02"
+    },
+    "09.03-check-1": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "Kayıpları temsil eder.",
+      "critical": false,
+      "topic": "09.03"
+    },
+    "09.04-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Sabit gerilim modu.",
+      "critical": false,
+      "topic": "09.04"
+    },
+    "09.05-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Çözünürlük doğrulukla eşanlamlı değildir.",
+      "critical": false,
+      "topic": "09.05"
+    }
+  }
+}

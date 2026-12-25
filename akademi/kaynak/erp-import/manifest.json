@@ -1,0 +1,208 @@
+[
+  {
+    "id": "ELE-01",
+    "title": "Elektrik, elektronik ve elektromanyetizmanın temelleri",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [],
+    "durationMinutes": 680,
+    "lessonCount": 12,
+    "preQuestionCount": 10,
+    "postQuestionCount": 30,
+    "knowledgeCheckCount": 12,
+    "labCount": 11,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-02",
+    "title": "Pasif devre elemanları ve sağlamlık testleri",
+    "revision": "1.1.0-pilot",
+    "prerequisites": [
+      "ELE-01"
+    ],
+    "durationMinutes": 775,
+    "lessonCount": 15,
+    "preQuestionCount": 10,
+    "postQuestionCount": 30,
+    "knowledgeCheckCount": 15,
+    "labCount": 15,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-03",
+    "title": "Yarı iletken teknolojisi ve diyotlar",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-02"
+    ],
+    "durationMinutes": 330,
+    "lessonCount": 6,
+    "preQuestionCount": 6,
+    "postQuestionCount": 18,
+    "knowledgeCheckCount": 6,
+    "labCount": 6,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-04",
+    "title": "Transistörler ve güç yarı iletkenleri",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-03"
+    ],
+    "durationMinutes": 365,
+    "lessonCount": 6,
+    "preQuestionCount": 6,
+    "postQuestionCount": 18,
+    "knowledgeCheckCount": 6,
+    "labCount": 6,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-05",
+    "title": "Entegre devreler",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-04"
+    ],
+    "durationMinutes": 295,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-06",
+    "title": "Sinyaller, PWM ve dijital elektronik",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-05"
+    ],
+    "durationMinutes": 275,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-07",
+    "title": "Güç elektroniği, SMPS ve inverterler",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-06"
+    ],
+    "durationMinutes": 310,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-08",
+    "title": "Elektronik kart anatomisi ve şema okuma",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-07"
+    ],
+    "durationMinutes": 295,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-09",
+    "title": "Elektronik ölçüm cihazları ve kullanımları",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-08"
+    ],
+    "durationMinutes": 305,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-10",
+    "title": "Profesyonel kart test ve karşılaştırma sistemleri",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-09"
+    ],
+    "durationMinutes": 305,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-11",
+    "title": "Elektronik kart tamiri ve kök neden analizi",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-10"
+    ],
+    "durationMinutes": 290,
+    "lessonCount": 5,
+    "preQuestionCount": 5,
+    "postQuestionCount": 15,
+    "knowledgeCheckCount": 5,
+    "labCount": 5,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-12",
+    "title": "Endüstriyel uygulamalar — X-ray güvenlik sistemleri",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-11"
+    ],
+    "durationMinutes": 400,
+    "lessonCount": 6,
+    "preQuestionCount": 6,
+    "postQuestionCount": 18,
+    "knowledgeCheckCount": 6,
+    "labCount": 6,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  },
+  {
+    "id": "ELE-13",
+    "title": "Endüstriyel uygulamalar — Hytera telsiz ve röle sistemleri",
+    "revision": "1.0.0-pilot",
+    "prerequisites": [
+      "ELE-11"
+    ],
+    "durationMinutes": 405,
+    "lessonCount": 6,
+    "preQuestionCount": 6,
+    "postQuestionCount": 18,
+    "knowledgeCheckCount": 6,
+    "labCount": 6,
+    "passScore": 80,
+    "requiresPracticalApproval": true
+  }
+]

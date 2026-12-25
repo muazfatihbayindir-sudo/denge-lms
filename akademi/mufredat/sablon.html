@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Denge Grubu Eğitim Kütüphanesi: Müfredat Taslağı</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171c);--ink:light-dark(#16191f,#eceef1);--soluk:light-dark(#565d69,#a3abb8);--cizgi:light-dark(#d9dce1,#333943);--koyu:light-dark(#1b2a4a,#0d1526);--vurgu:light-dark(#b3380a,#ff9466);--yuzey:light-dark(#f4f2ee,#1d2229)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.ic{max-width:1120px;margin:auto;padding:0 20px}
+header{background:var(--koyu);color:#fff;padding:44px 0 36px}h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}header p{max-width:64ch;margin:0;color:#d5dbe8}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px}nav a{color:#fff}
+section{padding:40px 0 8px}h2{font-size:26px;line-height:1.2;margin:0 0 10px}h3{font-size:18px;margin:24px 0 6px}p,li{max-width:72ch}a{color:var(--vurgu)}
+.suz{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 10px}label{font-size:14px;color:var(--soluk);display:grid;gap:4px}select,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soluk);border-radius:6px;padding:9px;width:100%}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+#say{color:var(--soluk);margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:start;font-size:14px;color:var(--soluk);border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}td{border-bottom:1px solid var(--cizgi);padding:11px 12px 11px 0;vertical-align:top}td:last-child,th:last-child{padding-right:0}
+td b{display:block}.alt{color:var(--soluk);font-size:14px}.sev{white-space:nowrap}.uz{color:var(--vurgu);font-weight:600}
+.not{background:var(--yuzey);padding:18px 20px;border-radius:8px;margin:18px 0}.not p{margin:0 0 8px}.not p:last-child{margin:0}
+footer{padding:32px 0 48px;color:var(--soluk);font-size:14px}
+@media(max-width:700px){.suz{grid-template-columns:1fr 1fr}.suz label:last-child{grid-column:1/-1}.yig thead{display:none}.yig tr{display:block;padding:12px 0;border-bottom:1px solid var(--cizgi)}.yig td{display:block;border:0;padding:2px 0}.yig td[data-l]::before{content:attr(data-l) ": ";color:var(--soluk)}}
+</style></head><body>
+<header><div class="ic"><h1>Denge Grubu Eğitim Kütüphanesi</h1><p>Beş şirketin bütün görevleri için, giriş seviyesinden ileri seviyeye müfredat taslağı. Görev grupları ERP'deki 49 unvandan çıkarıldı. 25 Aralık 2026.</p><nav><a href="#katalog">Katalog</a><a href="#ilk">İlk paket</a><a href="#isg">İSG kuralları</a><a href="#lms">Sitede eksik olanlar</a><a href="#kaynak">Kaynaklar</a></nav></div></header>
+<main class="ic">
+<section id="katalog"><h2>Katalog</h2><p>Şirketinizi ve görev grubunuzu seçin; kalan liste o görevin öğrenme yoludur. Süreler tahminidir.</p>
+<div class="suz"><label>Şirket<select id="s"></select></label><label>Görev grubu<select id="g"></select></label><label>Alan<select id="a"></select></label><label>Seviye<select id="v"></select></label><label>Ara<input id="q" type="search" placeholder="örneğin müzakere"></label></div>
+<p id="unvan" class="alt"></p><p id="say" aria-live="polite"></p><table class="yig"><thead><tr><th>Eğitim</th><th>Seviye</th><th>Kimler</th><th>Süre</th><th>Dayanak</th><th>Durum</th></tr></thead><tbody id="t"></tbody></table></section>
+<section id="ilk"><h2>Önerilen ilk paket: 12 eğitim</h2><p>Bu on ikisi beş şirkete de dokunuyor ve şirket içi belge beklemeden yazılabilir. Biçim ve düzey bu pakette onaylanır, kalanlar aynı kalıpla üretilir.</p><ol id="p"></ol>
+<h3>Her eğitimin kalıbı</h3><p>Kısa video, slayt, tek sayfalık iş başı föyü ve sınav. Sorular dersin içine serpiştirilir, önemli konular sonraki haftalarda tekrar sorulur. Araştırmalar kendini sınamanın (Roediger ve Karpicke, 2006) ve aralıklı tekrarın (Cepeda ve ark., 2006) kalıcılığı artırdığını gösteriyor. Uygulama gerektiren konularda sahada gözlem de yapılır; İSG eğitiminde katılımcının etkin olduğu yöntemler daha etkili bulundu (Burke ve ark., 2006).</p></section>
+<section id="isg"><h2>İSG eğitimleri ayrı kurala bağlı</h2><div class="not"><p><b>Temel İSG eğitiminin içeriğini biz yazamayız.</b> 2 Nisan 2026 tarihli yönetmelik (m. 10), uzaktan verilen içeriğin de iş güvenliği uzmanı, işyeri hekimi veya yetkili kuruluşlarca hazırlanmasını istiyor.</p><p>Site bu içeriği yayımlayıp kaydını tutabilir.</p></div>
+<ul><li>İşe başlama eğitimi yüz yüze ve en az iki saattir (m. 7).</li><li>Tehlikeli ve çok tehlikeli sınıfta işe özgü riskler konusu yüz yüze verilir (m. 12).</li><li>Temel eğitim en az 8, 12 veya 16 ders saatidir; süre işyerinin tehlike sınıfına bağlıdır (m. 13).</li><li>Sınavı geçme puanı en az 60'tır; ilk sınavdan sonra en fazla iki hak daha vardır (m. 16).</li><li>Radyasyondan korunma sertifikası gereken görevlerde eğitimi NDK'nın yetkilendirdiği kuruluş verir. Hangi görevlerinizin buna girdiği NDK'ya sorulmalı.</li></ul></section>
+<section id="lms"><h2>Sitede eksik olanlar</h2><p>Bugünkü site eğitimleri yalnız departmana veya kişiye atıyor. Bu katalog için şunlar eklenmeli:</p><ul><li>Şirket, görev grubu, alan ve seviye bilgisi</li><li>Süzülebilen kütüphane ve göreve göre öğrenme yolu</li><li>Yenileme süresi ve tamamlama belgesi</li><li>İSG için: ön sınav, üç sınav hakkı, giriş ve çıkış kaydı, videoda ileri sarmayı engelleme</li></ul><p>ERP'de de bir eğitim modülü var: 13 kurs kaydı, yıllık plan ve saha gözlemi tutuyor. Önerimiz, içeriğin ve sınavın sitede, plan ve gözlemin ERP'de kalması; ikisi aynı eğitim koduyla eşleşir.</p></section>
+<section id="kaynak"><h2>Kaynaklar</h2><p>Dersler kaynaktaki fikri kendi cümlelerimiz ve kendi örneklerimizle anlatır, kaynağını gösterir. Kitap sayfası, hazır sunum veya ücretli eğitim videosu izinsiz siteye konmaz. Kitaplar ve makaleler için şimdilik yalnız künye doğrulandı; içerikleri henüz okunmadı. Kullanılacak kitapların birer kopyası gerekecek.</p><div id="k"></div></section>
+</main><footer><div class="ic">Taslak. Setra ve Set Bariyer'in faaliyet alanı isimlerinden ve ERP'deki unvanlardan çıkarıldı; düzeltilmesi gerekebilir.</div></footer>
+<script>
+const D=/*VERI*/null,$=i=>document.getElementById(i),h=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={E:'Denge Elektronik',T:'Denge Telekom',M:'Denge Mobilite',S:'Setra (OKTH)',B:'Set Bariyer'},V={1:'Giriş',2:'Orta',3:'İleri'},
+A={ORT:'Ortak temel',ISG:'İş güvenliği',GUV:'Güvenlik sistemleri',ELK:'Elektronik',BAR:'Bariyer',TEL:'Telsiz, OKTH ve POC',MOB:'Araç takip',SAT:'Satış',HIZ:'Müşteri ve servis',DEP:'Depo ve lojistik',FIN:'Finans',IDR:'İK ve iletişim',LID:'Liderlik',BIL:'Dijital beceriler',KAL:'Kalite'},
+Du={hazir:'Sitede yüklü',erp:"ERP'de kaydı var, içerik yazılacak",yeni:'Yazılacak',uzman:'Yetkili uzman gerekli'},G=Object.fromEntries(D.G.map(g=>[g[0],g])),K=Object.fromEntries(D.K.map(k=>[k[0],k]));
+const dol=(i,ad,o)=>$(i).innerHTML=`<option value="">${ad}</option>`+Object.entries(o).map(([k,v])=>`<option value="${k}">${h(v)}</option>`).join('');
+dol('s','Hepsi',S);dol('g','Hepsi',Object.fromEntries(D.G.map(g=>[g[0],g[1]])));dol('a','Hepsi',A);dol('v','Hepsi',V);
+const sure=d=>d<60?d+' dk':(Math.round(d/6)/10+' sa').replace('.',','),kisa=k=>k==='IC'?'Şirket belgesi (gerekli)':['Kitap','Araştırma'].includes(K[k][0+1])?`${K[k][3].split(',')[0]}, ${K[k][2].split(':')[0]}`:K[k][2].split(':')[0],var_=(l,x)=>l==='*'||l.split(',').includes(x),kucuk=s=>s.toLocaleLowerCase('tr');
+function ciz(){const s=$('s').value,g=$('g').value,a=$('a').value,v=$('v').value,q=kucuk($('q').value.trim());
+const L=D.E.filter(e=>(!s||var_(e[4],s))&&(!g||var_(e[5],g))&&(!a||e[2]===a)&&(!v||e[3]===v)&&(!q||kucuk(e[0]+' '+e[1]+' '+e[9]).includes(q))).sort((x,y)=>g?x[3]-y[3]:0);
+$('say').textContent=L.length?`${L.length} eğitim, toplam yaklaşık ${Math.round(L.reduce((t,e)=>t+ +e[6],0)/60)} saat`:'Bu seçime uyan eğitim yok. Süzgeçlerden birini kaldırın.';
+$('unvan').textContent=g?'Bu gruptaki unvanlar: '+G[g][2].split(';').join(', '):'';
+$('t').innerHTML=L.map(e=>`<tr><td><b>${h(e[1])}</b><span class="alt">${e[0]} · ${h(e[9])}</span></td><td class="sev" data-l="Seviye">${V[e[3]]}</td><td data-l="Kimler">${e[5]==='*'?'Herkes':e[5].split(',').map(x=>h(G[x][1])).join('; ')}<div class="alt">${e[4]==='*'?'Beş şirket':e[4].split(',').map(x=>S[x]).join(', ')}</div></td><td class="sev" data-l="Süre">${sure(+e[6])}</td><td data-l="Dayanak">${e[7].split(',').map(x=>h(kisa(x))).join('; ')}</td><td data-l="Durum"${e[8]==='uzman'?' class="uz"':''}>${Du[e[8]]}</td></tr>`).join('')}
+['s','g','a','v'].forEach(i=>$(i).onchange=ciz);$('q').oninput=ciz;ciz();
+$('p').innerHTML='ORT-02 ORT-05 SAT-03 SAT-07 HIZ-03 LID-02 LID-04 BAR-03 GUV-08 TEL-01 TEL-07 MOB-05'.split(' ').map(c=>{const e=D.E.find(e=>e[0]===c);return`<li><b>${h(e[1])}</b> <span class="alt">${A[e[2]]}, ${V[e[3]].toLocaleLowerCase('tr')}</span></li>`}).join('');
+$('k').innerHTML=['Mevzuat','Standart','Kılavuz','Eğitim','Araştırma','Kitap','Şirket'].map(t=>`<h3>${t}</h3><ul>`+D.K.filter(k=>k[1]===t).map(k=>`<li>${k[4]?`<a href="${h(k[4])}" target="_blank" rel="noopener">${h(k[2])}</a>`:h(k[2])}, ${h(k[3])} <span class="alt">(${h(k[5])})</span></li>`).join('')+'</ul>').join('');
+</script></body></html>

@@ -1,0 +1,181 @@
+{
+  "id": "ELE-05",
+  "revision": "1.0.0-pilot",
+  "answers": {
+    "05.01-pre-1": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "NC'ye bağlantı üreticiye göre belirlenir.",
+      "critical": false,
+      "topic": "05.01"
+    },
+    "05.02-pre-1": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Çıkış durumunu giriş farkı belirler.",
+      "critical": false,
+      "topic": "05.02"
+    },
+    "05.03-pre-1": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Darbeli davranış gösterebilir.",
+      "critical": false,
+      "topic": "05.03"
+    },
+    "05.04-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "LED yalnız giriş birleşimidir.",
+      "critical": false,
+      "topic": "05.04"
+    },
+    "05.05-pre-1": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Yetersiz sürücü geriliminde koruma.",
+      "critical": false,
+      "topic": "05.05"
+    },
+    "05.01-post-1": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Arıza zinciri beslemeden başlar.",
+      "critical": false,
+      "topic": "05.01"
+    },
+    "05.01-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Recommended operating conditions ayrı değerlendirilir.",
+      "critical": false,
+      "topic": "05.01"
+    },
+    "05.01-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Hasar ve izlenebilirlik riski vardır.",
+      "critical": true,
+      "topic": "05.01"
+    },
+    "05.02-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "−47/10.",
+      "critical": false,
+      "topic": "05.02"
+    },
+    "05.02-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Fotodiyot gibi akım kaynaklarını işler.",
+      "critical": false,
+      "topic": "05.02"
+    },
+    "05.02-post-3": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Gerçek çalışma sınırları sonucu etkiler.",
+      "critical": false,
+      "topic": "05.02"
+    },
+    "05.03-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "7×0,2=1,4.",
+      "critical": false,
+      "topic": "05.03"
+    },
+    "05.03-post-2": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Kök neden zinciri araştırılır.",
+      "critical": false,
+      "topic": "05.03"
+    },
+    "05.03-post-3": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Kontrol hata sinyali için çıkış bilgisi alır.",
+      "critical": false,
+      "topic": "05.03"
+    },
+    "05.04-post-1": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "3/5×100.",
+      "critical": false,
+      "topic": "05.04"
+    },
+    "05.04-post-2": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Çıkış hatası optik olarak kontrolöre iletilir.",
+      "critical": false,
+      "topic": "05.04"
+    },
+    "05.04-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Galvanik güvenlik fonksiyonu korunmalıdır.",
+      "critical": true,
+      "topic": "05.04"
+    },
+    "05.05-post-1": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "T=1/f.",
+      "critical": false,
+      "topic": "05.05"
+    },
+    "05.05-post-2": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Ölçüm zinciri önce temel koşulları doğrular.",
+      "critical": false,
+      "topic": "05.05"
+    },
+    "05.05-post-3": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Fonksiyon testinin ayrı kapsamı vardır.",
+      "critical": false,
+      "topic": "05.05"
+    },
+    "05.01-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Aynı paket farklı pin işlevi taşır.",
+      "critical": false,
+      "topic": "05.01"
+    },
+    "05.02-check-1": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Negatif geri beslemeli ideal model.",
+      "critical": false,
+      "topic": "05.02"
+    },
+    "05.03-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Yeterli Vin−Vout gerekir.",
+      "critical": false,
+      "topic": "05.03"
+    },
+    "05.04-check-1": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Çıkış akımı/giriş LED akımı.",
+      "critical": false,
+      "topic": "05.04"
+    },
+    "05.05-check-1": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Sürücü akımı ve zamanlama önemlidir.",
+      "critical": false,
+      "topic": "05.05"
+    }
+  }
+}

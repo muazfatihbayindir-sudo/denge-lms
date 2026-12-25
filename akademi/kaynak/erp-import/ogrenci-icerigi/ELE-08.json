@@ -1,0 +1,450 @@
+{
+  "id": "ELE-08",
+  "number": 8,
+  "title": "Elektronik kart anatomisi ve şema okuma",
+  "subtitle": "PCB katmanları, referans kodları, bloklar, BOM ve test noktaları.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "08.01",
+      "title": "PCB katmanları, via, pad ve üretim",
+      "minutes": 55,
+      "goal": "Bakır, dielektrik, mask, via ve referans kodlarını öğren.",
+      "body": "<p>PCB (printed circuit board) mekanik taşıyıcı ve elektrik bağlantı ağıdır. FR-4 yaygın cam elyafı/epoksi altlıktır; RF ve güç kartları farklı malzeme ve kalınlık kullanabilir. Çok katlı kartta iç bakır yollar, güç ve ground plane&#x27;ler görünmez olabilir. Via katmanları bağlar; pad bileşenin lehim yüzeyi; solder mask bakırı korur; silkscreen sembol ve referans kodlarını gösterir.</p><h3>Komponent kodları</h3><p>R direnç, C kondansatör, L bobin, D diyot, Q transistör, U entegre, F sigorta, J/CN konnektör, TP test noktası yaygın örneklerdir. Üretici farklı kod kullanabilir. Birbirine yakın pad&#x27;ler mutlaka elektriksel bağlı değildir.</p><h3>Hasar</h3><p>Kararma, çatlak, korozyon, via ayrılması ve pad kalkması incelenir. Çok katlı kartta iç katman hasarı görselde görünmeyebilir. Süreklilik testi enerjisiz ve doğru net bilgisiyle yapılır.</p>",
+      "example": "R17'nin iki ucunda düşük direnç olabilir; paralel yol veya düşük ohmlu shunt olup olmadığı BOM/şema ile doğrulanır.",
+      "industry": "X-ray çok katlı kontrol/DAS kartı, Hytera yoğun SMD RF/baseband kartı.",
+      "safety": "ESD muhafaza; canlı kartta continuity modu kullanma. İç katmana izinsiz delme/kazıma yok.",
+      "check": {
+        "stem": "Via ne işe yarar?",
+        "options": [
+          "Fan sürme",
+          "Sigorta kesme",
+          "Katmanlar arasında bağlantı",
+          "Kristal ışık üretme"
+        ],
+        "topic": "08.01",
+        "critical": false,
+        "id": "08.01-check-1"
+      },
+      "lab": "trace",
+      "images": [],
+      "diagram": "topic-08-01",
+      "legacy": null,
+      "visual": [
+        "Bakır / pad",
+        "Via / iç katman",
+        "Komponent bağlantısı"
+      ]
+    },
+    {
+      "id": "08.02",
+      "title": "Fonksiyonel bölgeleri tanıma",
+      "minutes": 60,
+      "goal": "Giriş, koruma, besleme, güç, kontrol ve I/O alanlarını ayır.",
+      "body": "<p>Kartta enerji yolu çoğu zaman konnektörden koruma elemanına, regülatöre, filtreye ve yük raylarına gider. Büyük bobin/trafo, düşük ESR kondansatör, geniş bakır ve soğutucu güç bölgesine işaret edebilir. MCU/FPGA, kristal ve bellek kontrol/dijital çevreyi; op-amp, hassas direnç ve filtre analog bölgeyi gösterebilir.</p><h3>RF ve analog</h3><p>RF kartlarında 50 Ω kontrollü empedans izleri, matching ağları, ekranlama, SAW/filtre ve anten konnektörü görülebilir. İz geometrisi ve ground plane işlevin parçasıdır. Görsel tahmin şema veya BOM ile desteklenir.</p><h3>Sistematik izleme</h3><p>Giriş → regülatör → besleme rayı → kontrol → sürücü → yük. Sinyal yolunda sensör → yükselteç → ADC → işlemci → haberleşme. Önce işlevin ne olduğu, sonra ölçülecek büyüklük tanımlanır.</p>",
+      "example": "5 V rayı mevcut, MCU reset düşük, çıkış yok: önce reset devresi ve clock koşullarını incele; güç elemanını rastgele değiştirme.",
+      "industry": "X-ray güç/kontrol/dedektör ayırımı; Hytera RF/PA, baseband, besleme.",
+      "safety": "Kartın fiziksel görünümü güvenli test noktasını garanti etmez. GND türleri ve izolasyon sınırları kontrol edilir.",
+      "check": {
+        "stem": "Soğutucu ve geniş bakır hangi bölgeye işaret edebilir?",
+        "options": [
+          "Yalnız kristal",
+          "Yalnız lojik",
+          "Güç katı",
+          "Kamera görüntüsü"
+        ],
+        "topic": "08.02",
+        "critical": false,
+        "id": "08.02-check-1"
+      },
+      "lab": "block",
+      "images": [],
+      "diagram": "topic-08-02",
+      "legacy": null,
+      "visual": [
+        "Giriş / besleme",
+        "Kontrol / analog",
+        "Güç / I-O / RF"
+      ]
+    },
+    {
+      "id": "08.03",
+      "title": "Şema, BOM, net ve layout okuma",
+      "minutes": 60,
+      "goal": "Elektriksel bağlantıları çizimden ve karttan eşleştir.",
+      "body": "<p>Şema elektriksel topolojiyi, layout fiziksel yerleşimi, BOM komponent kodu/model/değer ve revizyonu gösterir. Net aynı elektriksel düğümü ifade eder; çizgi kesişiminde bağlantı noktası çizim standardına göre yorumlanır. Güç sembolleri, net label, konektör ve sayfalar arası bağlar takip edilir.</p><h3>Referans izleme</h3><p>U3 pin işlevini veri sayfasından bul, şemadaki net adını ve PCB pad&#x27;ini doğrula. TP&#x27;nin beklenen büyüklüğü ve toleransı OEM belgesinden gelir. Şeması olmayan kartta enerjisiz continuity, görsel ve eşdeğer referansla hipotez oluştur; iç katman belirsizliği kaydedilir.</p><h3>Örnek</h3><p>Bir buck şemasında VIN, EN, SW, FB, VOUT, PGND ve AGND farklı işlevler taşır. Sw node darbeli, FB ölçeklenmiş analog, VOUT DC filtrelidir. AGND/PGND bağlantı düzeni tasarımın parçasıdır; rastgele köprülenmez.</p>",
+      "example": "R üst 90 kΩ, R alt 10 kΩ ideal bölücüde 5 V giriş → 0,5 V çıkış. Net ve yük etkisi olmadan sonuç yalnız ideal hesap.",
+      "industry": "X-ray jeneratör kontrol kartı ve Hytera RF kartı için OEM servis çizimleri ile aynı yöntem.",
+      "safety": "Enerjisiz continuity, doğru pin ve kart revizyonu. Güvenlik netlerine izinsiz müdahale yok.",
+      "check": {
+        "stem": "BOM hangi bilgiye yardım eder?",
+        "options": [
+          "Dalga zamanına",
+          "Radyasyon ölçümüne",
+          "Komponent model/değer ve referans",
+          "Motor hızına"
+        ],
+        "topic": "08.03",
+        "critical": false,
+        "id": "08.03-check-1"
+      },
+      "lab": "divider",
+      "images": [],
+      "diagram": "topic-08-03",
+      "legacy": null,
+      "visual": [
+        "Şema neti",
+        "BOM / veri sayfası",
+        "PCB test noktası"
+      ]
+    },
+    {
+      "id": "08.04",
+      "title": "Test noktası, referans ve izleme planı",
+      "minutes": 55,
+      "goal": "Önce büyüklük, sonra cihaz ve güvenli referans seç.",
+      "body": "<p>İyi ölçüm planında arıza belirtisi, beklenen değer, güvenli test noktası, ölçüm cihazı, aralık, referans, koşul ve kabul kaynağı bulunur. DMM DC rayı; LCR enerjisiz komponent; scope dalga biçimi; ASA enerjisiz V-I kıyası; RF cihazı frekans alanı ve RF güç için kullanılır.</p><h3>Ölçüm etkisi</h3><p>DMM sonlu giriş direncine, prob kapasitesine, kablo endüktansına sahiptir. Hassas yüksek empedanslı düğüm yüklenebilir. Kart içi paralel yollar direnç/kapasite okumasını etkiler. DMM&#x27;nin OL/0 gibi işaretleri cihaz modu ile anlam kazanır.</p><h3>Kayıt</h3><p>TP kodu, kart revizyon, ölçüm referansı, değer/birim, sıcaklık/yük, cihaz seri/kalibrasyon, zaman ve fotoğraf/ekran görüntüsü. Beklenen değerin kaynağı belirtilmeden kabul limiti uydurulmaz.</p>",
+      "example": "100 kΩ kaynak direnci ve 1 MΩ ölçüm girişi → sinyalin yaklaşık %90,9'u görünür; 10 MΩ daha az yükler.",
+      "industry": "X-ray düşük voltaj kontrol rayları, Hytera RF dışı mantık noktaları.",
+      "safety": "Osiloskop toprak klipsi güvenli referansa; yüksek enerji, HV ve RF testleri ayrı yetkinlik.",
+      "check": {
+        "stem": "Ölçüm cihazı seçiminde ilk bilgi?",
+        "options": [
+          "Marka reklamı",
+          "Ölçülecek büyüklük ve güvenli nokta",
+          "Her zaman scope",
+          "Cihaz rengi"
+        ],
+        "topic": "08.04",
+        "critical": false,
+        "id": "08.04-check-1"
+      },
+      "lab": "loading",
+      "images": [],
+      "diagram": "topic-08-04",
+      "legacy": null,
+      "visual": [
+        "Beklenen değer",
+        "Cihaz / referans",
+        "Ölçüm kaydı"
+      ]
+    },
+    {
+      "id": "08.05",
+      "title": "Şemasız kart vaka analizi ve blok haritası",
+      "minutes": 65,
+      "goal": "Arıza belirtisinden kart haritası ve hipotez çıkar.",
+      "body": "<p>Örnek eğitim kartı çalışmıyor: model/revizyon ve görsel kayıt alınır. Konnektör, koruma, regülatör, kontrol, yük bölgeleri etiketlenir. Enerjisiz kısa kontrolü ve referans kart kıyaslanır. Kartın GND referansı, besleme hatları ve şema varsayımları yazılır. Farklı revizyon körlemesine kıyaslanmaz.</p><h3>Hipotez sırası</h3><p>Beklenen 5 V besleme yok → giriş/koruma/yük/enable. 5 V var ama reset çıkmıyor → reset/clock/firmware. Giriş/çıkış ilişkisi eksik → sinyal ve kontrol zinciri. Kısmi arıza → etkilenen blok ve ortak hat.</p><h3>Karar</h3><p>Ölçüm sonucu farklıysa bağımsız doğrulama. PCB hasarı güvenlik veya çok katman bağlantısında ise eskalasyon. Gerçek cihaz için yanlış sınıf parça kullanılmaz. Blok haritası eğitim modelidir; OEM test noktasının yerine geçmez.</p>",
+      "example": "Referans ray 5,01 V, şüpheli 4,22 V. 0,79 V fark kaydedilir; yük ve regülatör olasılıkları araştırılır.",
+      "industry": "X-ray PC/IO kontrol kartı ve Hytera röle kartları için ortak kart teşhis dili.",
+      "safety": "Korumalı/kalibrasyonlu alanlara izinsiz müdahale yok; bilinmeyen PCB enerjilendirilmez.",
+      "check": {
+        "stem": "Şemasız kartta ilk adım?",
+        "options": [
+          "Model/revizyon ve görsel blok haritası",
+          "Tüm IC sökümü",
+          "HV uygulama",
+          "Sadece renk"
+        ],
+        "topic": "08.05",
+        "critical": false,
+        "id": "08.05-check-1"
+      },
+      "lab": "ripple",
+      "images": [],
+      "diagram": "topic-08-05",
+      "legacy": null,
+      "visual": [
+        "Belirti",
+        "Kart blok haritası",
+        "Kanıt / doğrulama"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "TP kodu sıklıkla neyi gösterir?",
+      "options": [
+        "Test noktası",
+        "Transformatör terminali zorunlu",
+        "Termal pasta",
+        "Telsiz anteni"
+      ],
+      "topic": "08.01",
+      "critical": false,
+      "id": "08.01-pre-1"
+    },
+    {
+      "stem": "Analog sinyal zincirinde ADC öncesi ne olabilir?",
+      "options": [
+        "Röle anteni",
+        "Kayıt diski",
+        "Sigorta zorunlu",
+        "Yükselteç ve filtre"
+      ],
+      "topic": "08.02",
+      "critical": false,
+      "id": "08.02-pre-1"
+    },
+    {
+      "stem": "Layout neyi gösterir?",
+      "options": [
+        "Fiziksel yerleşim",
+        "Yalnız matematik",
+        "Sadece fiyat",
+        "Sadece ekran"
+      ],
+      "topic": "08.03",
+      "critical": false,
+      "id": "08.03-pre-1"
+    },
+    {
+      "stem": "1 MΩ prob yüksek empedanslı devreyi etkiler mi?",
+      "options": [
+        "Her zaman sonsuzdur",
+        "Sadece AC şebeke",
+        "Hayır",
+        "Evet, yükleyebilir"
+      ],
+      "topic": "08.04",
+      "critical": false,
+      "id": "08.04-pre-1"
+    },
+    {
+      "stem": "Sağlam kart farklı revizyondaysa?",
+      "options": [
+        "Aynı kabul",
+        "Kayıt gerekmez",
+        "Her fark arızadır",
+        "Karşılaştırma geçerliliğini sorgula"
+      ],
+      "topic": "08.05",
+      "critical": false,
+      "id": "08.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "İki yakın pad kesin bağlı mıdır?",
+      "options": [
+        "Hayır; net/continuity ile kontrol",
+        "Evet",
+        "Her zaman GND",
+        "Sadece yeşil kartta"
+      ],
+      "topic": "08.01",
+      "critical": false,
+      "id": "08.01-post-1"
+    },
+    {
+      "stem": "Çok katmanlı kartta gözle görülmeyen hasar?",
+      "options": [
+        "İç via veya bakır kopması",
+        "Sadece led",
+        "Yalnız kılıf",
+        "Sadece silkscreen"
+      ],
+      "topic": "08.01",
+      "critical": false,
+      "id": "08.01-post-2"
+    },
+    {
+      "stem": "Enerji varken continuity kullanılır mı?",
+      "options": [
+        "Evet",
+        "Hayır",
+        "Düşük R ise olur",
+        "Sadece kapasitör varsa"
+      ],
+      "topic": "08.01",
+      "critical": true,
+      "id": "08.01-post-3"
+    },
+    {
+      "stem": "MCU clock yok ama besleme var ise?",
+      "options": [
+        "GND iptal et",
+        "Reset, clock ve izin koşullarını araştır",
+        "Tüm mosfetleri sök",
+        "HV uygula"
+      ],
+      "topic": "08.02",
+      "critical": false,
+      "id": "08.02-post-1"
+    },
+    {
+      "stem": "RF iz geometrisi neden önemlidir?",
+      "options": [
+        "Sadece görünüm",
+        "Empedans ve parazitikler",
+        "Yazı boyutu",
+        "Sadece lehim rengi"
+      ],
+      "topic": "08.02",
+      "critical": false,
+      "id": "08.02-post-2"
+    },
+    {
+      "stem": "Referans ground seçiminde hangisi şart?",
+      "options": [
+        "Soğutucu",
+        "Şema ve izolasyon sınırı",
+        "En yakın metal",
+        "Her konnektör"
+      ],
+      "topic": "08.02",
+      "critical": false,
+      "id": "08.02-post-3"
+    },
+    {
+      "stem": "90 kΩ/10 kΩ bölücü, 5 V çıkış alt dirençte?",
+      "options": [
+        "0,5 V",
+        "50 V",
+        "4,5 V",
+        "5 V"
+      ],
+      "topic": "08.03",
+      "critical": false,
+      "id": "08.03-post-1"
+    },
+    {
+      "stem": "Net adı aynı olan iki nokta şemada ne ifade eder?",
+      "options": [
+        "Kesin farklı fiziksel pin",
+        "RF frekansı",
+        "Genellikle aynı elektriksel düğüm",
+        "Her zaman HV"
+      ],
+      "topic": "08.03",
+      "critical": false,
+      "id": "08.03-post-2"
+    },
+    {
+      "stem": "AGND ve PGND rastgele birleştirilebilir mi?",
+      "options": [
+        "Evet",
+        "Hayır; tasarım bağlantısı korunur",
+        "Sadece kalın kabloyla",
+        "Her zaman ayrı"
+      ],
+      "topic": "08.03",
+      "critical": false,
+      "id": "08.03-post-3"
+    },
+    {
+      "stem": "100 kΩ kaynak, 1 MΩ yük, oran yaklaşık?",
+      "options": [
+        "%10",
+        "%50",
+        "%90,9",
+        "%1000"
+      ],
+      "topic": "08.04",
+      "critical": false,
+      "id": "08.04-post-1"
+    },
+    {
+      "stem": "Kabul limiti kaynağı?",
+      "options": [
+        "Rastgele internet yorumu",
+        "OEM veya onaylı test şartı",
+        "Tahmin",
+        "Her cihaz aynı"
+      ],
+      "topic": "08.04",
+      "critical": false,
+      "id": "08.04-post-2"
+    },
+    {
+      "stem": "Scope referansı emin değilse?",
+      "options": [
+        "Toprak iptal et",
+        "Bağlama; onaylı referansı doğrula",
+        "Rastgele soğutucu",
+        "Canlı primerde dene"
+      ],
+      "topic": "08.04",
+      "critical": true,
+      "id": "08.04-post-3"
+    },
+    {
+      "stem": "5,01−4,22 V farkı?",
+      "options": [
+        "9,23 V",
+        "0,079 V",
+        "1,21 V",
+        "0,79 V"
+      ],
+      "topic": "08.05",
+      "critical": false,
+      "id": "08.05-post-1"
+    },
+    {
+      "stem": "İmza farkı gördüğünde ne yaparsın?",
+      "options": [
+        "Korumayı sök",
+        "Kartı hemen at",
+        "Kesin aynı parçayı değiştir",
+        "Bağımsız ölçümle doğrula"
+      ],
+      "topic": "08.05",
+      "critical": false,
+      "id": "08.05-post-2"
+    },
+    {
+      "stem": "Bilinmeyen PCB güç girişi varsa?",
+      "options": [
+        "Rastgele 24 V",
+        "OEM bilgi ve uygun yetki olmadan enerjilendirme",
+        "Her zaman 5 V",
+        "Şebekeye bağla"
+      ],
+      "topic": "08.05",
+      "critical": true,
+      "id": "08.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-07"
+  ],
+  "sources": [
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Tektronix — Prob ve topraklama ilkeleri",
+      "https://www.tek.com/en/documents/whitepaper/abcs-of-probes-primer",
+      "Osiloskop ve prob güvenliği"
+    ],
+    [
+      "Huntron — Tracker 2800",
+      "https://huntron.com/products/2800.htm",
+      "Analog imza ve karşılaştırma"
+    ],
+    [
+      "IPC — Rework/repair kapsamı",
+      "https://www.ipc.org/TOC/IPC-TOC-7711-21C.pdf",
+      "PCB onarım ve doküman çerçevesi"
+    ]
+  ],
+  "objectives": [
+    "PCB fiziksel yapısını ve referans kodlarını tanı",
+    "Güç, kontrol, analog, dijital ve RF bölgelerini ayır",
+    "Şema, BOM ve layout ile net izleme",
+    "Güvenli ölçüm referansını belirle"
+  ],
+  "practical": [
+    "Enerjisiz eğitim PCB üzerinde beş işlevsel blok işaretle",
+    "Şema-BOM-PCB eşleştirmesi yap",
+    "Örnek besleme ve sinyal yolunu çiz",
+    "Referans ve güvenlik sınırını raporla"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 295,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

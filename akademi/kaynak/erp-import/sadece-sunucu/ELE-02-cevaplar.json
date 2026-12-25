@@ -1,0 +1,391 @@
+{
+  "id": "ELE-02",
+  "revision": "1.1.0-pilot",
+  "answers": {
+    "m2-pre-01": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Direnç Ω ile ifade edilir.",
+      "critical": false,
+      "topic": "02.01"
+    },
+    "m2-pre-02": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Wiper ayarlanabilir temas noktasıdır.",
+      "critical": false,
+      "topic": "02.02"
+    },
+    "m2-pre-03": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "PTC pozitif sıcaklık katsayılıdır.",
+      "critical": false,
+      "topic": "02.03"
+    },
+    "m2-pre-04": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "MOV doğrusal olmayan gerilim koruma elemanıdır.",
+      "critical": false,
+      "topic": "02.04"
+    },
+    "m2-pre-05": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Kapasite F ile tanımlanır.",
+      "critical": false,
+      "topic": "02.05"
+    },
+    "m2-pre-06": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "ESR elektriksel seri kayıp parametresidir.",
+      "critical": false,
+      "topic": "02.05-B"
+    },
+    "m2-pre-07": {
+      "kind": "pre",
+      "correct": 0,
+      "explanation": "Endüktans H ile ölçülür.",
+      "critical": false,
+      "topic": "02.06"
+    },
+    "m2-pre-08": {
+      "kind": "pre",
+      "correct": 3,
+      "explanation": "Ortak mod şok istenmeyen ortak mod akımını bastırabilir.",
+      "critical": false,
+      "topic": "02.07"
+    },
+    "m2-pre-09": {
+      "kind": "pre",
+      "correct": 1,
+      "explanation": "Gerilim oranı tur sayısıyla orantılıdır.",
+      "critical": false,
+      "topic": "02.08"
+    },
+    "m2-pre-10": {
+      "kind": "pre",
+      "correct": 2,
+      "explanation": "Ohmik ölçüm canlı devrede güvenli değildir.",
+      "critical": true,
+      "topic": "02.11"
+    },
+    "m2-post-01": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "10×100 Ω=1 kΩ ve altın ±%5.",
+      "critical": false,
+      "topic": "02.01"
+    },
+    "m2-post-02": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "144/2000=0,072 W.",
+      "critical": false,
+      "topic": "02.01"
+    },
+    "m2-post-03": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "5×0,4=2 V.",
+      "critical": false,
+      "topic": "02.02"
+    },
+    "m2-post-04": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Temas ve direnç yolu arızası kesintiye yol açabilir.",
+      "critical": false,
+      "topic": "02.02"
+    },
+    "m2-post-05": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "R25 25 °C referansıdır.",
+      "critical": false,
+      "topic": "02.03"
+    },
+    "m2-post-06": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Sıcaklık karakteristiği ve termal tepki de eşleşmelidir.",
+      "critical": false,
+      "topic": "02.03"
+    },
+    "m2-post-07": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "MCOV sürekli çalışma sınırıdır.",
+      "critical": false,
+      "topic": "02.04"
+    },
+    "m2-post-08": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Koruma elemanı ve güvenlik işlevi korunmalıdır.",
+      "critical": true,
+      "topic": "02.04"
+    },
+    "m2-post-09": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "½×220×10⁻⁶×100=0,011 J.",
+      "critical": false,
+      "topic": "02.05"
+    },
+    "m2-post-10": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Özellikle sınıf II seramiklerde etkin C çalışma koşuluna bağlıdır.",
+      "critical": false,
+      "topic": "02.05"
+    },
+    "m2-post-11": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "I²×ESR=4×0,2=0,8 W.",
+      "critical": false,
+      "topic": "02.05-B"
+    },
+    "m2-post-12": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Test çıkışı hassas elektronik elemanları tahrip edebilir.",
+      "critical": true,
+      "topic": "02.05-B"
+    },
+    "m2-post-13": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "½×100×10⁻⁶×4=200 µJ.",
+      "critical": false,
+      "topic": "02.06"
+    },
+    "m2-post-14": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Isat belirli indüktans kaybı ölçütüne bağlıdır.",
+      "critical": false,
+      "topic": "02.06"
+    },
+    "m2-post-15": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "Akım ve gerilim algılama uçları ayrılır.",
+      "critical": false,
+      "topic": "02.06-B"
+    },
+    "m2-post-16": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Sönüm başka kayıplardan da etkilenebilir.",
+      "critical": false,
+      "topic": "02.06-B"
+    },
+    "m2-post-17": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Z(f) AC karakteristiği ve DCR ayrıdır.",
+      "critical": false,
+      "topic": "02.07"
+    },
+    "m2-post-18": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Ters akımların manyetik etkileri iptale eğilimlidir.",
+      "critical": false,
+      "topic": "02.07"
+    },
+    "m2-post-19": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "12/3=4 V.",
+      "critical": false,
+      "topic": "02.08"
+    },
+    "m2-post-20": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Flyback kuplajlı endüktansında enerji depolanır.",
+      "critical": false,
+      "topic": "02.08"
+    },
+    "m2-post-21": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "TTR gerilim oranını değerlendirir.",
+      "critical": false,
+      "topic": "02.08-B"
+    },
+    "m2-post-22": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Bilinmeyen sargıya enerji uygulamak tehlikelidir.",
+      "critical": true,
+      "topic": "02.08-B"
+    },
+    "m2-post-23": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "47000×10⁻⁵=0,47 s.",
+      "critical": false,
+      "topic": "02.09"
+    },
+    "m2-post-24": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "L/R=0,005 s.",
+      "critical": false,
+      "topic": "02.09"
+    },
+    "m2-post-25": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "XL=XC iken empedans R eşittir.",
+      "critical": false,
+      "topic": "02.10"
+    },
+    "m2-post-26": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "fc=1/(2πRC).",
+      "critical": false,
+      "topic": "02.10"
+    },
+    "m2-post-27": {
+      "kind": "post",
+      "correct": 0,
+      "explanation": "İki eşit paralel direnç yarı değerdir.",
+      "critical": false,
+      "topic": "02.11"
+    },
+    "m2-post-28": {
+      "kind": "post",
+      "correct": 1,
+      "explanation": "Aynı elektriksel test koşulları karşılaştırma için gerekir.",
+      "critical": false,
+      "topic": "02.11"
+    },
+    "m2-post-29": {
+      "kind": "post",
+      "correct": 2,
+      "explanation": "Sintilatör ışık üretir; fotodiyot bunu algılar.",
+      "critical": false,
+      "topic": "02.12"
+    },
+    "m2-post-30": {
+      "kind": "post",
+      "correct": 3,
+      "explanation": "Gerçek RF karakteristiği nominal L ile sınırlı değildir.",
+      "critical": false,
+      "topic": "02.12"
+    },
+    "02.01-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "10×10³ = 10.000 Ω.",
+      "critical": false,
+      "topic": "02.01"
+    },
+    "02.02-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "Wiper direnç yolundaki konuma göre çıkış oranını belirler.",
+      "critical": false,
+      "topic": "02.02"
+    },
+    "02.03-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "NTC negatif sıcaklık katsayılıdır.",
+      "critical": false,
+      "topic": "02.03"
+    },
+    "02.04-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "DMM düşük test gerilimiyle darbe sınırlandırma eğrisini ölçemez.",
+      "critical": false,
+      "topic": "02.04"
+    },
+    "02.05-check": {
+      "kind": "check",
+      "correct": 3,
+      "explanation": "10×10⁴ pF =100.000 pF =100 nF.",
+      "critical": false,
+      "topic": "02.05"
+    },
+    "02.05-B-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "ESR kapasiteden bağımsız kayıp parametresidir.",
+      "critical": false,
+      "topic": "02.05-B"
+    },
+    "02.06-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "XL=2πfL.",
+      "critical": false,
+      "topic": "02.06"
+    },
+    "02.06-B-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "DCR tur kısa devresi veya nüve kusurunu tek başına dışlamaz.",
+      "critical": false,
+      "topic": "02.06-B"
+    },
+    "02.07-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Ferrit empedansı frekansa bağlıdır.",
+      "critical": false,
+      "topic": "02.07"
+    },
+    "02.08-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "Giriş ve çıkış elektriksel olarak ortaktır.",
+      "critical": false,
+      "topic": "02.08"
+    },
+    "02.08-B-check": {
+      "kind": "check",
+      "correct": 1,
+      "explanation": "TTR yalnız belirlenen gerilim oranını değerlendirir.",
+      "critical": false,
+      "topic": "02.08-B"
+    },
+    "02.09-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "10000×0,0001=1 s.",
+      "critical": false,
+      "topic": "02.09"
+    },
+    "02.10-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "Kesim noktasında genlik oranı 1/√2.",
+      "critical": false,
+      "topic": "02.10"
+    },
+    "02.11-check": {
+      "kind": "check",
+      "correct": 2,
+      "explanation": "1/Rtop=1/100+1/100; Rtop=50 Ω.",
+      "critical": false,
+      "topic": "02.11"
+    },
+    "02.12-check": {
+      "kind": "check",
+      "correct": 0,
+      "explanation": "RF performansı nominal kapasitenin yanı sıra parasitikler ve malzemeye bağlıdır.",
+      "critical": false,
+      "topic": "02.12"
+    }
+  }
+}

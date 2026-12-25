@@ -1,0 +1,455 @@
+{
+  "id": "ELE-07",
+  "number": 7,
+  "title": "Güç elektroniği, SMPS ve inverterler",
+  "subtitle": "Doğrultma, buck/boost/flyback, koruma, geri besleme ve güç kaybı.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "07.01",
+      "title": "Lineer ve switch-mode power supply",
+      "minutes": 55,
+      "goal": "Enerji dönüşümü ile kontrol döngüsünü ayırt et.",
+      "body": "<p>Lineer kaynak fazla gerilimi geçiş elemanında ısıya dönüştürür; SMPS anahtarı çoğunlukla kesim/iletim arasında çalıştırarak bobin, trafo ve kondansatör üzerinden enerji aktarır. Anahtarlamalı güç kaynakları yüksek verim sağlayabilir, fakat EMI, ripple ve kararlılık tasarımı gerekir.</p><h3>Bloklar</h3><p>Giriş koruma/EMI → doğrultma ve filtre (AC ise) → anahtarlama devresi → enerji depolama/izolasyon → çıkış doğrultma ve filtre → yük. Kontrolör çıkış bilgisini feedback üzerinden alıp duty/frekans veya başka kontrol değişkenini düzenler. PFC giriş akımının şeklini iyileştirebilir; her SMPS PFC içermez.</p><h3>Ölçüm ilkesi</h3><p>Önce belirtilen düşük gerilim çıkışını ve yükü incele. Tekrarlı aç-kapa, ripple veya gerilim çökmesi giriş, yük, koruma, kondansatör veya kontrol arızası olabilir.</p>",
+      "example": "Giriş 24 W, çıkış 20 W → η=20/24=%83,3; yaklaşık kayıp 4 W.",
+      "industry": "X-ray yardımcı 24 V/12 V kaynakları; Hytera röle istasyonu ve telsiz DC/DC.",
+      "safety": "Şebeke SMPS primeri ve DC barası bu modülde uygulamalı ölçülmez.",
+      "check": {
+        "stem": "SMPS'yi lineer kaynaktan ayıran temel yaklaşım?",
+        "options": [
+          "Her zaman trafo yok",
+          "DC üretemez",
+          "Anahtarlamalı enerji aktarımı",
+          "Sadece AC"
+        ],
+        "topic": "07.01",
+        "critical": false,
+        "id": "07.01-check-1"
+      },
+      "lab": "efficiency",
+      "images": [],
+      "diagram": "topic-07-01",
+      "legacy": null,
+      "visual": [
+        "Giriş / koruma",
+        "Anahtarlama / enerji",
+        "Filtre / feedback"
+      ]
+    },
+    {
+      "id": "07.02",
+      "title": "Buck ve boost dönüştürücüler",
+      "minutes": 65,
+      "goal": "Sürekli iletim ideal ilişkisini ve enerji akışını kavra.",
+      "body": "<p>Buck topolojisi ideal sürekli iletimde gerilimi düşürür: Vout≈D Vin. Anahtar açıkken bobin enerji alır, kapalıyken akım uygun diyot/senkron anahtar yoluyla sürer. Boost ideal sürekli iletimde Vout≈Vin/(1−D). Gerçek kayıp, akım sınırı, bobin doyumu, ripple, DCM ve kontrol döngüsü sonucu değiştirir.</p><h3>Bobin ve filtre</h3><p>Bobin akım değişimini sınırlar; kondansatör çıkış dalgalanmasını azaltır. Schottky veya senkron MOSFET seçimi verimi etkiler. Güç topolojisinin giriş/çıkış polaritesi ve izolasyonu şemayla belirlenir.</p><h3>Arıza vakası</h3><p>12→5 V buck çıkış düşüyorsa yük kısa, giriş düşük, EN, FB, bobin, MOSFET veya kapasite ihtimallerini ayır. Eğitim kartında akım sınırlı kaynakla izin verilen noktalarda Vin/Vout ölç; scope ile onaylı referans ve ripple karşılaştır.</p>",
+      "example": "24 V buck, D=0,5 → 12 V ideal; 5 V boost, D=0,5 → 10 V ideal. Bunlar gerçek tasarım ayarı değil matematik örneğidir.",
+      "industry": "X-ray mantık kartı DC/DC; Hytera 3,3 V/5 V rayları ve batarya besleme.",
+      "safety": "Boost çıkış sınırı girişten yüksek olabilir; fiziksel test yalnız onaylı düşük gerilim modülü.",
+      "check": {
+        "stem": "Buck ideal CCM bağıntısı?",
+        "options": [
+          "f×λ",
+          "Vin/(1−D)",
+          "I×R²",
+          "Vout=D×Vin"
+        ],
+        "topic": "07.02",
+        "critical": false,
+        "id": "07.02-check-1"
+      },
+      "lab": "converter",
+      "images": [],
+      "diagram": "topic-07-02",
+      "legacy": null,
+      "visual": [
+        "Vin",
+        "Anahtar / bobin",
+        "Vout / C"
+      ]
+    },
+    {
+      "id": "07.03",
+      "title": "Flyback, izolasyon ve geri besleme",
+      "minutes": 65,
+      "goal": "Enerji transferi ve primer/sekonder güvenli sınırını ayır.",
+      "body": "<p>Flyback, uygun sarımlı kuplajlı endüktans üzerinden enerji depolayıp diğer anahtarlama evresinde sekondere aktarabilir. Klasik izole flyback&#x27;te galvanik bariyer vardır; izolasyon sınıfını trafo, PCB açıklıkları ve geri besleme bileşenleri birlikte belirler. Sekonder diyot/kondansatör çıkışı filtreler.</p><h3>Kontrol</h3><p>Primer kontrolör yardımcı sargı veya izole feedback ile çıkışı düzenleyebilir. TL431 ve optokuplör sık görülen bir çözüm. Snubber/clamp kaçak endüktans kaynaklı transienti sınırlamaya yardım eder, koruma işlevi devreye göre değişir.</p><h3>Arıza</h3><p>Sekonder kısa veya kapasite bozulması hiccup oluşturabilir; primer besleme, optokuplör CTR, FB ve koruma da etkiler. İzole düşük gerilimli eğitim örneğinde yalnız izinli noktalar incelenir; şebeke bağlı primer ölçümü yetkili ayrı iş.</p>",
+      "example": "12 V çıkış ve 1 A yük: 12 W; %80 verim kabulünde giriş 15 W, kayıp 3 W.",
+      "industry": "X-ray yardımcı SMPS, Hytera röle AC/DC beslemesi.",
+      "safety": "İzolasyon bariyerini ve bleeder/koruma fonksiyonunu devre dışı bırakma; gerçek primer testine yetki yok.",
+      "check": {
+        "stem": "Flyback enerji aktarımında hangi eleman önemlidir?",
+        "options": [
+          "Sadece kristal",
+          "Sadece direnç",
+          "Kuplajlı endüktans/trafo",
+          "Anten"
+        ],
+        "topic": "07.03",
+        "critical": false,
+        "id": "07.03-check-1"
+      },
+      "lab": "efficiency",
+      "images": [],
+      "diagram": "topic-07-03",
+      "legacy": null,
+      "visual": [
+        "Primer enerji",
+        "Manyetik izolasyon",
+        "Sekonder / feedback"
+      ]
+    },
+    {
+      "id": "07.04",
+      "title": "Half/full bridge, inverter, PFC ve rezonans",
+      "minutes": 60,
+      "goal": "Güç köprüsü ile AC/frekans kontrolü ve PFC işlevleri.",
+      "body": "<p>Half-bridge iki kontrollü anahtarla, full bridge dört anahtarla yükte yön değişimi/alternatif dalga oluşturabilir. Gerçek anahtarlama modülünde Gate sürücü, dead-time, akım/gerilim algılama, serbest dolaşım yolları ve DC bara yer alır. İnverter kontrollü AC üretir; motor VFD frekans ve uygun gerilim kontrolü ile hızı/torku etkiler.</p><h3>PFC ve rezonans</h3><p>Güç faktörü PF=P/S; harmonikler de etkileyebilir. PFC akımı şebeke gerilimine daha uyumlu hale getirme amacı taşır. Rezonanslı topolojiler L/C enerji değişimini kullanarak belirli koşullarda anahtarlama kayıplarını azaltabilir; her tasarımın kontrolü farklıdır.</p><h3>Hata türleri</h3><p>DC bara, Gate driver, anahtar, sıcaklık, akım sensörü ve yük kaynaklı arızalar benzer belirti üretebilir. İnverter alarm kodu kök neden kanıtı değildir. Gerçek yüksek enerji köprüsü eğitim girişiminden ayrı tutulur.</p>",
+      "example": "600 W aktif güç, 750 VA görünür güç → PF=0,80 (tek örnek). 4 kutup motor 50 Hz senkron hızı 1500 d/d.",
+      "industry": "X-ray jeneratör güç dönüştürücü, konveyör VFD; röle istasyonu güç kaynağı.",
+      "safety": "DC bara, inverter ve X-ray HV sistemine canlı bağlantı yok; interlock/koruma iptal edilmez.",
+      "check": {
+        "stem": "PFC'nin temel hedefi?",
+        "options": [
+          "Diyot sembolünü değiştirmek",
+          "Kristal üretmek",
+          "Güç faktörünü iyileştirmek",
+          "RF anteni sökmek"
+        ],
+        "topic": "07.04",
+        "critical": false,
+        "id": "07.04-check-1"
+      },
+      "lab": "pf",
+      "images": [],
+      "diagram": "topic-07-04",
+      "legacy": null,
+      "visual": [
+        "DC bara",
+        "Köprü / PWM",
+        "AC veya yük"
+      ]
+    },
+    {
+      "id": "07.05",
+      "title": "SMPS arıza ağacı ve kalite kontrol",
+      "minutes": 65,
+      "goal": "Arıza belirtisini test sırasına ve kabul kaydına dönüştür.",
+      "body": "<p>Arıza kaydı: cihaz, kart revizyonu, şikâyet, geçmiş onarım, aşırı gerilim/ısı izleri, konnektör ve yük. Enerjisiz görsel, kısa taraması, sigorta nedeni, pasif C/ESR ve güç elemanı/driver kıyası. Onaylı düşük gerilim eğitim kartında giriş, EN, çıkış, yük davranışı ve ripple ölçülür.</p><h3>Akım sınırlaması ve yük</h3><p>Kaynak CC/CV durumu, elektronik yük sınırı ve termal bütçe önemlidir. Gerilim çökmesi kaynağın current limit&#x27;e girdiğini gösterebilir; neden yük veya kaynak olabilir. Ripple karşılaştırmasında yük, BW, sıcaklık, ölçüm noktası aynı olmalıdır.</p><h3>Kabul</h3><p>Parça, kod, ölçüm önce/sonra, referans ve OEM kabul kriterlerini kaydet. Anormal ısınma varsa durdur, yetkili kişiye eskale et. Güvenlik devresi, izolasyon veya yüksek gerilim testi yalnız onaylı prosedürle doğrulanır.</p>",
+      "example": "Örnek eğitim verisi: referans 5,02 V/25 mVpp, şüpheli 4,6 V/180 mVpp aynı yükte. Besleme, yük ve filtre hipotezleri oluştur; tek parçayı suçlama.",
+      "industry": "X-ray ve Hytera SMPS onarım süreçlerinde ortak kayıt yapısı.",
+      "safety": "Yanık, koku, aşırı akım veya güvenlik şüphesi varsa işlemi durdur; sigorta büyütme ve koruma iptali yok.",
+      "check": {
+        "stem": "Ripple kıyasının şartı?",
+        "options": [
+          "Aynı yük, BW, nokta ve koşullar",
+          "Farklı filtre",
+          "Farklı besleme",
+          "Farklı ölçüm modu"
+        ],
+        "topic": "07.05",
+        "critical": false,
+        "id": "07.05-check-1"
+      },
+      "lab": "ripple",
+      "images": [],
+      "diagram": "topic-07-05",
+      "legacy": null,
+      "visual": [
+        "Belirti ve kayıt",
+        "Hipotez / ölçüm",
+        "Kabul / eskalasyon"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "η nasıl hesaplanır?",
+      "options": [
+        "Pin/Pout×100",
+        "V×f",
+        "Pout/Pin×100",
+        "R×C"
+      ],
+      "topic": "07.01",
+      "critical": false,
+      "id": "07.01-pre-1"
+    },
+    {
+      "stem": "Boost ideal CCM bağıntısı?",
+      "options": [
+        "Vout=Vin/(1−D)",
+        "Vin−R",
+        "D×Vin",
+        "Vin×0"
+      ],
+      "topic": "07.02",
+      "critical": false,
+      "id": "07.02-pre-1"
+    },
+    {
+      "stem": "Optokuplör ile TL431 neyi sağlayabilir?",
+      "options": [
+        "Konveyör hareketi",
+        "Çıkış geri beslemesi",
+        "Sigorta kestirme",
+        "RF watt ölçme"
+      ],
+      "topic": "07.03",
+      "critical": false,
+      "id": "07.03-pre-1"
+    },
+    {
+      "stem": "Half-bridge tipik kaç kontrollü anahtar içerir?",
+      "options": [
+        "Altı",
+        "Bir",
+        "Sıfır",
+        "İki"
+      ],
+      "topic": "07.04",
+      "critical": false,
+      "id": "07.04-pre-1"
+    },
+    {
+      "stem": "CC modunda besleme ne yapar?",
+      "options": [
+        "Her zaman gerilim artar",
+        "Frekans üretir",
+        "Akımı sınırlar, gerilim düşebilir",
+        "Gate açar"
+      ],
+      "topic": "07.05",
+      "critical": false,
+      "id": "07.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "24 W giriş 20 W çıkış verimi?",
+      "options": [
+        "%4",
+        "%120",
+        "%20",
+        "%83,3"
+      ],
+      "topic": "07.01",
+      "critical": false,
+      "id": "07.01-post-1"
+    },
+    {
+      "stem": "Feedback işlevi?",
+      "options": [
+        "Antenin boyunu artırmak",
+        "Çıkış bilgisini kontrolöre taşımak",
+        "Kılıf soğutmak",
+        "Diyotları sökmek"
+      ],
+      "topic": "07.01",
+      "critical": false,
+      "id": "07.01-post-2"
+    },
+    {
+      "stem": "Şebeke SMPS primerinde DMM veya scope kontrolü için?",
+      "options": [
+        "Bu eğitim yeterlidir",
+        "Enerji altında diyot modu",
+        "Ayrı yetki ve onaylı güvenli prosedür",
+        "Ground klipsi rastgele"
+      ],
+      "topic": "07.01",
+      "critical": true,
+      "id": "07.01-post-3"
+    },
+    {
+      "stem": "24 V buck D=0,5 ideal çıkış?",
+      "options": [
+        "12 V",
+        "24 V",
+        "48 V",
+        "5 V"
+      ],
+      "topic": "07.02",
+      "critical": false,
+      "id": "07.02-post-1"
+    },
+    {
+      "stem": "5 V boost D=0,5 ideal çıkış?",
+      "options": [
+        "10 V",
+        "25 V",
+        "5 V",
+        "2,5 V"
+      ],
+      "topic": "07.02",
+      "critical": false,
+      "id": "07.02-post-2"
+    },
+    {
+      "stem": "Çıkış düşükken ilk yaklaşım?",
+      "options": [
+        "Korumayı iptal etmek",
+        "Duty rastgele artırmak",
+        "Giriş, yük, EN, FB ve elemanları sırayla incelemek",
+        "Tüm parçaları değiştirmek"
+      ],
+      "topic": "07.02",
+      "critical": false,
+      "id": "07.02-post-3"
+    },
+    {
+      "stem": "12 W çıkış, %80 verim giriş?",
+      "options": [
+        "24 W",
+        "12 W",
+        "15 W",
+        "9,6 W"
+      ],
+      "topic": "07.03",
+      "critical": false,
+      "id": "07.03-post-1"
+    },
+    {
+      "stem": "Snubber hangi amaca hizmet eder?",
+      "options": [
+        "Anten yükü",
+        "Kayıp sıfırlama",
+        "Her durumda regülatör",
+        "Anahtarlama transientini sınırlamaya"
+      ],
+      "topic": "07.03",
+      "critical": false,
+      "id": "07.03-post-2"
+    },
+    {
+      "stem": "İzolasyon bariyeri arıza tespitinde köprülenir mi?",
+      "options": [
+        "Hayır",
+        "Geçici ise olur",
+        "Evet",
+        "Yalnız fan açılırsa"
+      ],
+      "topic": "07.03",
+      "critical": true,
+      "id": "07.03-post-3"
+    },
+    {
+      "stem": "600 W/750 VA PF?",
+      "options": [
+        "0,6",
+        "1,25",
+        "750",
+        "0,8"
+      ],
+      "topic": "07.04",
+      "critical": false,
+      "id": "07.04-post-1"
+    },
+    {
+      "stem": "4 kutup 50 Hz senkron hız?",
+      "options": [
+        "3000 d/d",
+        "1500 d/d",
+        "750 d/d",
+        "50 d/d"
+      ],
+      "topic": "07.04",
+      "critical": false,
+      "id": "07.04-post-2"
+    },
+    {
+      "stem": "VFD arızasında DC bara canlı ölçümü bu ders kapsamında mı?",
+      "options": [
+        "Sadece multimetreyle her zaman",
+        "Evet",
+        "Hayır; ayrı yetki ve güvenli prosedür gerekir",
+        "Toprak kaldırılırsa"
+      ],
+      "topic": "07.04",
+      "critical": true,
+      "id": "07.04-post-3"
+    },
+    {
+      "stem": "Çıkış ripple artışı kesin kondansatör arızası mıdır?",
+      "options": [
+        "Hayır; yük, kontrol ve filtre de etkiler",
+        "Evet",
+        "Her zaman MCU",
+        "Her zaman trafo"
+      ],
+      "topic": "07.05",
+      "critical": false,
+      "id": "07.05-post-1"
+    },
+    {
+      "stem": "Onarım kabul kaydında hangisi bulunmalı?",
+      "options": [
+        "Önce/sonra sonuç ve limit kaynağı",
+        "Sadece maliyet",
+        "Sadece saat",
+        "Sadece değiştirildi"
+      ],
+      "topic": "07.05",
+      "critical": false,
+      "id": "07.05-post-2"
+    },
+    {
+      "stem": "Aşırı akım veya yanık kokusu varsa?",
+      "options": [
+        "Durdur ve güvenli eskalasyon yap",
+        "Büyük sigorta tak",
+        "Enerjiyi artır",
+        "Korumayı sök"
+      ],
+      "topic": "07.05",
+      "critical": true,
+      "id": "07.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-06"
+  ],
+  "sources": [
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Tektronix — Prob ve topraklama ilkeleri",
+      "https://www.tek.com/en/documents/whitepaper/abcs-of-probes-primer",
+      "Osiloskop ve prob güvenliği"
+    ],
+    [
+      "TI — Buck güç katı",
+      "https://www.ti.com/lit/an/slva057/slva057.pdf",
+      "CCM ideal transfer ve dalga biçimleri"
+    ],
+    [
+      "TI — Optokuplör feedback",
+      "https://www.ti.com/jp/lit/an/slua167/slua167.pdf",
+      "TL431, izolasyon"
+    ],
+    [
+      "TI — İzole Fly-Buck",
+      "https://www.ti.com/lit/an/snva674c/snva674c.pdf",
+      "İzole dönüşümün prensibi"
+    ]
+  ],
+  "objectives": [
+    "Güç dönüşüm zincirini bloklara ayır",
+    "İdeal buck/boost ve verim hesapla",
+    "İzole topoloji, PFC ve koruma işlevlerini açıkla",
+    "Arıza hipotezlerini güvenli test sırasına dönüştür"
+  ],
+  "practical": [
+    "Şema üzerinde giriş, kontrol, anahtar, filtre, feedback ve yükü işaretle",
+    "İdeal buck/boost ve verim hesabı",
+    "Referans düşük gerilimli dönüştürücü ile Vout/ripple karşılaştırması",
+    "Güvenli eskalasyon sınırını belirt"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 310,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

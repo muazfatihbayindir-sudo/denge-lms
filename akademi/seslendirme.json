@@ -1,0 +1,36 @@
+{
+  "5": {
+    "acilis": "Modül beş: Entegre devreler.",
+    "05.01": [
+      "Entegre devre, çok sayıda yarı iletkeni tek yongada birleştirir.",
+      "Pin bir; nokta, çentik veya köşe işaretiyle bulunur. Kılıf biçimi işlevi kanıtlamaz.",
+      "Ve ce ce ile ge ne de beslemedir. Enable, reset ve clock kontrol, in ve out sinyal pinleridir.",
+      "Önce enerjisiz görsel ve imza taraması, sonra yalnız onaylı devrede besleme, reset ve saat kontrolü yapılır."
+    ],
+    "05.02": [
+      "Opamp, iki giriş arasındaki farkı çok yüksek kazançla yükseltir. Negatif geri besleme kazancı belirler.",
+      "Tersleyen kazanç, eksi er ef bölü er in. Terslemeyen kazanç, bir artı er ef bölü er ge.",
+      "Çıkış besleme sınırına yaklaşınca doyar ve dalganın tepesi kesilir.",
+      "Komparatör iki girişi karşılaştırıp lojik seviye verir. Opamp ile her zaman birbirinin yerine geçmez."
+    ],
+    "05.03": [
+      "Lineer regülatör fazla gerilimi ısıya çevirerek sabit çıkış verir.",
+      "Giriş ile çıkış farkı, dropout değerinin altına inerse regülasyon bozulur.",
+      "On iki volttan beş volta bir amper çekilirse yaklaşık yedi vat ısı oluşur. Soğutma hesabı bundan yapılır.",
+      "Çıkış yoksa önce giriş, enable pini ve yükü kontrol edin. Anahtarlama düğümü sabit doğru akım hattı değildir."
+    ],
+    "05.04": [
+      "Optokuplörde ledin ışığı, elektriksel bağlantı olmadan karşı taraftaki algılayıcıyı sürer.",
+      "Akım aktarım oranı, çıkış akımının giriş akımına oranıdır. Sıcaklık ve yaşlanmayla düşebilir.",
+      "Anahtarlamalı güç kaynağında çıkıştaki hata bilgisi, primere optik yoldan geri döner.",
+      "Led sağlam ölçülse bile optik aktarım zayıflamış olabilir. Muadilde aktarım oranı sınıfı ve yalıtım eşleşmelidir."
+    ],
+    "05.05": [
+      "Mikrodenetleyicinin pe ve me çıkışı zayıftır. Kapı sürücü, bunu kapıyı hızla dolduracak akıma çevirir.",
+      "Yarım köprüde iki anahtar aynı anda iletirse besleme kısa devre olur. Ölü zaman bunu önler.",
+      "Mikrodenetleyicinin çalışması için besleme, reset, saat ve doğru yazılım birlikte gerekir.",
+      "Enerjisiz imza taraması, entegrenin işlevini kanıtlamaz. Programlama yalnız üretici izniyle yapılır."
+    ],
+    "guvenlik": "Uygulamadan önce: Firmware yedeği, model ve sürüm yetkisi ve kayıt şart. Canlı primer veya geyt köprüsünde ölçüm yok."
+  }
+}

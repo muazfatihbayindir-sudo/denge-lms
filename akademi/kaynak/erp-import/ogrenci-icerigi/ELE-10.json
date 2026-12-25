@@ -1,0 +1,465 @@
+{
+  "id": "ELE-10",
+  "number": 10,
+  "title": "Profesyonel kart test ve karşılaştırma sistemleri",
+  "subtitle": "Huntron Tracker, ABI SYSTEM 8, Curve Tracer ve imza kütüphanesi.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "10.01",
+      "title": "Analog imza analizi (ASA) fiziği",
+      "minutes": 55,
+      "goal": "V-I imzasında açık/kısa/direnç/reaktif/diyot farkı.",
+      "body": "<p>ASA akım sınırlı AC sinyali iki noktaya uygular. Gerilim yatay, akım dikey eksende; direnç eğik çizgi, açık yatay, kısa dikey, ideal reaktif bileşen elipse benzer; diyot doğrusal olmayan asimetrik iz oluşturabilir. Eksen ölçeği, kaynak direnci, frekans ve sinyal seviyesi gerçek şekli değiştirir.</p><h3>Test şartı</h3><p>Aynı referans noktası, kart revizyonu, imza ayarı ve sıcaklık. Paralel yollar karmaşık iz oluşturabilir; iki farklı komponent aynı imzayı verebilir. İmza bir parametre veya normatif sağlamlık testinin yerine geçmez. Enerji kapalı ve depolanmış gerilim güvenli olmalıdır.</p><h3>Karar</h3><p>İmza farkı test noktasındaki eşdeğer devre davranışının değişimini gösterir. Solder, konnektör, eleman, farklı BOM veya mekanik hasar olasılıkları doğrulanır.</p>",
+      "example": "R1 referans imzası eğik, şüpheli dikeye yakın: düşük empedans hipotezi. DMM ve ayrık bileşenle doğrula.",
+      "industry": "Hem X-ray hem Hytera aynı revizyon PCB kıyaslaması.",
+      "safety": "ASA normal çalışma enerjisi açık kartta kullanılmaz; güvenli sinyal seviyesi OEM ve eleman sınırına göre.",
+      "check": {
+        "stem": "ASA yatay ve dikey eksen?",
+        "options": [
+          "Yatay zaman, dikey sıcaklık",
+          "Yatay akım, dikey frekans",
+          "Yatay dBm, dikey V",
+          "Yatay V, dikey I"
+        ],
+        "topic": "10.01",
+        "critical": false,
+        "id": "10.01-check-1"
+      },
+      "lab": "asaSim",
+      "images": [],
+      "diagram": "topic-10-01",
+      "legacy": null,
+      "visual": [
+        "Akım sınırlı AC",
+        "V-I imza",
+        "Kıyas / teşhis"
+      ]
+    },
+    {
+      "id": "10.02",
+      "title": "Huntron Tracker 2800 / 2800S",
+      "minutes": 65,
+      "goal": "A/B referans karşılaştırması, ortak uç ve aynı ayar.",
+      "body": "<p>Huntron Tracker 2800/2800S enerjisiz kartların analog imzasını karşılaştırmaya yarar. A ve B test kanalları, Common, ayarlanabilir gerilim/kaynak direnci/frekans, ALT ve yazılım seçenekleri bulunabilir. 2800S kablo/çok nokta erişim seçenekleri modele bağlıdır; gerçek bağlantı ve menü için üretici kılavuzu önceliklidir.</p><h3>Kullanım akışı</h3><p>Her iki kartın enerji/depolanmış yük durumunu doğrula. Aynı BOM/revizyon sağlam kartı seç; onaylı ortak referans ve eşdeğer noktayı belirle. Onaylı düşük enerji test ayarını seç ve iki kartta değiştirme. A/B kıyasla, iz farkında ayar/temas/revizyonu ele. Elde edilen hipotezi DMM/LCR veya ayrık analizle doğrula.</p><h3>Rapor</h3><p>Cihaz, kanal/nokta, ortak uç, frekans, kaynak direnci, test seviyesi, referans kart ID, imza ekran görüntüsü ve bağımsız doğrulama. SigAssist veya otomatik fark işareti nihai kabul kararı değildir.</p>",
+      "example": "Örnek normalized iki imzada aynı ayarda biri asimetrik kıvrım, diğeri yatay: bağlantı/açık bileşen hipotezi; model ve bağımsız ölçüm gerekli.",
+      "industry": "X-ray kontrol kartı ve Hytera telsiz anakartlarında güvenli enerjisiz kıyas.",
+      "safety": "Common rastgele canlı şasiye bağlanmaz. Riskli alanlar, farklı ground bölgeleri ve eleman limitleri için onaylı test projesi.",
+      "check": {
+        "stem": "A/B karşılaştırma için en iyi referans?",
+        "options": [
+          "Aynı model ve revizyon sağlam kart",
+          "Canlı kart",
+          "Rastgele boş PCB",
+          "Farklı güç kartı"
+        ],
+        "topic": "10.02",
+        "critical": false,
+        "id": "10.02-check-1"
+      },
+      "lab": "asaSim",
+      "images": [
+        {
+          "src": "assets/device-huntron.webp",
+          "caption": "Huntron Tracker 2800 · üretici ürün görseli"
+        }
+      ],
+      "diagram": "topic-10-02",
+      "legacy": null,
+      "visual": [
+        "Referans kart A",
+        "Tracker / ALT",
+        "Şüpheli kart B"
+      ]
+    },
+    {
+      "id": "10.03",
+      "title": "ABI SYSTEM 8 / BoardMaster ve TestFlow",
+      "minutes": 60,
+      "goal": "Modüler test sistemi, yazılım, referans ve kayıt.",
+      "body": "<p>ABI BoardMaster/SYSTEM 8 modüler kurulabilir. ATS (Analogue Test Station) ayarlanabilir V-I analizi ve referans karşılaştırma içindir; sistemde hangi modüllerin bulunduğu konfigürasyona bağlıdır. AMS/frekans tarama veya dijital fonksiyon test modülü varsa ilgili yetenekler ayrıca kullanılır. ATS&#x27;nin her IC fonksiyonunu test ettiği varsayılmaz.</p><h3>İş akışı</h3><p>PC&#x27;de kart revizyonu, fixture, test noktası, referans imza ve onaylı test parametreleriyle proje oluşturulur. TestFlow ölçüm sırasını ve operatör adımlarını standardize etmeye yardım eder. Yazılım sürümüne göre menüler değişebilir. Referans imza onaylanır; şüpheli kart aynı sıra ve koşullarda karşılaştırılır.</p><h3>Kayıt</h3><p>Fark, tekrar ölçüm ve bağımsız cihazla doğrulama. TestFlow raporuna kullanılan donanım modülü, yazılım revizyonu, referans ve koşullar eklenir. Servis verileri ve üretici dokümanları yetkili erişimde olmalıdır.</p>",
+      "example": "Örnek 12 nokta testinde iki fark bulunursa yalnız bu iki düğümü incelemek başlangıç olabilir; diğer noktaların benzerliği tam fonksiyon garantisi değildir.",
+      "industry": "Kıyaslanabilir X-ray ve Hytera kart test projeleri; model bazlı fixture OEM belge sonrası.",
+      "safety": "Enerjisiz V-I modu; yanlış modül veya canlı karta rastgele test sinyali uygulanmaz.",
+      "check": {
+        "stem": "ATS'nin temel işlevi?",
+        "options": [
+          "Telsiz yayın",
+          "Motor tork testi",
+          "Radyasyon ölçümü",
+          "Ayarlanabilir V-I imza analizi"
+        ],
+        "topic": "10.03",
+        "critical": false,
+        "id": "10.03-check-1"
+      },
+      "lab": "compare",
+      "images": [],
+      "diagram": "topic-10-03",
+      "legacy": null,
+      "visual": [
+        "PC / TestFlow",
+        "ATS modülü",
+        "Referans / kart"
+      ]
+    },
+    {
+      "id": "10.04",
+      "title": "Curve tracer ve yarı iletken analizörleri",
+      "minutes": 60,
+      "goal": "DCA75 ile profesyonel parametrik karakterizasyonu ayır.",
+      "body": "<p>Peak Atlas DCA75 desteklenen ayrık enerjisiz elemanlarda tip ve bacak, BJT kazancı, MOSFET eşik ve diğer düşük enerjili parametreleri inceleyebilir. Klipsler uygun numuneye bağlanır, on-test ile analiz, scroll ile sayfalar; destek kapsamı kılavuzdan doğrulanır. DCA75&#x27;te sonuç alamamak yüksek güçlü bir IGBT&#x27;nin arızalı olduğunu kesin göstermez.</p><h3>Curve tracer</h3><p>Akım-gerilim eğrisi belirli terminal koşullarında ölçülür. MOSFET transfer (ID-VGS) ve çıkış (ID-VDS), IGBT IC-VCE, diyot I-V farklı parametrelerdir. Keysight B1505A uzman cihaz ailesi düşük kaçak, Gate yükü, RDS(on) ve darbe ölçümü yapabilir. Yüksek enerji karakterizasyonu kilitlemeli fikstür, uygun yetki ve üretici koşulu ister.</p><h3>Kıyas</h3><p>Aynı V/I/Gate/sıcaklık şartıyla referans eğri. DMM ön tarama, ASA kart eşdeğeri, DCA düşük enerjili ayrık analiz, profesyonel eğri ve fonksiyon testi birbirini tamamlar.</p>",
+      "example": "İki MOSFET'in ideal 10 A şartında 20 mΩ ve 50 mΩ değerleri 2 ve 5 W iletim kaybı verir; gerçek ölçüm cihaz/ısı koşulu ile kaydedilir.",
+      "industry": "Güç yarı iletkeni onarımları; telsiz PA/RF elemanları özel RF ve ESD şartları ister.",
+      "safety": "Curve tracer HV/akım sınırları yalnız uzman laboratuvar; ayar/tetikleme işlemi iş iznine bağlı.",
+      "check": {
+        "stem": "DCA75 hangi numunede kullanılır?",
+        "options": [
+          "RF anten çıkışı",
+          "Desteklenen ayrık enerjisiz eleman",
+          "Şebeke trafosu",
+          "Canlı jeneratör"
+        ],
+        "topic": "10.04",
+        "critical": false,
+        "id": "10.04-check-1"
+      },
+      "lab": "mosloss",
+      "images": [],
+      "diagram": "topic-10-04",
+      "legacy": null,
+      "visual": [
+        "DCA / ön test",
+        "I-V karakterizasyon",
+        "Ürün limiti"
+      ]
+    },
+    {
+      "id": "10.05",
+      "title": "Kısa devre bulma, referans kütüphanesi ve rapor",
+      "minutes": 65,
+      "goal": "Farkı kanıtla, yanlış pozitifleri azalt, izlenebilir kayıt yap.",
+      "body": "<p>Düşük direnç rayı her zaman kısa değildir (CPU çekirdek beslemeleri, shunt ve paralel yollar). İlk olarak şema ve referans üzerinden beklenen yapıyı belirle. Kısa devre bulucu, termal yöntem ve akım sınırlı uzman enjeksiyon araçları ancak onaylı cihaz/prosedür ve gerilim sınırında kullanılabilir; rastgele ray beslenmez.</p><h3>Referans kütüphanesi</h3><p>Kart model/revizyon, OEM belge sürümü, referans seri no, test noktası/ortak net, cihaz/kalibrasyon, ayarlar, ortam ve imza ham verisi saklanır. Referansın sağlamlığı fonksiyon ve kalite kontrolle doğrulanmış olmalıdır. Değişen BOM için yeni referans sürümü.</p><h3>Vaka</h3><p>Şüpheli imza → temas tekrarı → referans doğrulama → olası bileşen ve bağlantı → DMM/LCR/DCA bağımsız ölçüm → onarım → fonksiyon/kabul → rapor. Kök neden ve yapılan işlem farklı alanlar. Farklılığı doğrulamadan gereksiz bileşen sökümü yapılmaz.</p>",
+      "example": "Referans 40 Ω, şüpheli 38 Ω: %−5 fark. Ölçüm belirsizliği ve revizyon dikkate alınmadan arıza denemez.",
+      "industry": "İki servis ortak imza kütüphanesi; ERP cihaz/kart seri no ve bakım kayıtlarına bağlanır.",
+      "safety": "Bilinmeyen besleme rayına akım enjekte etme; HV, batarya ve RF ayrı yetki sınırları.",
+      "check": {
+        "stem": "Düşük ohm ray her zaman kısa mı?",
+        "options": [
+          "Hayır",
+          "Evet",
+          "Yalnız MCU'da evet",
+          "Kapasiteyi gösterir"
+        ],
+        "topic": "10.05",
+        "critical": false,
+        "id": "10.05-check-1"
+      },
+      "lab": "deviation",
+      "images": [],
+      "diagram": "topic-10-05",
+      "legacy": null,
+      "visual": [
+        "Referans revizyon",
+        "Fark + bağımsız kanıt",
+        "Kütüphane / ERP"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "İdeal açık devre imzası?",
+      "options": [
+        "Daire zorunlu",
+        "Rastgele",
+        "Yatay",
+        "Dikey"
+      ],
+      "topic": "10.01",
+      "critical": false,
+      "id": "10.01-pre-1"
+    },
+    {
+      "stem": "Kaynak direnci ve frekans değişirse?",
+      "options": [
+        "İmza değişebilir",
+        "Her zaman yatay",
+        "Kart kesin yanar",
+        "Hiç fark etmez"
+      ],
+      "topic": "10.02",
+      "critical": false,
+      "id": "10.02-pre-1"
+    },
+    {
+      "stem": "BoardMaster her zaman ATS içerir mi?",
+      "options": [
+        "Evet",
+        "Hayır; konfigürasyona bağlı",
+        "Sadece 12 V",
+        "Sadece RF"
+      ],
+      "topic": "10.03",
+      "critical": false,
+      "id": "10.03-pre-1"
+    },
+    {
+      "stem": "ID-VGS hangi eğridir?",
+      "options": [
+        "Kondansatör ESR",
+        "ADC kodu",
+        "MOSFET transfer karakteristiği",
+        "Motor devir"
+      ],
+      "topic": "10.04",
+      "critical": false,
+      "id": "10.04-pre-1"
+    },
+    {
+      "stem": "Kütüphanede kart revizyonu niçin gerekir?",
+      "options": [
+        "İmza kıyasının geçerliliği",
+        "Frekansın sabitlenmesi",
+        "Sadece isim",
+        "Maliyet"
+      ],
+      "topic": "10.05",
+      "critical": false,
+      "id": "10.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "İdeal kısa devre imzası?",
+      "options": [
+        "Yalnız 45°",
+        "Sinüs zamanı",
+        "Yatay",
+        "Dikey"
+      ],
+      "topic": "10.01",
+      "critical": false,
+      "id": "10.01-post-1"
+    },
+    {
+      "stem": "Paralel eleman ne yapabilir?",
+      "options": [
+        "Kartı kesin sağlam yapar",
+        "Yalnız fiziksel renk",
+        "Asla etkilemez",
+        "İmzayı değiştirebilir"
+      ],
+      "topic": "10.01",
+      "critical": false,
+      "id": "10.01-post-2"
+    },
+    {
+      "stem": "ASA testinden önce?",
+      "options": [
+        "Enerji ve depolanmış yük güvenliği doğrula",
+        "Şebeke bağla",
+        "Kartı çalıştır",
+        "ESD iptal et"
+      ],
+      "topic": "10.01",
+      "critical": true,
+      "id": "10.01-post-3"
+    },
+    {
+      "stem": "ALT işlevinin amacı?",
+      "options": [
+        "A/B imzalarını dönüşümlü karşılaştırmak",
+        "Şebeke gerilimi üretmek",
+        "Dosya silmek",
+        "Diyot kesmek"
+      ],
+      "topic": "10.02",
+      "critical": false,
+      "id": "10.02-post-1"
+    },
+    {
+      "stem": "İmza farkı nihai arıza kararı mıdır?",
+      "options": [
+        "Sadece kırmızı olursa kesin",
+        "Her zaman lehim",
+        "Evet",
+        "Hayır; bağımsız doğrulama gerekir"
+      ],
+      "topic": "10.02",
+      "critical": false,
+      "id": "10.02-post-2"
+    },
+    {
+      "stem": "Common referans nasıl seçilir?",
+      "options": [
+        "Canlı primer",
+        "Rastgele şasi",
+        "Onaylı eşdeğer ve güvenli referans",
+        "HV çıkış"
+      ],
+      "topic": "10.02",
+      "critical": true,
+      "id": "10.02-post-3"
+    },
+    {
+      "stem": "TestFlow projesinde en önemli kayıt?",
+      "options": [
+        "Revizyon, test noktası, referans ve ayarlar",
+        "Yalnız personel adı",
+        "Sadece imza sayısı",
+        "Sadece renk"
+      ],
+      "topic": "10.03",
+      "critical": false,
+      "id": "10.03-post-1"
+    },
+    {
+      "stem": "V-I imzası tüm lojik fonksiyonu kanıtlar mı?",
+      "options": [
+        "Hayır",
+        "Her koşulda",
+        "Evet",
+        "Sadece 4 pinliyse"
+      ],
+      "topic": "10.03",
+      "critical": false,
+      "id": "10.03-post-2"
+    },
+    {
+      "stem": "Yanlış modülde canlı kart V-I taraması?",
+      "options": [
+        "Daha hızlı",
+        "İlk adım",
+        "Normal",
+        "Yapılmaz"
+      ],
+      "topic": "10.03",
+      "critical": true,
+      "id": "10.03-post-3"
+    },
+    {
+      "stem": "10 A ve 50 mΩ kayıp?",
+      "options": [
+        "0,5 W",
+        "50 W",
+        "10 W",
+        "5 W"
+      ],
+      "topic": "10.04",
+      "critical": false,
+      "id": "10.04-post-1"
+    },
+    {
+      "stem": "Curve tracer ile ASA aynı mı?",
+      "options": [
+        "Evet",
+        "Hayır; parametrik eğri ve kart imzası farklı kapsamdadır",
+        "Sadece marka farklı",
+        "Yalnız ekran farklı"
+      ],
+      "topic": "10.04",
+      "critical": false,
+      "id": "10.04-post-2"
+    },
+    {
+      "stem": "B1505A benzeri yüksek enerji testi nerede?",
+      "options": [
+        "Yetkili, korumalı uzman laboratuvarda",
+        "Yüksek gerilim kartı canlıken",
+        "Açık tezgâhta rastgele",
+        "DMM ile taklit"
+      ],
+      "topic": "10.04",
+      "critical": true,
+      "id": "10.04-post-3"
+    },
+    {
+      "stem": "40 Ω→38 Ω sapma?",
+      "options": [
+        "+%95",
+        "−%5",
+        "−%50",
+        "+%5"
+      ],
+      "topic": "10.05",
+      "critical": false,
+      "id": "10.05-post-1"
+    },
+    {
+      "stem": "Referans kart ne zaman güvenilir?",
+      "options": [
+        "Etiketi yoksa",
+        "Sağlam fonksiyon, aynı revizyon ve onaylı şart doğrulandıysa",
+        "Rastgele seçilirse",
+        "Görsel yeni ise"
+      ],
+      "topic": "10.05",
+      "critical": false,
+      "id": "10.05-post-2"
+    },
+    {
+      "stem": "Bilinmeyen rayda akım enjeksiyonu?",
+      "options": [
+        "Yapılmaz; onaylı prosedür gerekir",
+        "Rastgele gerilim artır",
+        "Korumayı atla",
+        "Yükü sökmeden şebeke ver"
+      ],
+      "topic": "10.05",
+      "critical": true,
+      "id": "10.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-09"
+  ],
+  "sources": [
+    [
+      "Huntron — Tracker 2800",
+      "https://huntron.com/products/2800.htm",
+      "Analog imza ve karşılaştırma"
+    ],
+    [
+      "ABI — SYSTEM 8 ATS",
+      "https://www.abielectronics.co.uk/Products/SYSTEM%208%20ATS.php",
+      "V-I, TestFlow ve modüler yapı"
+    ],
+    [
+      "Keysight — B1505A karakterizasyon cihazı",
+      "https://www.keysight.com/ca/en/assets/7018-02115/data-sheets/5990-3853.pdf",
+      "Profesyonel parametrik inceleme"
+    ],
+    [
+      "Peak — DCA75 kullanım kılavuzu (üretici dokümanı kopyası)",
+      "https://akizukidenshi.com/goodsaffix/dca75-user-guide-en.pdf",
+      "Desteklenen ayrık elemanların analizi"
+    ],
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Huntron 2800/2800S — Kullanım kılavuzu",
+      "https://huntron.com/sales-support/manuals/Tracker-2800-2800S.pdf",
+      "ASA ve test koşulları"
+    ]
+  ],
+  "objectives": [
+    "Analog imza yaklaşımı ve eksenlerini açıkla",
+    "Test şartlarının imzayı nasıl değiştirdiğini yorumla",
+    "Huntron ve ABI karşılaştırma iş akışı",
+    "Curve tracer ile fonksiyon testini ayır"
+  ],
+  "practical": [
+    "Huntron referans ve şüpheli eğitim kartı üzerinde imza yorumla",
+    "ABI TestFlow mantığında kontrollü referans kaydı oluştur",
+    "Fark için bağımsız ölçüm seç",
+    "Karakterizasyon ve güvenlik sınırını açıkla"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 305,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

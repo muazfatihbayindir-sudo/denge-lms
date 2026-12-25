@@ -1,0 +1,455 @@
+{
+  "id": "ELE-05",
+  "number": 5,
+  "title": "Entegre devreler",
+  "subtitle": "Analog, lojik, regülatör, sürücü, optokuplör ve mikrodenetleyiciler.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "05.01",
+      "title": "IC paketleri, pin işlevleri ve besleme",
+      "minutes": 50,
+      "goal": "IC kodunu ve veri sayfası pin tablosunu okuyabil.",
+      "body": "<p>Entegre devre çok sayıda yarı iletkeni tek yonga üzerinde birleştirir. Jack Kilby ve Robert Noyce&#x27;un 1950&#x27;lerin sonundaki çalışmaları entegre devre tarihinin dönüm noktalarıdır. DIP, SOIC, SOT, QFN, QFP ve BGA paketlerde pin 1 işareti, çentik veya nokta bulunabilir. Paket biçimi ve baskı kodu tek başına işlevi kanıtlamaz; üretici datasheet ve BOM kullanılır.</p><h3>Pin sınıfları</h3><p>VCC/VDD, VSS/GND besleme ve referans; EN, RESET, CLK kontrol; IN/OUT sinyal; NC işlevsiz olarak tanımlanmış olabilir. Exposed pad termal/elektriksel işlevi modele bağlıdır. Bypass kondansatörleri gürültüyü azaltır. Mutlak maksimum ile önerilen çalışma aralığını ayır.</p><h3>Test</h3><p>Önce enerjisiz görsel ve direnç/imza taraması; sonra yalnız onaylı izole eğitim devresinde besleme, reset, saat, giriş ve çıkış ilişkisinin kontrolü.</p>",
+      "example": "5 V beklenen eğitim beslemesi 4,2 V ölçülüyorsa önce regülatör, aşırı yük ve hat düşümünü doğrula; işlemciyi doğrudan arızalı ilan etme.",
+      "industry": "X-ray IPC çevre ve I/O devresi; Hytera baseband, MCU ve RF kontrol entegreleri.",
+      "safety": "Pin-1 ve doğru besleme doğrulanmadan IC'ye enerji verilmez. ESD koruması.",
+      "check": {
+        "stem": "IC'nin pin dizilimi nereden bulunur?",
+        "options": [
+          "Tam model veri sayfası",
+          "Tahmin",
+          "Kılıf rengi",
+          "Sadece pin sayısı"
+        ],
+        "topic": "05.01",
+        "critical": false,
+        "id": "05.01-check-1"
+      },
+      "lab": "logic",
+      "images": [],
+      "diagram": "topic-05-01",
+      "legacy": null,
+      "visual": [
+        "Pin 1 / paket",
+        "Besleme / kontrol",
+        "Giriş / çıkış"
+      ]
+    },
+    {
+      "id": "05.02",
+      "title": "Op-amp, comparator ve TIA",
+      "minutes": 65,
+      "goal": "Kazanç, sanal referans, doyum ve geri beslemeyi yorumla.",
+      "body": "<p>Op-amp diferansiyel girişli yüksek açık çevrim kazançlı yükselteçtir. Negatif geri besleme kararlı çalışma bölgesinde girişleri yaklaşık eşit gerilimde tutar. Tersleyen kazanç −Rf/Rin; terslemeyen kazanç 1+Rf/Rg. Giriş common-mode aralığı, çıkış salınımı, GBW, slew rate ve ofset gerçek davranışı sınırlar. LM358 ailesi örnektir, rail-to-rail varsayılmaz.</p><h3>Comparator</h3><p>İki girişin hangisinin yüksek olduğunu belirleyip lojik davranış verir. Open collector/drain çıkışta pull-up gerekebilir; histerezis gürültüde kararsızlık önler. Op-amp ve comparator her durumda muadil değildir.</p><h3>TIA</h3><p>Fotodiyot akımını gerilime çevirir; Vout≈−Ip×Rf (uygun topoloji). Geri besleme kapasitesi kararlılık ve bant genişliğini etkiler. DMM giriş/çıkış DC taraması, scope eğitim devresinde dinamik davranış ve referans kontrolü yapılır.</p>",
+      "example": "Rin=10 kΩ, Rf=47 kΩ: tersleyen kazanç −4,7. 0,2 V girişin ideal değişimi −0,94 V; tek besleme ve referans uygun olmalı.",
+      "industry": "X-ray dedektör kanalı TIA, motor akım algılama; Hytera ses ve analog RSSI devreleri.",
+      "safety": "Bilinmeyen IC pinine sinyal enjekte etme. Sadece izole, akım sınırlı, doğrulanmış eğitim kartı.",
+      "check": {
+        "stem": "Tersleyen op-amp ideal kazancı?",
+        "options": [
+          "−Rf/Rin",
+          "1/R",
+          "IC/IB",
+          "R×C"
+        ],
+        "topic": "05.02",
+        "critical": false,
+        "id": "05.02-check-1"
+      },
+      "lab": "opamp",
+      "images": [],
+      "diagram": "topic-05-02",
+      "legacy": null,
+      "visual": [
+        "Diferansiyel giriş",
+        "Op-amp / feedback",
+        "Analog çıkış"
+      ]
+    },
+    {
+      "id": "05.03",
+      "title": "Lineer ve anahtarlamalı regülatörler",
+      "minutes": 55,
+      "goal": "Dropout, verim, enable ve termal kaybı anlayabil.",
+      "body": "<p>Lineer regülatör seri geçiş elemanıyla çıkış gerilimini düzenler. LDO düşük dropout hedefler; giriş ile çıkış farkı yeterli olmalı, akım ve termal sınırlar korunmalıdır. Sabit 78xx, LM317 ayarlanabilir ve modern LDO&#x27;lar farklı pin/kapasitör şartlarına sahiptir. P≈(Vin−Vout)I, sakin akım ihmal edilir.</p><h3>Anahtarlamalı entegre</h3><p>Buck veya boost kontrol entegresi Gate/PWM, geri besleme ve koruma içerir. Bazı tipler güç MOSFET&#x27;ini entegre eder. EN, FB, SW ve GND işlevini datasheet ile tanı; SW düğümü sürekli DC hat değildir.</p><h3>Arıza yaklaşımı</h3><p>Giriş, enable ve yük yoksa/EN kapalıysa çıkış beklenmeyebilir. Çıkış kısa, kondansatör ESR, geri besleme ve termal kapanma olasılıklarını belirt. DMM statik, scope uygun izole eğitim düzeninde ripple gösterir.</p>",
+      "example": "12 V → 5 V, 0,2 A için lineer regülatör yaklaşık 1,4 W kayıp; çıkış gücü 1 W, ideal verim yaklaşık %41,7.",
+      "industry": "X-ray 5 V/3,3 V kontrol hatları ve Hytera batarya DC/DC, RF gürültü hassas besleme.",
+      "safety": "Akım sınırlı eğitim düzeneği; kartı bilinmeyen besleme değerinde çalıştırma.",
+      "check": {
+        "stem": "LDO dropout neyi belirtir?",
+        "options": [
+          "RF dalga boyu",
+          "Regülasyon için gerekli giriş-çıkış farkını",
+          "Gate yükü",
+          "Diyot tersi"
+        ],
+        "topic": "05.03",
+        "critical": false,
+        "id": "05.03-check-1"
+      },
+      "lab": "ldo",
+      "images": [],
+      "diagram": "topic-05-03",
+      "legacy": null,
+      "visual": [
+        "Vin / EN",
+        "Regülatör",
+        "Vout / FB"
+      ]
+    },
+    {
+      "id": "05.04",
+      "title": "Optokuplör ve galvanik izolasyon",
+      "minutes": 60,
+      "goal": "CTR, LED ve fototransistör testi; izolasyon sınırı.",
+      "body": "<p>Optokuplör içinde LED ve optik alıcı bulunabilir. Fototransistörlü örnek EL817/PC817 ailesidir; optotriac, hızlı lojik ve izole Gate driver optokuplörleri farklı işlevler taşır. Galvanik izolasyon iki devre arasında doğrudan elektriksel yol olmaması hedefidir; creepage/clearance ve çalışma izolasyon sınıfı tasarımın parçasıdır.</p><h3>CTR</h3><p>CTR=IC/IF×100%. Akım, VCE, sıcaklık, yaşlanma ve sınıf harfi sonucu değiştirir. LED birleşimi normal olsa da optik aktarım zayıflayabilir. SMPS sekonder TL431 hata bilgisi LED akımını değiştirir; primer kontrolör optik olarak geri besleme alır.</p><h3>Sağlamlık</h3><p>Devre dışı giriş diyot testi, çıkış kısa taraması, onaylı düşük gerilim fikstüründe kontrollü ışık/çıkış ve CTR. İzolasyon testi ayrı cihaz ve yetki gerektirir. Muadil CTR grubu, pinout, izolasyon ve hız eşleşmeli.</p>",
+      "example": "IF 5 mA, IC 3 mA → CTR %60. Bu tek başına kabul limiti değildir; ürünün sınıfı ve ölçüm koşulu kontrol edilir.",
+      "industry": "X-ray güç kaynağı feedback ve izole I/O; haberleşme röle kontrol/yardımcı güç kaynağında izolasyon.",
+      "safety": "İzolasyon bariyerini köprüleme. Primer-sekonder canlı ölçüm bu eğitim dışında.",
+      "check": {
+        "stem": "CTR formülü?",
+        "options": [
+          "V²/R",
+          "IC/IF×100",
+          "IF/IC×100",
+          "IC×IF"
+        ],
+        "topic": "05.04",
+        "critical": false,
+        "id": "05.04-check-1"
+      },
+      "lab": "ctr",
+      "images": [],
+      "diagram": "topic-05-04",
+      "legacy": null,
+      "visual": [
+        "Giriş LED",
+        "Optik bariyer",
+        "Fototransistör çıkış"
+      ]
+    },
+    {
+      "id": "05.05",
+      "title": "Gate driver, lojik, MCU ve bellek",
+      "minutes": 65,
+      "goal": "Sürücü sinyali ile işlemci, reset ve saat zincirini ayır.",
+      "body": "<p>Gate driver PWM lojik sinyalini MOSFET/IGBT Gate&#x27;ini şarj-deşarj edebilecek sürücü akımına dönüştürür; UVLO, Miller clamp, DESAT ve izolasyon bazı modellerde bulunur. Half-bridge sürücüde aynı anda iletim (shoot-through) riskine karşı uygun dead-time ve koruma sağlanır.</p><h3>Dijital IC</h3><p>74HC/74LVC gibi lojik aileler farklı besleme ve eşiklere sahiptir. MCU’da CPU, RAM, flash, timer, ADC ve çevreseller; harici EEPROM, SPI flash veya bus cihazları bulunabilir. Saat, reset, besleme ve firmware uyumu kritik. Programlama ve kalibrasyon OEM izinleriyle yapılır; belgelenmemiş pinleri deneme.</p><h3>Test</h3><p>Enerjisiz imza ve kısa taramasından sonra eğitim kartında besleme/reset/clock/lojik giriş ve çıkış kontrollü izlenir. ABI uygun dijital test modülüyle desteklenen entegre fonksiyonu araştırılabilir; ATS&#x27;nin V-I imzası tek başına fonksiyon testi değildir.</p>",
+      "example": "İdeal 5 V PWM'de 20 kHz frekans, %40 duty → periyot 50 µs, açık süre 20 µs. Gate sürücü çıkışı ile MCU çıkışı aynı şey değildir.",
+      "industry": "X-ray jeneratör kontrol mantığı; Hytera RF kontrol, PLL haberleşmesi ve firmware.",
+      "safety": "Firmware yedeği, model/sürüm yetkisi ve kayıt şart. Canlı primer veya Gate köprüsünde ölçüm yok.",
+      "check": {
+        "stem": "Gate driver ana görevi?",
+        "options": [
+          "RF anten ayarı",
+          "Bellek depolama",
+          "Gate yükünü kontrollü şarj/deşarj etmek",
+          "Kondansatör ESR"
+        ],
+        "topic": "05.05",
+        "critical": false,
+        "id": "05.05-check-1"
+      },
+      "lab": "pwm",
+      "images": [],
+      "diagram": "topic-05-05",
+      "legacy": null,
+      "visual": [
+        "PWM / MCU",
+        "Gate driver",
+        "Güç elemanı"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "NC ne demektir?",
+      "options": [
+        "Her zaman GND",
+        "Akım ucu",
+        "Reset",
+        "Üretici tarafından bağlantısız tanımlanan uç"
+      ],
+      "topic": "05.01",
+      "critical": false,
+      "id": "05.01-pre-1"
+    },
+    {
+      "stem": "Comparator ne yapar?",
+      "options": [
+        "Kristali eritir",
+        "RF güç üretir",
+        "İki giriş seviyesini karşılaştırır",
+        "Daima analog yükseltir"
+      ],
+      "topic": "05.02",
+      "critical": false,
+      "id": "05.02-pre-1"
+    },
+    {
+      "stem": "SW düğümü nedir?",
+      "options": [
+        "Her durumda sabit 5 V",
+        "Anahtarlama düğümü",
+        "ADC kodu",
+        "Kılıf"
+      ],
+      "topic": "05.03",
+      "critical": false,
+      "id": "05.03-pre-1"
+    },
+    {
+      "stem": "Optokuplör giriş LED'i normal ise?",
+      "options": [
+        "Çıkış aktarımı ayrıca ölçülür",
+        "CTR %100",
+        "Kesin sağlam",
+        "İzolasyon kesin güvenli"
+      ],
+      "topic": "05.04",
+      "critical": false,
+      "id": "05.04-pre-1"
+    },
+    {
+      "stem": "UVLO neyi ifade eder?",
+      "options": [
+        "Düşük besleme geriliminde kilitleme",
+        "Kondansatör kaçak",
+        "Diyot yolu",
+        "Frekans sayacı"
+      ],
+      "topic": "05.05",
+      "critical": false,
+      "id": "05.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "4,2 V okunan 5 V hat için ilk hipotez?",
+      "options": [
+        "Anten değiştirmek",
+        "Besleme ve yükü incelemek",
+        "Reset köprülemek",
+        "İşlemciyi kesin değiştirmek"
+      ],
+      "topic": "05.01",
+      "critical": false,
+      "id": "05.01-post-1"
+    },
+    {
+      "stem": "Mutlak maksimum gerilim neyi ifade eder?",
+      "options": [
+        "Her durumda ölçüm ayarı",
+        "Nominal çıkış",
+        "Aşılmaması gereken sınır",
+        "Önerilen sürekli çalışma noktası"
+      ],
+      "topic": "05.01",
+      "critical": false,
+      "id": "05.01-post-2"
+    },
+    {
+      "stem": "BGA şüpheli kartta rastgele ısıtma uygun mu?",
+      "options": [
+        "Her arızayı çözer",
+        "Evet",
+        "Hayır; onaylı süreç ve eğitim gerekir",
+        "ESD gerekmez"
+      ],
+      "topic": "05.01",
+      "critical": true,
+      "id": "05.01-post-3"
+    },
+    {
+      "stem": "Rf 47 kΩ, Rin 10 kΩ kazanç?",
+      "options": [
+        "+5,7",
+        "+47",
+        "−0,47",
+        "−4,7"
+      ],
+      "topic": "05.02",
+      "critical": false,
+      "id": "05.02-post-1"
+    },
+    {
+      "stem": "TIA'nın amacı?",
+      "options": [
+        "Motor hızını değiştirmek",
+        "Gerilimi frekansa zorunlu çevirmek",
+        "Akımı gerilime çevirmek",
+        "RF anteni uzatmak"
+      ],
+      "topic": "05.02",
+      "critical": false,
+      "id": "05.02-post-2"
+    },
+    {
+      "stem": "Op-amp çıkışı beklenen değerde değilse?",
+      "options": [
+        "Beslemeyi artır",
+        "Her zaman IC kısa",
+        "Besleme, common-mode, geri besleme ve yükü kontrol et",
+        "Sadece Rf değiştir"
+      ],
+      "topic": "05.02",
+      "critical": false,
+      "id": "05.02-post-3"
+    },
+    {
+      "stem": "12→5 V, 0,2 A lineer kayıp?",
+      "options": [
+        "2,4 W",
+        "0,14 W",
+        "7 W",
+        "1,4 W"
+      ],
+      "topic": "05.03",
+      "critical": false,
+      "id": "05.03-post-1"
+    },
+    {
+      "stem": "Regülatör çıkışı yoksa?",
+      "options": [
+        "EN'i rastgele köprüle",
+        "Sigorta sök",
+        "Vin, EN, yük, FB ve korumayı incele",
+        "Doğrudan IC değiştir"
+      ],
+      "topic": "05.03",
+      "critical": false,
+      "id": "05.03-post-2"
+    },
+    {
+      "stem": "FB neyi ifade eder?",
+      "options": [
+        "Geri besleme",
+        "Akım sigortası",
+        "Frekans bandı",
+        "Fan büyüklüğü"
+      ],
+      "topic": "05.03",
+      "critical": false,
+      "id": "05.03-post-3"
+    },
+    {
+      "stem": "IF=5 mA, IC=3 mA CTR?",
+      "options": [
+        "%60",
+        "%167",
+        "%15",
+        "%8"
+      ],
+      "topic": "05.04",
+      "critical": false,
+      "id": "05.04-post-1"
+    },
+    {
+      "stem": "TL431 ve optokuplör hangi SMPS bölümünde?",
+      "options": [
+        "Geri besleme",
+        "Kristal panel",
+        "Anten",
+        "Motor milinde"
+      ],
+      "topic": "05.04",
+      "critical": false,
+      "id": "05.04-post-2"
+    },
+    {
+      "stem": "İzolasyon bariyerini geçici köprülemek?",
+      "options": [
+        "Zorunlu",
+        "Yasak; onaylı güvenli inceleme yapılır",
+        "Normal test",
+        "Arızayı kalıcı çözer"
+      ],
+      "topic": "05.04",
+      "critical": true,
+      "id": "05.04-post-3"
+    },
+    {
+      "stem": "20 kHz periyot?",
+      "options": [
+        "20 ms",
+        "200 µs",
+        "2 µs",
+        "50 µs"
+      ],
+      "topic": "05.05",
+      "critical": false,
+      "id": "05.05-post-1"
+    },
+    {
+      "stem": "MCU açılmıyorsa önce ne kontrol edilir?",
+      "options": [
+        "Sigorta iptal edilir",
+        "Besleme, reset, saat ve yük",
+        "BGA zorla ısıtılır",
+        "Her zaman yazılım silinir"
+      ],
+      "topic": "05.05",
+      "critical": false,
+      "id": "05.05-post-2"
+    },
+    {
+      "stem": "ABI ATS V-I imza testi neyi tek başına doğrulamaz?",
+      "options": [
+        "İmza farklılığını",
+        "Dijital lojik fonksiyonun tümünü",
+        "Akım-gerilim ilişkisini",
+        "Karşılaştırmayı"
+      ],
+      "topic": "05.05",
+      "critical": false,
+      "id": "05.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-04"
+  ],
+  "sources": [
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "TI — LM358-N",
+      "https://www.ti.com/product/LM358-N",
+      "Op-amp özellikleri"
+    ],
+    [
+      "Vishay — Optokuplör CTR",
+      "https://www.vishay.com/docs/83706/applicationnote45.pdf",
+      "CTR, test koşulları"
+    ],
+    [
+      "TI — TL431 ve optik geri besleme",
+      "https://www.ti.com/jp/lit/an/slua167/slua167.pdf",
+      "SMPS feedback"
+    ],
+    [
+      "ABI — SYSTEM 8 ATS",
+      "https://www.abielectronics.co.uk/Products/SYSTEM%208%20ATS.php",
+      "V-I, TestFlow ve modüler yapı"
+    ]
+  ],
+  "objectives": [
+    "Paket ve pin işlevlerini veri sayfasıyla tanı",
+    "Op-amp, comparator ve regülatör görevlerini ayır",
+    "Optokuplör CTR ve geri besleme ilişkisini yorumla",
+    "Lojik ve işlemci arızalarını besleme/sinyal zinciriyle ayır"
+  ],
+  "practical": [
+    "Model ve pin-1 yönünü doğrula",
+    "İdeal op-amp kazancı ve LDO kaybını hesapla",
+    "Optokuplör giriş/çıkış ve CTR kontrolünü açıkla",
+    "Lojik, reset, saat ve besleme zincirini işaretle"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 295,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

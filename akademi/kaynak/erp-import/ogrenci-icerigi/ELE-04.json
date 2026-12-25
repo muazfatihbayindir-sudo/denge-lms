@@ -1,0 +1,554 @@
+{
+  "id": "ELE-04",
+  "number": 4,
+  "title": "Transistörler ve güç yarı iletkenleri",
+  "subtitle": "BJT, JFET, MOSFET, IGBT, SCR, TRIAC, SiC ve GaN.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "04.01",
+      "title": "BJT: NPN, PNP ve akım kazancı",
+      "minutes": 65,
+      "goal": "Baz, kolektör, emiter ve üç çalışma bölgesini yorumla.",
+      "body": "<p>BJT iki PN birleşiminin etkileşimiyle çalışan üç uçlu yarı iletkendir. NPN ve PNP türlerinde ok emiterde ters yönlüdür. TO-92, SOT-23, TO-220 ve TO-3 paketleri görülebilir; paket pin sırası standardı garanti etmez. Q/T referansları örnektir.</p><h3>Çalışma bölgeleri</h3><p>Kesim: kolektör akımı çok düşük. Aktif: yaklaşık IC=βIB, küçük sinyal yükseltme. Doyum: iki birleşim ileri kutuplamaya yaklaşır; anahtarlama için VCE(sat) ve zorlanmış kazanç dikkate alınır. hFE akıma, sıcaklığa ve örnekler arası dağılıma bağlıdır.</p><h3>Ön test</h3><p>NPN&#x27;de kırmızı B iken B-E ve B-C ileri, ters yön OL beklenebilir; PNP tersi. C-E baz açıkken belirgin kısa olmamalı. Darlington, dahili dirençli veya korumalı eleman farklı okunabilir. Peak DCA75 ile desteklenen ayrık modelde pin ve hFE taranır.</p>",
+      "example": "β=100, IB=0,2 mA iken aktif bölgede IC≈20 mA; besleme/yük ve doyum sınırı sonucu kısıtlar.",
+      "industry": "X-ray kontrol rölesi, Hytera küçük sinyal ve anahtarlama katı.",
+      "safety": "ESD ve deşarj kontrolü; pinleri fiziksel sıraya göre varsayma.",
+      "check": {
+        "stem": "NPN diyot taramasında kırmızı prob hangi uçta?",
+        "options": [
+          "Kolektör",
+          "Baz",
+          "Emiter",
+          "Soğutucu"
+        ],
+        "topic": "04.01",
+        "critical": false,
+        "id": "04.01-check-1"
+      },
+      "lab": "bjt",
+      "images": [],
+      "diagram": "topic-04-01",
+      "legacy": null,
+      "visual": [
+        "Baz B",
+        "Birleşimler",
+        "Kolektör C / Emiter E"
+      ]
+    },
+    {
+      "id": "04.02",
+      "title": "JFET ve MOSFET iç yapısı",
+      "minutes": 65,
+      "goal": "Alan etkisi, Gate kapasitesi ve gövde diyodu.",
+      "body": "<p>JFET kanal iletkenliğini ters kutuplanan birleşim üzerinden kontrol eder; çoğu depletion tipi normalde iletimdedir. MOSFET&#x27;te Gate yalıtkan üzerinden elektrik alanı oluşturarak kanalı kontrol eder. Enhancement türü sıfır Gate geriliminde normalde kapalıdır; depletion türü farklı davranır.</p><h3>G/D/S</h3><p>Gate–Source gerilimi VGS kontrol eder; Drain ve Source akım yolu, gövde diyodu güç silisyum MOSFET&#x27;lerde tipiktir. N kanallı güç MOSFET&#x27;i Gate=Source durumunda Source→Drain gövde diyodu iletebilir; P kanalda yön tersidir.</p><h3>Veri sayfası</h3><p>VDS, ID, VGS(max), VGS(th), RDS(on), Ciss/Coss/Crss, Qg ve SOA okunur. Eşik gerilimi küçük test akımındaki açılma noktasıdır; tam iletim şartı değildir. IRLZ44N veri sayfasında 55 V sınıfı ve RDS(on) farklı Gate koşullarında ayrı verilir.</p>",
+      "example": "IRLZ44N için üretici 10 V Gate şartında maks. 22 mΩ, 4,5 V şartında maks. 35 mΩ bildirir; bu değerler ölçüm ve termal koşullarından bağımsız değildir.",
+      "industry": "X-ray SMPS ve konveyör kontrolü; Hytera DC/DC, yük anahtarı, RF MOSFET farklı aileler.",
+      "safety": "Gate ESD hassastır; bilinmeyen elemanı rastgele gerilimle tetikleme.",
+      "check": {
+        "stem": "MOSFET'i kontrol eden gerilim nedir?",
+        "options": [
+          "Drain–kılıf",
+          "Gate–Source",
+          "Akım–frekans",
+          "Kolektör–baz"
+        ],
+        "topic": "04.02",
+        "critical": false,
+        "id": "04.02-check-1"
+      },
+      "lab": "mosfet",
+      "images": [],
+      "diagram": "topic-04-02",
+      "legacy": null,
+      "visual": [
+        "Gate alanı",
+        "Kanal",
+        "Drain / Source"
+      ]
+    },
+    {
+      "id": "04.03",
+      "title": "MOSFET ölçümü ve kayıplar",
+      "minutes": 65,
+      "goal": "İletim direnci, anahtarlama kaybı ve sağlamlık taraması.",
+      "body": "<p>P≈I_rms² RDS(on) iletim kaybına yaklaşımdır; PWM için anahtar akımının RMS değeri kullanılır. Gerilim ile akım geçişte aynı anda bulunduğunda anahtarlama kaybı oluşur. Sürücü akım kapasitesi ve Qg, parasitik endüktans ve sıcaklık önemlidir. RDS(on) sıcaklıkla genelde artar.</p><h3>Enerjisiz test planı</h3><p>Model ve pinleri doğrula; Gate durumu kontrollü fikstürle kapalı tutulur. G-S ve G-D kısa taraması, D-S iki polarite ve gövde diyodu kıyası yapılır. Gate üzerindeki yük anlık yanlış iletim oluşturabilir; ESD tedbirleri uygulanır. Dahili korumalı eleman istisnadır.</p><h3>İleri test</h3><p>Peak DCA75 desteklenen ayrık numunelerde tür, pin ve eşik taraması yapabilir; anma gerilimi ve akımını doğrulamaz. Keysight B1505A gibi uzman sistemler düşük kaçak, RDS(on) ve eğri ölçebilir; yüksek güçlü testler kilitlemeli altyapı gerektirir.</p>",
+      "example": "20 mΩ ve 10 A RMS: 2 W; 20 A RMS: 8 W. Dört kat iletim kaybı, aynı R varsayımı.",
+      "industry": "Güç dönüştürücüde sık tekrar eden kısa devreyi gate sürücüsü, termal temas, yük ve besleme etkileriyle değerlendir.",
+      "safety": "Yalnız ayrık düşük enerji numunesi. Canlı güç köprüsüne, HV bara veya primer devreye ölçüm bağlama.",
+      "check": {
+        "stem": "10 A ve RDS(on)=20 mΩ kaybı?",
+        "options": [
+          "2 W",
+          "200 W",
+          "0,2 W",
+          "20 W"
+        ],
+        "topic": "04.03",
+        "critical": false,
+        "id": "04.03-check-1"
+      },
+      "lab": "mosloss",
+      "images": [],
+      "diagram": "topic-04-03",
+      "legacy": null,
+      "visual": [
+        "DMM ön tarama",
+        "Parametrik ölçüm",
+        "Kök neden"
+      ]
+    },
+    {
+      "id": "04.04",
+      "title": "IGBT, güç modülü ve SOA",
+      "minutes": 65,
+      "goal": "IGBT ile MOSFET farkını, diyot ve modül yapısını yorumla.",
+      "body": "<p>IGBT MOS kontrollü Gate ve bipolar iletim yapısını birleştirir; G-C-E uçları bulunur. Güç modüllerinde çoklu IGBT, antiparalel diyot, bazen NTC veya yardımcı uç bulunabilir. Her IGBT içinde antiparalel diyot var sayılmaz. TO-247, modül terminalleri ve data sheet pinleri birlikte doğrulanır.</p><h3>Karakteristik</h3><p>VCE(sat), IC, VGE(th), Eon/Eoff, Qg, Tj ve SOA önemlidir. İletim kaybı yaklaşık VCE×IC (ortalama veya duty etkisiyle); anahtarlama kaybı yaklaşık (Eon+Eoff)f, sadece belirtilen koşullarda. MOSFET güçlü aday olduğu hızlı dönüşümlerde, IGBT belirli yüksek güç uygulamalarında avantajlı olabilir; kesin seçim kayıp ve tasarıma bağlıdır.</p><h3>Ön test</h3><p>G-E/G-C kısa, C-E anormal iletim ve varsa antiparalel diyot kontrolü. Modül içi paralel yollar ve Gate durumu sonucu etkiler. Gerçek gerilim/akım dayanımı yetkili karakterizasyonla değerlendirilir.</p>",
+      "example": "IKW40N120H3 üretici örneği: 1200 V sınıfı, 40 A @100 °C ve antiparalel diyot; belirtilen 40 A, VGE=15 V, Tj=25 °C koşulunda VCE(sat) tipik 2,05 V. Bu, test talimatı değildir.",
+      "industry": "X-ray jeneratörü ve motor inverterlerinde güç dönüşümü; Hytera düşük gerilim güç katları daha sık MOSFET içerir.",
+      "safety": "Yüksek güçlü IGBT modülleri elektrik çarpması/ark riski taşır. Sadece yetkili personel, kapalı fikstür ve OEM limitleri.",
+      "check": {
+        "stem": "IGBT'nin üç ana ucu?",
+        "options": [
+          "Gate, Collector, Emitter",
+          "Anot, Katot, Baz",
+          "Gate, Drain, Source",
+          "VCC, GND, CLK"
+        ],
+        "topic": "04.04",
+        "critical": false,
+        "id": "04.04-check-1"
+      },
+      "lab": "igbtloss",
+      "images": [],
+      "diagram": "topic-04-04",
+      "legacy": null,
+      "visual": [
+        "Gate G",
+        "IGBT kanal kontrolü",
+        "Collector C / Emitter E"
+      ]
+    },
+    {
+      "id": "04.05",
+      "title": "SCR, TRIAC ve DIAC",
+      "minutes": 50,
+      "goal": "Gate tetikleme, kilitlenme ve tutma akımı farkını öğren.",
+      "body": "<p>SCR PNPN yapıdadır, Anot, Katot ve Gate uçları vardır. Uygun tetikleme ve yük akımıyla iletimde kilitlenebilir; Gate sinyali kalktıktan sonra ana akım tutma akımının altına düşene dek iletimde kalabilir. TRIAC AC&#x27;nin iki yönünde anahtarlama yapabilir; MT1/MT2/Gate uçları. DIAC iki yönlü kırılmalı tetikleyicidir.</p><h3>Veri sayfası</h3><p>IGT tetikleme akımı, IL kilitlenme, IH tutma, VDRM/VRRM gerilim limiti ve dV/dt değerleri incelenir. Endüktif yük komütasyonu ayrı kriterdir. ST BTA16 ailesi 16 A sınıfı TRIAC örneğidir; alt kodlar değişir.</p><h3>Ölçüm</h3><p>Ana terminal kısa taraması ve Gate birleşimi taraması yapılabilir; işlevsel tetikleme için uygun düşük akımlı analizör destek listesi veya onaylı izolasyonlu fikstür gerekir. DMM&#x27;nin OL sonucu gate tetikleme performansını göstermez.</p>",
+      "example": "Örnek IH=20 mA olan SCR'de akım 5 mA'ya düşerse tipik tutma koşulu sağlanmayabilir. Gerçekte sıcaklık ve veri sayfası sınırları değerlendirilir.",
+      "industry": "X-ray AC yük kontrolü ve yardımcı sistemler; RF cihazlarında daha nadir, şarj/yardımcı beslemede görülebilir.",
+      "safety": "Şebeke üzerindeki TRIAC tetikleme deneyi bu modülde yoktur; güvenlik elemanlarını köprüleme.",
+      "check": {
+        "stem": "SCR iletimde kalma eşiğine ilişkin parametre?",
+        "options": [
+          "CTR",
+          "Ciss",
+          "Qg",
+          "IH"
+        ],
+        "topic": "04.05",
+        "critical": false,
+        "id": "04.05-check-1"
+      },
+      "lab": "scr",
+      "images": [],
+      "diagram": "topic-04-05",
+      "legacy": null,
+      "visual": [
+        "SCR / TRIAC",
+        "Gate tetikleme",
+        "Tutma akımı"
+      ]
+    },
+    {
+      "id": "04.06",
+      "title": "SiC, GaN ve arıza analizi",
+      "minutes": 55,
+      "goal": "Yeni malzemelerin ve muadil seçiminin sınırlarını kavra.",
+      "body": "<p>SiC (silisyum karbür) ve GaN (galyum nitrür) geniş bant aralıklı yarı iletken teknolojileridir. Uygun tasarımda daha düşük anahtarlama kayıpları ve yüksek güç yoğunluğu sağlayabilirler. Paket parazitleri, Gate gerilimi hassasiyeti, EMI, sürücü, kısa devre/avalanş davranışı ve termal şartlar klasik silisyumdan farklı olabilir.</p><h3>Muadil seçme</h3><p>Sadece gerilim ve akım değil, kanal tipi, pinout, RDS(on)/VCE(sat), Qg, SOA, trr/Qrr, sıcaklık, izolasyon, paket, soğutucu ve OEM onayı değerlendirilir. GaN&#x27;da klasik gövde diyodu varsayımı yanlıştır.</p><h3>Arıza ağacı</h3><p>Güç elemanı kısa ise sürücü hasarı, aşırı gerilim, shoot-through, yük kısa devresi, soğutma ve kaynak kontrolü olasılıklarını sırala. Onarım sonrası güvenlik, normal çalışma ve ısıl performans kabulü ayrı yetki ve prosedür gerektirir.</p>",
+      "example": "Örnek 8 W iletim + 4 W anahtarlama = 12 W toplam yaklaşık kayıp; bu değer ısıl yol ve Tj bütçesiyle değerlendirilir.",
+      "industry": "X-ray yüksek güç dönüşümü ve haberleşme enerji verimliliği; gerçek cihazın teknoloji seçimi OEM dokümanına bağlı.",
+      "safety": "SiC/GaN’a klasik Gate deneyi uygulama; OEM tarafından onaylanmamış muadil ve HV testi yapma.",
+      "check": {
+        "stem": "GaN için klasik MOSFET gövde diyodu varsayımı doğru mu?",
+        "options": [
+          "Kılıf aynıysa evet",
+          "Hayır",
+          "Sadece 50 Hz'de",
+          "Her zaman"
+        ],
+        "topic": "04.06",
+        "critical": false,
+        "id": "04.06-check-1"
+      },
+      "lab": "mosloss",
+      "images": [],
+      "diagram": "topic-04-06",
+      "legacy": null,
+      "visual": [
+        "Veri sayfası",
+        "Kayıp / sürücü",
+        "Muadil ve kabul"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "Aktif bölgede IC yaklaşık neye eşittir?",
+      "options": [
+        "β×IB",
+        "V²/R",
+        "R×C",
+        "f×λ"
+      ],
+      "topic": "04.01",
+      "critical": false,
+      "id": "04.01-pre-1"
+    },
+    {
+      "stem": "VGS(th) hangi anlamdadır?",
+      "options": [
+        "Maksimum drain gerilimi",
+        "Belirli düşük test akımındaki eşik",
+        "Sıfır kayıp",
+        "Her koşulda tam iletim"
+      ],
+      "topic": "04.02",
+      "critical": false,
+      "id": "04.02-pre-1"
+    },
+    {
+      "stem": "Gate üzerinde statik yük ne yapabilir?",
+      "options": [
+        "Cihazı kalibre eder",
+        "İzolasyon garantiler",
+        "Ölçümde geçici iletim",
+        "Diyot tipi değiştirir"
+      ],
+      "topic": "04.03",
+      "critical": false,
+      "id": "04.03-pre-1"
+    },
+    {
+      "stem": "VCE(sat)×IC hangi büyüklüğü verir?",
+      "options": [
+        "Frekans",
+        "Kapasite",
+        "Ohmik shunt",
+        "Yaklaşık iletim kaybı"
+      ],
+      "topic": "04.04",
+      "critical": false,
+      "id": "04.04-pre-1"
+    },
+    {
+      "stem": "TRIAC neyi kontrol edebilir?",
+      "options": [
+        "Yalnız ışığı",
+        "AC'nin iki yönünü",
+        "Sadece optik sinyali",
+        "Yalnız DC 0 V"
+      ],
+      "topic": "04.05",
+      "critical": false,
+      "id": "04.05-pre-1"
+    },
+    {
+      "stem": "Muadil seçimi sadece V ve A ile yapılır mı?",
+      "options": [
+        "Evet",
+        "Sadece stok",
+        "Hayır",
+        "Sadece renk"
+      ],
+      "topic": "04.06",
+      "critical": false,
+      "id": "04.06-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "β=80, IB=0,1 mA ise ideal IC?",
+      "options": [
+        "80 mA",
+        "0,08 mA",
+        "0,8 mA",
+        "8 mA"
+      ],
+      "topic": "04.01",
+      "critical": false,
+      "id": "04.01-post-1"
+    },
+    {
+      "stem": "hFE tek bir sabit midir?",
+      "options": [
+        "Sadece renk belirler",
+        "Sonsuzdur",
+        "Hayır, akım ve sıcaklıkla değişir",
+        "Daima 100"
+      ],
+      "topic": "04.01",
+      "critical": false,
+      "id": "04.01-post-2"
+    },
+    {
+      "stem": "B-E ve B-C normal ise?",
+      "options": [
+        "Gate oksidi ölçüldü",
+        "Kesin sağlam",
+        "SOA doğrulandı",
+        "Ön tarama normal; kazanç ve yük davranışı ayrıca değerlendirilir"
+      ],
+      "topic": "04.01",
+      "critical": false,
+      "id": "04.01-post-3"
+    },
+    {
+      "stem": "N kanallı tipik güç MOSFET'inin gövde diyodu yönü?",
+      "options": [
+        "Source'dan Drain'e",
+        "İki yön tam kısa",
+        "Gate'den Source'a",
+        "Drain'den Gate'e"
+      ],
+      "topic": "04.02",
+      "critical": false,
+      "id": "04.02-post-1"
+    },
+    {
+      "stem": "Qg neyi belirtir?",
+      "options": [
+        "Gate şarjı",
+        "Diyot anma akımı",
+        "Kılıf çapı",
+        "Kanal uzunluğu"
+      ],
+      "topic": "04.02",
+      "critical": false,
+      "id": "04.02-post-2"
+    },
+    {
+      "stem": "Aynı TO-220 gövde iki elemanı eşdeğer yapar mı?",
+      "options": [
+        "Evet",
+        "Hayır, pin ve elektriksel koşullar farklı olabilir",
+        "Sadece renk gerekli",
+        "Yalnız VDS önemlidir"
+      ],
+      "topic": "04.02",
+      "critical": false,
+      "id": "04.02-post-3"
+    },
+    {
+      "stem": "DCA75'nin sınırı nedir?",
+      "options": [
+        "Anma HV ve I testi",
+        "Desteklenen ayrık elemanlarda düşük enerjili analiz",
+        "Radyasyon kontrolü",
+        "Tüm PCB'leri enerji altında ölçer"
+      ],
+      "topic": "04.03",
+      "critical": false,
+      "id": "04.03-post-1"
+    },
+    {
+      "stem": "MOSFET DMM ön testi nerede yapılır?",
+      "options": [
+        "Enerjisi/depolanan yükü giderilmiş uygun numune",
+        "Canlı HV köprüsü",
+        "Sadece fan açıkken",
+        "Şebeke primeri açıkken"
+      ],
+      "topic": "04.03",
+      "critical": true,
+      "id": "04.03-post-2"
+    },
+    {
+      "stem": "Arızalanan MOSFET'i değiştirirken hangi kök nedenler incelenir?",
+      "options": [
+        "Sürücü, yük, termal, koruma",
+        "Sadece üretim yılı",
+        "Yalnız nominal akım",
+        "Sadece kılıf boyu"
+      ],
+      "topic": "04.03",
+      "critical": false,
+      "id": "04.03-post-3"
+    },
+    {
+      "stem": "20 A, VCE=2 V ve sürekli iletimde yaklaşık kayıp?",
+      "options": [
+        "400 W",
+        "40 W",
+        "0,1 W",
+        "10 W"
+      ],
+      "topic": "04.04",
+      "critical": false,
+      "id": "04.04-post-1"
+    },
+    {
+      "stem": "Her IGBT'nin dahili antiparalel diyodu var mıdır?",
+      "options": [
+        "Evet",
+        "Diyot asla bulunmaz",
+        "Sadece PNP'de",
+        "Hayır; veri sayfasından doğrulanır"
+      ],
+      "topic": "04.04",
+      "critical": false,
+      "id": "04.04-post-2"
+    },
+    {
+      "stem": "SOA ve HV karakterizasyonu hangi ortamda?",
+      "options": [
+        "Fan sökülmüş canlı ünite",
+        "Sıradan açık tezgâh",
+        "DMM diyot modu",
+        "Yetkilendirilmiş ve uygun güvenlikli laboratuvar"
+      ],
+      "topic": "04.04",
+      "critical": true,
+      "id": "04.04-post-3"
+    },
+    {
+      "stem": "IL ile IH aynı mıdır?",
+      "options": [
+        "İkisi de frekans",
+        "Evet",
+        "İkisi de kapasite",
+        "Hayır"
+      ],
+      "topic": "04.05",
+      "critical": false,
+      "id": "04.05-post-1"
+    },
+    {
+      "stem": "BTA16 kılıfı benzer başka TRIAC ile değiştirilirken?",
+      "options": [
+        "Her model olur",
+        "Alt kod, gerilim, tetik ve komütasyon şartlarını doğrula",
+        "Sadece gövdeye bak",
+        "Daha büyük rastgele tak"
+      ],
+      "topic": "04.05",
+      "critical": false,
+      "id": "04.05-post-2"
+    },
+    {
+      "stem": "DMM ile OL gördük. SCR tetikleme doğrulandı mı?",
+      "options": [
+        "Evet",
+        "Hayır",
+        "İzolasyon testi tamamlandı",
+        "Gate akımı ölçüldü"
+      ],
+      "topic": "04.05",
+      "critical": false,
+      "id": "04.05-post-3"
+    },
+    {
+      "stem": "8 W + 4 W toplam kayıp?",
+      "options": [
+        "4 W",
+        "2 W",
+        "32 W",
+        "12 W"
+      ],
+      "topic": "04.06",
+      "critical": false,
+      "id": "04.06-post-1"
+    },
+    {
+      "stem": "Sürücü arızası güç elemanını etkiler mi?",
+      "options": [
+        "Hayır",
+        "Evet",
+        "Yalnız LED'i etkiler",
+        "Sadece anteni etkiler"
+      ],
+      "topic": "04.06",
+      "critical": false,
+      "id": "04.06-post-2"
+    },
+    {
+      "stem": "Yüksek frekans yeni malzeme avantajı hangi koşulda anlamlıdır?",
+      "options": [
+        "Her koşulda",
+        "Rastgele muadilde",
+        "Soğutucu kaldırılırsa",
+        "Uygun sürücü, EMI ve termal tasarımda"
+      ],
+      "topic": "04.06",
+      "critical": false,
+      "id": "04.06-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-03"
+  ],
+  "sources": [
+    [
+      "Fluke — Diyot test yöntemi",
+      "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-diodes",
+      "Diyot modu ve yorum"
+    ],
+    [
+      "Peak — DCA75 kullanım kılavuzu (üretici dokümanı kopyası)",
+      "https://akizukidenshi.com/goodsaffix/dca75-user-guide-en.pdf",
+      "Desteklenen ayrık elemanların analizi"
+    ],
+    [
+      "Keysight — B1505A karakterizasyon cihazı",
+      "https://www.keysight.com/ca/en/assets/7018-02115/data-sheets/5990-3853.pdf",
+      "Profesyonel parametrik inceleme"
+    ],
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Computer History Museum — Transistör",
+      "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+      "Tarihçe"
+    ],
+    [
+      "Infineon — IRLZ44N",
+      "https://www.infineon.com/part/IRLZ44N",
+      "Örnek MOSFET"
+    ],
+    [
+      "Toshiba — Gate gerilimi",
+      "https://toshiba.semicon-storage.com/us/semiconductor/knowledge/faq/mosfet/how-much-gate-source-voltage-should-be-applied-to-drive-the-mosf.html",
+      "Vth ve tam iletim"
+    ],
+    [
+      "Infineon — IKW40N120H3",
+      "https://www.infineon.com/part/IKW40N120H3",
+      "IGBT örneği"
+    ],
+    [
+      "ST — Tristör tutma akımı",
+      "https://www.st.com/resource/en/application_note/an302-thyristors-and-triacs-holding-current--an-important-parameter-stmicroelectronics.pdf",
+      "SCR/Triac"
+    ]
+  ],
+  "objectives": [
+    "BJT ve alan etkili transistörleri ayır",
+    "Datasheet ile uç, sınır ve kayıp parametrelerini yorumla",
+    "Enerjisiz ön test ve analizör kullan",
+    "Sürücü, yük, termal ve koruma kök nedenini ayır"
+  ],
+  "practical": [
+    "Uç dizilimini veri sayfasından doğrula",
+    "DMM ile BJT ve MOSFET ön ölçümlerini kaydet",
+    "DCA75 ile desteklenen ayrık numuneyi analiz et",
+    "MOSFET ve IGBT kaybını hesapla ve termal/sürücü arızasını açıkla"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 365,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

@@ -1,0 +1,534 @@
+{
+  "id": "ELE-03",
+  "number": 3,
+  "title": "Yarı iletken teknolojisi ve diyotlar",
+  "subtitle": "PN birleşiminden RF ve optik algılamaya.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "03.01",
+      "title": "Silisyum, katkılama ve PN birleşimi",
+      "minutes": 45,
+      "goal": "Taşıyıcı, tükenim ve kutuplamayı ilişkilendir.",
+      "body": "<p>Silisyum kristalinde dört değerlik elektronu kovalent bağlar oluşturur. Saf kristalde termal veya optik enerji taşıyıcı oluşturabilir. Fosfor gibi verici atomları ile N tipi, bor gibi alıcı atomları ile P tipi malzeme elde edilir; ikisi de toplamda nötrdür. Elektron ve delik çoğunluk taşıyıcılarıdır; delik, elektron eksikliğinin pozitif taşıyıcı gibi davranışıdır.</p><h3>PN birleşimi ve alan</h3><p>Birleşim yakınında difüzyon ve rekombinasyon hareketli taşıyıcıları azaltır. Kalan iyonlar iç elektrik alanı ve tükenim bölgesi oluşturur. İleri polarma bu engeli azaltır, ters polarma genişletir. Diyot akım-gerilim eğrisi doğrusal değildir; sıcaklık ve akım Vf&#x27;yi etkiler.</p><h3>Tarihsel bağ</h3><p>1947 nokta temaslı transistör (Bardeen ve Brattain), 1959–1960 MOS yapısı (Atalla ve Kahng) katı hal elektroniğinin gelişimini hızlandırdı. Kristal yapıyı anlamak sadece fizik değil, arıza teşhisinin temelidir.</p>",
+      "example": "İleri yönde 0,62 V ve ters yönde OL okunan örnek silisyum diyot kaba taramada normal davranabilir. OL, sonsuz direnç kanıtı değildir.",
+      "industry": "X-ray dedektöründeki silisyum fotodiyot ile telsizin RF diyotları aynı yarı iletken fiziğinden farklı işlevler üretir.",
+      "safety": "ESD korumalı, enerjisiz numune kullan. Ters kırılma bölgesine rastgele gerilim uygulama.",
+      "check": {
+        "stem": "N tipinde çoğunluk taşıyıcı hangisidir?",
+        "options": [
+          "Proton",
+          "Elektron",
+          "Delik",
+          "Nötron"
+        ],
+        "topic": "03.01",
+        "critical": false,
+        "id": "03.01-check-1"
+      },
+      "lab": "pn",
+      "images": [],
+      "diagram": "topic-03-01",
+      "legacy": null,
+      "visual": [
+        "P tipi",
+        "Tükenim bölgesi",
+        "N tipi"
+      ]
+    },
+    {
+      "id": "03.02",
+      "title": "Diyot tanıma, sembol ve V-I karakteristiği",
+      "minutes": 55,
+      "goal": "Anot, katot, V/I eğrisi ve veri sayfasını oku.",
+      "body": "<p>Diyotun iki terminali anot ve katottur. Şemada katot çizgisi, çoğu eksenel diyotta gövde bandıyla eşleşir; SMD kodunu üretici tablosuyla doğrula. D/CR etiketi sık kullanılır ancak tek başına kesin tür göstermez. İleri yön Vf, ters kaçak IR, tekrarlanan tepe ters gerilim VRRM, sürekli akım IF, darbe akımı IFSM ve Tj veri sayfasından okunur.</p><h3>Karakteristik</h3><p>İleri akım küçük gerilim değişimine karşı hızla artabilir; seri direnç ve sıcaklık davranışı etkiler. Ters yönde küçük kaçak vardır; kırılma bölgesi sadece uygun Zener/TVS ve tanımlı koşullar için amaçlıdır. Sıradan doğrultucuya ters kırılma deneyi uygulanmaz.</p><h3>Tanıma</h3><p>1N4007 doğrultucu; 1N4148 küçük sinyal; SS34 Schottky örneğidir. Gövde şekli, akım, hız ve gerilim sınıfını tek başına belirlemez. Kart revizyonu, üst baskı ve BOM ile kodu doğrula.</p>",
+      "example": "0,72 V ve OL ile 0,27 V ve OL farklı diyot tiplerinde normal olabilir; aynı model/koşul kıyası esastır.",
+      "industry": "SMPS sekonder doğrultma ve telsiz ters polarite koruması benzer görünse de farklı V/I ve frekans koşulları kullanır.",
+      "safety": "Fluke 87V MAX diyot modunda yalnız izole, deşarjı doğrulanmış komponent. Prob yönünü ve COM/V girişini doğrula.",
+      "check": {
+        "stem": "Gövdedeki bant çoğu eksenel diyotta hangi ucu gösterir?",
+        "options": [
+          "Gate",
+          "Source",
+          "Anot",
+          "Katot"
+        ],
+        "topic": "03.02",
+        "critical": false,
+        "id": "03.02-check-1"
+      },
+      "lab": "diode",
+      "images": [],
+      "diagram": "topic-03-02",
+      "legacy": null,
+      "visual": [
+        "Anot A",
+        "PN / Schottky",
+        "Katot K"
+      ]
+    },
+    {
+      "id": "03.03",
+      "title": "Doğrultucu, hızlı diyot ve Schottky",
+      "minutes": 60,
+      "goal": "Yarım/tam dalga ve ters toparlanma farklarını yorumla.",
+      "body": "<p>Yarım dalga doğrultmada tek kutup, köprüde iki diyot yolu ile her yarı çevrimde aynı yönde yük akımı elde edilir. Filtre kondansatörü tepeye doğru şarj olur; yük altında deşarjla ripple oluşur. Tam dalga, 50 Hz girişte ideal olarak 100 Hz ripple bileşeni oluşturur.</p><h3>Farklı yarı iletkenler</h3><p>Schottky metal-yarı iletken birleşimidir; birçok tip düşük Vf ve düşük depolanan yük sunar, fakat ters kaçak ve gerilim sınıfları farklıdır. Hızlı ve ultra hızlı PN diyotlarda trr/Qrr anahtarlama kaybını ve gerilim darbelerini etkiler. Serbest dolaşım diyodu endüktif akıma uygun yol sağlar; farklı topolojiler farklı diyot gerektirir.</p><h3>Ölçüm</h3><p>Köprü diyotun dört birleşimini üretici pin şemasından ayrı karşılaştır. Diyot modu, arızalı kısa/açık birleşimi gösterebilir; dinamik toparlanma veya yük davranışını kanıtlamaz.</p>",
+      "example": "İzole 12 V RMS sinüsün ideal tepe değeri 16,97 V. İki diyotta 0,7 V varsayılırsa yüksüz tepe yaklaşık 15,57 V; gerçek yük/ripple ile azalır.",
+      "industry": "X-ray güç kartı doğrultma ve filtreleme, Hytera DC/DC sekonderleri hızlı/Schottky doğrultma kullanabilir.",
+      "safety": "Şebeke köprüsünde veya DC barasında gerçek ölçüm yok; eğitim hesapları yalnız izole 12 V AC kaynağı için.",
+      "check": {
+        "stem": "Tam dalga 50 Hz girişte ideal ripple frekansı?",
+        "options": [
+          "400 Hz",
+          "25 Hz",
+          "50 Hz",
+          "100 Hz"
+        ],
+        "topic": "03.03",
+        "critical": false,
+        "id": "03.03-check-1"
+      },
+      "lab": "rectifier",
+      "images": [],
+      "diagram": "topic-03-03",
+      "legacy": null,
+      "visual": [
+        "AC giriş",
+        "Köprü doğrultma",
+        "Filtre / yük"
+      ]
+    },
+    {
+      "id": "03.04",
+      "title": "Zener, TVS, LED ve koruma devreleri",
+      "minutes": 50,
+      "goal": "Gerilim referansı ile darbe korumasını ayırt et.",
+      "body": "<p>Zener kontrollü ters kırılmada referans gerilimi oluşturabilir; akımı sınırlandıran uygun devre şarttır. TVS kısa süreli darbelerde gerilimi sınırlar; VRWM, VBR, VC ve darbe gücü farklı parametrelerdir. TVS sürekli regülatör değildir. Çift yönlü TVS düşük enerjili diyot modunda iki yönde OL okuyabilir.</p><h3>LED</h3><p>İleri akım ışık üretir. R=(Vbesleme−Vf)/I ile seri direnç seçilir; Vf akım ve renge bağlıdır. Led&#x27;i doğrudan gerilim kaynağına bağlamak aşırı akım oluşturabilir. LED açık, kısa veya ışık çıkışı düşük olabilir; DMM test gerilimi bazı LED&#x27;leri yakmaya yetmeyebilir.</p><h3>Koruma arızası</h3><p>TVS kısa kaldığında besleme açılmaz; aşırı gerilimin nedenini araştır. Zenerin nominal ters gerilimi DMM ile doğrulanamaz; onaylı akım sınırlı düşük enerjili eğitim fikstüründe ölçülür.</p>",
+      "example": "5 V kaynak, Vf=2 V, 10 mA hedef: 300 Ω. Standart 330 Ω ile ideal akım yaklaşık 9,1 mA; veri sayfası ve güç kontrolü gerekir.",
+      "industry": "Hytera besleme ve veri hattı TVS; X-ray I/O kartında LED durum ve gerilim koruma.",
+      "safety": "Koruma elemanını köprüleyerek çalıştırma. Gerçek cihazın güvenlik sınıfı, tolerans ve darbe şartları korunur.",
+      "check": {
+        "stem": "TVS hangi iş için tasarlanır?",
+        "options": [
+          "Endüktans depolama",
+          "Geçici aşırı gerilim sınırlama",
+          "Akım kazancı",
+          "Temel saat üretme"
+        ],
+        "topic": "03.04",
+        "critical": false,
+        "id": "03.04-check-1"
+      },
+      "lab": "led",
+      "images": [],
+      "diagram": "topic-03-04",
+      "legacy": null,
+      "visual": [
+        "Besleme",
+        "Koruma / sınırlama",
+        "Yük"
+      ]
+    },
+    {
+      "id": "03.05",
+      "title": "Fotodiyot, PIN diyot ve varikap",
+      "minutes": 55,
+      "goal": "Işık ve RF davranışını farklı diyot ailelerine bağla.",
+      "body": "<p>Fotodiyot ışıkla taşıyıcı üretir. Fotovoltaik veya ters polarmalı çalışma devreye bağlıdır; karanlık akımı, spektral duyarlılık, bağlantı kapasitesi ve tepki süresi önemlidir. TIA (transimpedans yükselteci) fotodiyot akımını gerilime dönüştürür. Sintilatör X ışınını ışığa çevirir; fotodiyot optik sinyali alır.</p><h3>RF diyotları</h3><p>PIN yapısındaki ara bölge RF anahtarlama ve zayıflatma uygulamalarında kullanılır. Varikap ters polarma ile değişen birleşim kapasitesi sayesinde ayarlanabilir rezonans devrelerine hizmet eder. RF devresinde paket parazitleri ve empedans kritik olabilir.</p><h3>Arıza belirtileri</h3><p>Işık altında cevap az, karanlık akımı yüksek veya bağlantı kopuk olabilir. DMM ile yalnız birleşim taraması yapılabilir; fotodiyot performansı kontrollü ışık ve bilinen referansla, RF devresi ise uygun RF ölçüm altyapısıyla doğrulanır.</p>",
+      "example": "Fotodiyot 2 µA akım ve ideal 100 kΩ TIA geri beslemesi: |Vout|=0,2 V; gerçek polarite, ofset, doyum ve gürültü ayrıca değerlendirilir.",
+      "industry": "X-ray CsI(Tl)/GOS sintilatör–fotodiyot; Hytera RF anahtarı ve VCO ayar devresi (tasarıma bağlı).",
+      "safety": "X-ray kaynağını eğitim için kullanma; LED ile optik benzetim ve kapalı düşük gerilim fikstürü.",
+      "check": {
+        "stem": "Varikap hangi büyüklüğü değiştirir?",
+        "options": [
+          "Mekanik tork",
+          "Floresan rengi",
+          "Birleşim kapasitesi",
+          "DC bara gücü"
+        ],
+        "topic": "03.05",
+        "critical": false,
+        "id": "03.05-check-1"
+      },
+      "lab": "photo",
+      "images": [],
+      "diagram": "topic-03-05",
+      "legacy": null,
+      "visual": [
+        "Işık",
+        "Fotodiyot akımı",
+        "TIA / ADC"
+      ]
+    },
+    {
+      "id": "03.06",
+      "title": "Diyot ölçüm ve analog imza laboratuvarı",
+      "minutes": 65,
+      "goal": "DMM, referans kart ve ölçüm belirsizliğini birlikte kullan.",
+      "body": "<p>Fluke 87V MAX gibi DMM’de COM ve V/Ω girişleri, diyot modu ve doğru polarite kullanılır. Eğitim numunesinde kırmızı anot/siyah katot ile Vf, tersiyle OL beklenebilir. Açık/kısa, kaçak veya Vf sapması ayrı hipotezlerdir. Paralel diyot, direnç ve kondansatör kart içi sonucu etkileyebilir.</p><h3>Analog imza</h3><p>Huntron Tracker 2800 gerilim-akım imzası oluşturur: yatay V, dikey I. İleri iletimde asimetrik kıvrım beklenebilir; kısa dikey, açık yatay görünür. Kaynak direnci, frekans ve test seviyesi imzayı belirler; aynı revizyonda iki kart için şartlar aynı olmalıdır.</p><h3>Kayıt ve karar</h3><p>Kart ID, revizyon, komponent referansı, iki polarite, cihaz/kalibrasyon, ortam ve referans okumaları raporlanır. Muadil seçerken VRRM, IF, IFSM, trr, VF, termal paket ve güvenlik sınıfı doğrulanır. Görsel şişme/yanık her zaman kök neden değildir.</p>",
+      "example": "Referans D17: 0,62 V/OL, şüpheli: 0,05/0,06 V. Kısa devre hipotezini paralel yol incelemesi ve devre dışı ölçümle doğrula.",
+      "industry": "X-ray güç veya Hytera kontrol kartında D/TVS farkını ölçümden önce BOM ve servis planıyla belirle.",
+      "safety": "Canlı karta DMM diyot modu veya ASA bağlama; onaylı enerji izolasyonu ve ESD.",
+      "check": {
+        "stem": "ASA yatay ekseni genel olarak nedir?",
+        "options": [
+          "Gerilim",
+          "Zaman",
+          "Sıcaklık",
+          "Akım"
+        ],
+        "topic": "03.06",
+        "critical": false,
+        "id": "03.06-check-1"
+      },
+      "lab": "diode",
+      "images": [],
+      "diagram": "topic-03-06",
+      "legacy": null,
+      "visual": [
+        "Enerjisiz kart",
+        "DMM / ASA",
+        "Doğrulama / kayıt"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "PN birleşiminde hareketli taşıyıcıların azaldığı bölge?",
+      "options": [
+        "Soğutucu",
+        "Tükenim bölgesi",
+        "Metal kılıf",
+        "Kristal osilatörü"
+      ],
+      "topic": "03.01",
+      "critical": false,
+      "id": "03.01-pre-1"
+    },
+    {
+      "stem": "VRRM neyi anlatır?",
+      "options": [
+        "Frekansı",
+        "Kapasiteyi",
+        "Akım kazancını",
+        "Tekrarlanan tepe ters gerilim sınırını"
+      ],
+      "topic": "03.02",
+      "critical": false,
+      "id": "03.02-pre-1"
+    },
+    {
+      "stem": "Schottky'nin yapısı hangi birleşimdir?",
+      "options": [
+        "PNPN",
+        "Metal-yarı iletken",
+        "Kondansatör",
+        "İki bobin"
+      ],
+      "topic": "03.03",
+      "critical": false,
+      "id": "03.03-pre-1"
+    },
+    {
+      "stem": "LED seri direncinin görevi?",
+      "options": [
+        "ESR ölçmek",
+        "Radyo frekansı üretmek",
+        "Akımı sınırlamak",
+        "Gerilimi artırmak"
+      ],
+      "topic": "03.04",
+      "critical": false,
+      "id": "03.04-pre-1"
+    },
+    {
+      "stem": "Fotodiyot neye dönüştürür?",
+      "options": [
+        "Işığı elektriksel akıma",
+        "Sesi ısıya",
+        "AC'yi DC'ye",
+        "Akımı mekanik harekete"
+      ],
+      "topic": "03.05",
+      "critical": false,
+      "id": "03.05-pre-1"
+    },
+    {
+      "stem": "DMM ile OL/OL okuması hangi karar?",
+      "options": [
+        "Her zaman Zener",
+        "Kesin kısa",
+        "Açık veya ölçüm sınırı şüphesi",
+        "Kesin sağlam"
+      ],
+      "topic": "03.06",
+      "critical": false,
+      "id": "03.06-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "İleri polarma ne yapar?",
+      "options": [
+        "Potansiyel engelini azaltır",
+        "Engeli sürekli büyütür",
+        "Vf'yi her durumda 0 V yapar",
+        "Kristali iletkensiz yapar"
+      ],
+      "topic": "03.01",
+      "critical": false,
+      "id": "03.01-post-1"
+    },
+    {
+      "stem": "P tipi kristal toplamda nasıl davranır?",
+      "options": [
+        "Daima pozitif yüklü",
+        "Mutlak yalıtkan",
+        "Negatif pil",
+        "Elektriksel olarak nötr"
+      ],
+      "topic": "03.01",
+      "critical": false,
+      "id": "03.01-post-2"
+    },
+    {
+      "stem": "Diyot Vf neden sabit 0,7 V değildir?",
+      "options": [
+        "Akım ve sıcaklığa bağlıdır",
+        "Renkle belirlenir",
+        "Daima tam 0,7 V'tur",
+        "Yalnız boyuta bağlıdır"
+      ],
+      "topic": "03.01",
+      "critical": false,
+      "id": "03.01-post-3"
+    },
+    {
+      "stem": "1N4148 yerine 1N4007 seçimi neden riskli?",
+      "options": [
+        "İkisi de dirençtir",
+        "Anahtarlama hızları farklıdır",
+        "Akım önemsizdir",
+        "İkisi de aynı davranır"
+      ],
+      "topic": "03.02",
+      "critical": false,
+      "id": "03.02-post-1"
+    },
+    {
+      "stem": "Diyot iki yönde sıfıra yakın ölçülürse?",
+      "options": [
+        "Kesin normal",
+        "Kısa devre şüphesi; devre dışı doğrulama",
+        "Zener gerilimi ölçüldü",
+        "Yüksek kazanç"
+      ],
+      "topic": "03.02",
+      "critical": false,
+      "id": "03.02-post-2"
+    },
+    {
+      "stem": "Ters yönde OL hangi anlamda kullanılır?",
+      "options": [
+        "Akım hiç yok",
+        "Termal sağlamlık kanıtı",
+        "DMM'nin ölçüm koşulunda düşük iletim",
+        "Anma gerilimi dayanımı kesin"
+      ],
+      "topic": "03.02",
+      "critical": false,
+      "id": "03.02-post-3"
+    },
+    {
+      "stem": "12 V RMS sinüs tepe değeri?",
+      "options": [
+        "6 V",
+        "24 V",
+        "Yaklaşık 17 V",
+        "12 V"
+      ],
+      "topic": "03.03",
+      "critical": false,
+      "id": "03.03-post-1"
+    },
+    {
+      "stem": "Hızlı diyot muadili seçiminde kritik parametre?",
+      "options": [
+        "Yalnız renk",
+        "Baskı yazısı",
+        "Sadece bacak boyu",
+        "trr ve Qrr"
+      ],
+      "topic": "03.03",
+      "critical": false,
+      "id": "03.03-post-2"
+    },
+    {
+      "stem": "Şebeke köprüsü açık kartta test edilecekse?",
+      "options": [
+        "DC barayı tornavida ile kısa et",
+        "Yetkili talimatla izolasyon ve depolanmış enerji kontrolü",
+        "Prob toprak klipsini rastgele bağla",
+        "Canlı diyot moduna geç"
+      ],
+      "topic": "03.03",
+      "critical": true,
+      "id": "03.03-post-3"
+    },
+    {
+      "stem": "5 V, Vf 2 V ve 10 mA için ideal R?",
+      "options": [
+        "30 Ω",
+        "500 Ω",
+        "300 Ω",
+        "3 kΩ"
+      ],
+      "topic": "03.04",
+      "critical": false,
+      "id": "03.04-post-1"
+    },
+    {
+      "stem": "Çift yönlü TVS iki yönde OL ise?",
+      "options": [
+        "Kesin kısa",
+        "Kesin açık",
+        "Düşük gerilimli ön tarama; veri sayfasıyla doğrula",
+        "Zener 0 V"
+      ],
+      "topic": "03.04",
+      "critical": false,
+      "id": "03.04-post-2"
+    },
+    {
+      "stem": "Zener ve TVS muadilinde hangisi önemlidir?",
+      "options": [
+        "Sadece paket",
+        "Gerilim, kaçak, darbe ve güç şartları",
+        "Sadece marka",
+        "Yalnız boyut"
+      ],
+      "topic": "03.04",
+      "critical": false,
+      "id": "03.04-post-3"
+    },
+    {
+      "stem": "2 µA × 100 kΩ kaç V büyüklüktür?",
+      "options": [
+        "2 V",
+        "20 V",
+        "0,2 V",
+        "0,02 V"
+      ],
+      "topic": "03.05",
+      "critical": false,
+      "id": "03.05-post-1"
+    },
+    {
+      "stem": "PIN diyot RF'de hangi işte kullanılabilir?",
+      "options": [
+        "Anahtarlama/zayıflatma",
+        "Motor yataklama",
+        "Şebeke sigortası",
+        "Kristal ışıklama"
+      ],
+      "topic": "03.05",
+      "critical": false,
+      "id": "03.05-post-2"
+    },
+    {
+      "stem": "Fotodiyot birleşimi normal ama optik çıkışı zayıfsa?",
+      "options": [
+        "Anten değiştir",
+        "Radyasyon güvenliğini devre dışı bırak",
+        "Kesin sağlam de",
+        "Kontrollü ışık referansı ile optik cevabı incele"
+      ],
+      "topic": "03.05",
+      "critical": false,
+      "id": "03.05-post-3"
+    },
+    {
+      "stem": "Referans imza karşılaştırmasında hangi koşul?",
+      "options": [
+        "Her kartta başka frekans",
+        "Canlı devre",
+        "Aynı nokta, revizyon ve ayarlar",
+        "Farklı model"
+      ],
+      "topic": "03.06",
+      "critical": false,
+      "id": "03.06-post-1"
+    },
+    {
+      "stem": "ASA öncesinde hangi işlem şarttır?",
+      "options": [
+        "Anten çıkışına bağlamak",
+        "Önce şebekeyi açmak",
+        "Enerji ve depolanmış enerji güvenli durumunun doğrulanması",
+        "Korumayı köprülemek"
+      ],
+      "topic": "03.06",
+      "critical": true,
+      "id": "03.06-post-2"
+    },
+    {
+      "stem": "DMM diyot testinin sınırı nedir?",
+      "options": [
+        "Termal testi yapar",
+        "RF gücünü ölçer",
+        "Tüm performansı ölçer",
+        "Dinamik ve anma gerilimi performansını tek başına kanıtlamaz"
+      ],
+      "topic": "03.06",
+      "critical": false,
+      "id": "03.06-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-02"
+  ],
+  "sources": [
+    [
+      "Fluke — Diyot test yöntemi",
+      "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-diodes",
+      "Diyot modu ve yorum"
+    ],
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Toshiba — PN birleşimi",
+      "https://toshiba.semicon-storage.com/ap-en/semiconductor/knowledge/e-learning/basics-of-schottky-barrier-diodes/chap1/chap1-4.html",
+      "PN ve tükenim"
+    ],
+    [
+      "Hamamatsu — X-ray fotodiyot dizileri",
+      "https://www.hamamatsu.com/us/en/product/optical-sensors/x-ray-sensor/x-ray-si-photodiode-array.html",
+      "Optik algılama"
+    ],
+    [
+      "Huntron — Tracker 2800",
+      "https://huntron.com/products/2800.htm",
+      "Analog imza ve karşılaştırma"
+    ]
+  ],
+  "objectives": [
+    "PN yapıyı ve kutuplamayı açıkla",
+    "Diyot ailesini fiziksel kod ve veri sayfasıyla tanı",
+    "DMM ve imza testini yorumla",
+    "Doğrultma, koruma ve algılamayı ayır"
+  ],
+  "practical": [
+    "Diyot tipini ve katodu veri sayfasıyla belirle",
+    "İleri/ters yön ölçümünü kaydet ve devre etkisini ayır",
+    "LED akım hesabını çöz",
+    "Referans imzayı karşılaştır; ters dayanım testinin yetki sınırını açıkla"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 330,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}

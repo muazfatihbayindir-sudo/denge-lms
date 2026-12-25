@@ -1,0 +1,486 @@
+{
+  "id": "ELE-09",
+  "number": 9,
+  "title": "Elektronik ölçüm cihazları ve kullanımları",
+  "subtitle": "DMM, scope, LCR/ESR, güç kaynağı, yük, sinyal jeneratörü ve termal inceleme.",
+  "audience": "Güvenlik ve haberleşme teknik servis",
+  "lessons": [
+    {
+      "id": "09.01",
+      "title": "DMM ve pens ampermetre",
+      "minutes": 60,
+      "goal": "Gerilim paralel, akım seri, direnç/diyot enerjisiz.",
+      "body": "<p>Fluke 87V MAX gibi DMM DC/AC gerilim, direnç, diyot, kapasite, frekans ve uygun girişte akım ölçebilir. Gerilim iki nokta arasında paralel ölçülür. Akım ölçümü seri bağlantı, uygun sigortalı akım girişi ve aralık ister; yanlış A girişiyle gerilim kaynağına paralel bağlanmak kısa devre ve yaralanma oluşturabilir.</p><h3>Ölçüm sınıfı</h3><p>CAT derecesi, prob/aksesuar sınıfı ve beklenen transient birlikte kontrol edilir. True RMS ölçümün bant genişliği, crest factor, AC/DC coupling koşullarını veri sayfasından oku. Pens ampermetre AC/DC özelliği modele bağlı; bir iletkenin etrafında uygun yön, sıfırlama ve konum gerekir; gidiş-dönüş birlikte ölçülürse alanlar iptal olabilir.</p><h3>Kullanım</h3><p>Eğitim kaynağı kapalıyken bağlantı kontrolü. Gerilim COM ve V/Ω, direnç/diyot enerjisiz, akım yalnız onaylı seri devre. Sonuç birim, mod, aralık ve cihaz bilgisiyle kaydedilir.</p>",
+      "example": "12 V/1 kΩ ideal devrede 12 mA; voltmetre paralel, ampermetre seri. Akım modu gerilim kaynağına paralel bağlanmaz.",
+      "industry": "X-ray kontrol beslemesi ve Hytera batarya rayı; yüksek enerjide ayrı prosedür.",
+      "safety": "Akım girişindeki probu gerilim ölçmeden önce çıkar ve doğru V/Ω girişini doğrula. CAT ve cihaz limitleri şart.",
+      "check": {
+        "stem": "DMM ile gerilim nasıl ölçülür?",
+        "options": [
+          "Seri",
+          "Enerjili direnç modunda",
+          "A girişinden köprü",
+          "İki nokta arasına paralel"
+        ],
+        "topic": "09.01",
+        "critical": false,
+        "id": "09.01-check-1"
+      },
+      "lab": "ohm",
+      "images": [
+        {
+          "src": "assets/device-fluke.webp",
+          "caption": "Fluke 87V MAX · üretici ürün görseli"
+        }
+      ],
+      "diagram": "topic-09-01",
+      "legacy": null,
+      "visual": [
+        "COM / V-Ω",
+        "DMM modu",
+        "Güvenli ölçüm"
+      ]
+    },
+    {
+      "id": "09.02",
+      "title": "Osiloskop, prob ve sinyal jeneratörü",
+      "minutes": 65,
+      "goal": "Zaman tabanı, trigger, coupling, prob oranı, bant genişliği.",
+      "body": "<p>Tektronix TBS1102C 100 MHz, iki kanallı sayısal osiloskop örneğidir. Prob oranı ile kanal ayarı eşleşmeli; prob kompanzasyonu cihaz kılavuzunda belirtilen kalibrasyon çıkışıyla kontrol edilir. V/div, s/div, trigger seviyesi/kenarı, AC/DC coupling, bant genişliği, sample rate ve memory depth farklı ayarlardır.</p><h3>Güvenli bağlantı</h3><p>Masaüstü scope referans klipsi koruma toprağına bağlı olabilir. Yüzer veya şebeke düğümüne rastgele bağlanmaz ve koruma toprağı kesilmez. Bu ders yalnız onaylı izole düşük enerji, uygun referanslı eğitim düzeneğidir. Uygun diferansiyel/izole prob bile kendi gerilim, kategori ve ortak mod sınırına tabidir.</p><h3>Jeneratör</h3><p>Sinyal jeneratöründe dalga türü, frekans, genlik, offset, çıkış empedansı ve 50 Ω/High-Z ayarı seçilir. Açık yükte genlik cihaz ayarına göre farklı olabilir. Kılavuz ve giriş limitine uygun eğitim devresine bağlanır.</p>",
+      "example": "1 kHz sinyalin periyodu 1 ms; 200 µs/div ile 5 bölme. Vpp ölçümünde prob oranı doğru olmalı.",
+      "industry": "X-ray düşük gerilim I/O ve Hytera baseband/clock eğitimleri; RF vericisi doğrudan scope girişine verilmez.",
+      "safety": "Ground klipsi yalnız doğrulanmış referansa. Koruma toprağı asla iptal edilmez.",
+      "check": {
+        "stem": "Scope V/div neyi ayarlar?",
+        "options": [
+          "Akımı seri bağlar",
+          "Frekans bandı lisansını",
+          "Dikey gerilim ölçeğini",
+          "Diyot eşik gerilimini"
+        ],
+        "topic": "09.02",
+        "critical": false,
+        "id": "09.02-check-1"
+      },
+      "lab": "signal",
+      "images": [
+        {
+          "src": "assets/device-tek.webp",
+          "caption": "Tektronix TBS1102C · üretici ürün görseli"
+        }
+      ],
+      "diagram": "topic-09-02",
+      "legacy": null,
+      "visual": [
+        "Jeneratör",
+        "İzole eğitim devresi",
+        "Scope / trigger"
+      ]
+    },
+    {
+      "id": "09.03",
+      "title": "LCR, ESR ve uzman kaçak testi",
+      "minutes": 65,
+      "goal": "Kapasite, ESR, empedans, frekans ve kompanzasyonu seç.",
+      "body": "<p>Peak Atlas ESR Gold ESR70G nominal 50 kHz&#x27;de ESR ölçümü yapar. HIOKI IM3533/IM3533-01 LCR cihazında frekans, Cs/Cp, Rs, D, |Z| ve test seviyesi seçilebilir. Komponentin datasheet koşulu, sıcaklık ve fikstür kompanzasyonu (open/short) sonuç için kritiktir. Paralel kart yolları özellikle ESR&#x27;yi olduğundan düşük gösterebilir.</p><h3>Cihaz kullanımı</h3><p>Numune enerjisiz, deşarj doğrulanmış ve gerekirse ayrık olmalı. ESR70G&#x27;de boş klips kompanzasyonu; on-test ve Cap/ESR kaydı. LCR&#x27;de uygun fikstür, ürün şartına göre frekans/model/level, open-short ve ölçüm. 50 kHz ile 100 kHz sonuçlar doğrudan aynı değildir.</p><h3>Kaçak ve izolasyon</h3><p>HIOKI SM7110 yüksek direnç/düşük akım incelemesinde uzman cihaz örneğidir. Test gerilimi, süre, polarite ve limit üreticiye bağlı; korumalı fikstür, interlock ve kontrollü deşarj ayrı yetki gerektirir. Sıradan megohmmetre bilinmeyen PCB&#x27;ye uygulanmaz.</p>",
+      "example": "1 A ripple ve 0,1 Ω ESR → 0,1 W; 2 A → 0,4 W. ESR ve C aynı büyüklük değildir.",
+      "industry": "X-ray yardımcı güç ve Hytera DC/DC filtre kondansatörleri.",
+      "safety": "Kondansatör güvenli deşarjı doğrulanmalı. Otomatik deşarj cihaz koruması, iş güvenliği prosedürü değildir.",
+      "check": {
+        "stem": "ESR hangi parametredir?",
+        "options": [
+          "Sargı turu",
+          "Kapasite",
+          "Nominal voltaj",
+          "Eşdeğer seri direnç"
+        ],
+        "topic": "09.03",
+        "critical": false,
+        "id": "09.03-check-1"
+      },
+      "lab": "esr",
+      "images": [
+        {
+          "src": "assets/device-peak.webp",
+          "caption": "Peak ESR70G · üretici kılavuzundan örnek ekran; temsili okuma"
+        }
+      ],
+      "diagram": "topic-09-03",
+      "legacy": null,
+      "visual": [
+        "Ayrık numune",
+        "LCR / ESR",
+        "Veri sayfası kıyası"
+      ]
+    },
+    {
+      "id": "09.04",
+      "title": "DC güç kaynağı, elektronik yük ve termal kamera",
+      "minutes": 60,
+      "goal": "CC/CV, güç bütçesi, ısıl karşılaştırma ve sınırları.",
+      "body": "<p>Laboratuvar DC kaynağında CV gerilim regülasyonu, CC akım sınırıdır. Eğitim kartının üretici onaylı gerilim/polarite ve maksimum akımı doğrulanır; çıkış kapalıyken bağlantı, ayar ve kablo kontrolü yapılır. CC&#x27;de gerilim düşmesi yük/fault belirtisi olabilir. Güç kaynağının akım sınırı tüm tehlikeleri ortadan kaldırmaz.</p><h3>Elektronik yük</h3><p>CC, CV, CR ve CP modları modele göre bulunur. P=VI ile güç ve kablo/terminal/soğutma limitleri kontrol edilir. Yük basamakları davranışı ancak onaylı düşük enerjili düzende incelenir. Gerçek regülatör kabul limiti OEM&#x27;e bağlıdır.</p><h3>Termal görüntü</h3><p>Emissivity, yansıma, mesafe, odak ve çevre sıcaklığı okumayı etkiler. Parlak metal yüzey sıcaklığı yanıltabilir. Referansla aynı yük/süre şartında ısınma karşılaştırılır. Termal kamera arızanın yerini gösterebilir fakat kök nedeni tek başına kanıtlamaz.</p>",
+      "example": "5 V, 0,5 A elektronik yük → 2,5 W. Kaynak girişi 4 W ise örnek verim %62,5.",
+      "industry": "X-ray düşük voltaj yardımcı rayları ve Hytera şarj/DC-DC eğitimi.",
+      "safety": "İzinli düşük enerjili devre; aşırı akım veya ısıda durdur. Batarya, şebeke ve HV ayrı risk prosedürü.",
+      "check": {
+        "stem": "CV modu neyi düzenler?",
+        "options": [
+          "ESR",
+          "Frekansı",
+          "Gerilimi",
+          "Akımı sabitler zorunlu"
+        ],
+        "topic": "09.04",
+        "critical": false,
+        "id": "09.04-check-1"
+      },
+      "lab": "load",
+      "images": [],
+      "diagram": "topic-09-04",
+      "legacy": null,
+      "visual": [
+        "Akım sınırlı kaynak",
+        "Eğitim kartı / yük",
+        "Güç / sıcaklık"
+      ]
+    },
+    {
+      "id": "09.05",
+      "title": "Belirsizlik, frekans sayıcı ve kalibrasyon",
+      "minutes": 55,
+      "goal": "Doğruluk, çözünürlük ve tekrar edilebilirliği ayır.",
+      "body": "<p>Doğruluk kabul sınırındaki sapmayı, çözünürlük en küçük gösterim adımını, tekrar edilebilirlik aynı koşulda sonuç dağılımını anlatır. DMM örnek şartı ±(%okuma + digits); gerçek cihazın aralığı, sıcaklığı ve kalibrasyon şartı önemlidir. Ölçüm belirsizliği parçanın toleransıyla aynı şey değildir.</p><h3>Frekans sayıcı</h3><p>Sıklık sayacı zaman penceresinde darbeleri sayar veya periyot ölçer. Giriş hassasiyeti, genlik, coupling, eşik ve referans osilatörü yanlış tetiklemeyi etkiler. RF sayacı giriş gücü/empedansı ve cihaz limitleri doğrulanmalıdır.</p><h3>Kalite</h3><p>Cihaz seri numarası, kalibrasyon geçerliliği, aralık, ölçüm çevresi, fixture ve sonuç kaydedilir. Sınırda ölçümde doğrulama veya belirsizlik karar kuralı gerekir. DMM beep eşiği direnç limitinin mutlak kanıtı değildir.</p>",
+      "example": "Örnek 10,00 V okuma, ±(%0,5 + 2 digit), 0,01 V adım: yaklaşık ±0,07 V; ayrı belirsizlik kaynakları dahil değil.",
+      "industry": "İki atölye ortak cihaz envanteri, izlenebilir ölçüm ve kalite kontrol.",
+      "safety": "Kalibrasyonu geçersiz/hasarlı ekipmanı serbest bırakma; uygun ölçüm sınıfı ve izin.",
+      "check": {
+        "stem": "Çözünürlük neyi gösterir?",
+        "options": [
+          "Kesin doğruluk garantisi",
+          "Enerji miktarı",
+          "En küçük gösterim adımı",
+          "Güç faktörü"
+        ],
+        "topic": "09.05",
+        "critical": false,
+        "id": "09.05-check-1"
+      },
+      "lab": "uncertainty",
+      "images": [],
+      "diagram": "topic-09-05",
+      "legacy": null,
+      "visual": [
+        "Ölçüm değeri",
+        "Doğruluk / aralık",
+        "Kabul kararı"
+      ]
+    }
+  ],
+  "pre": [
+    {
+      "stem": "Akım modu nasıl bağlanır?",
+      "options": [
+        "Her zaman GND'ye",
+        "Onaylı devrede seri",
+        "Gerilim kaynağına paralel",
+        "Her iki uç kısa"
+      ],
+      "topic": "09.01",
+      "critical": false,
+      "id": "09.01-pre-1"
+    },
+    {
+      "stem": "1 kHz periyot?",
+      "options": [
+        "10 ms",
+        "1 s",
+        "1 ms",
+        "1 µs"
+      ],
+      "topic": "09.02",
+      "critical": false,
+      "id": "09.02-pre-1"
+    },
+    {
+      "stem": "50 kHz ve 100 kHz ESR doğrudan aynı mı?",
+      "options": [
+        "Ölçülmez",
+        "Hayır; frekansa bağlı",
+        "Sadece C aynıysa mutlaka",
+        "Evet"
+      ],
+      "topic": "09.03",
+      "critical": false,
+      "id": "09.03-pre-1"
+    },
+    {
+      "stem": "CC modu neyi sınırlar?",
+      "options": [
+        "Akımı",
+        "Lojik fazı",
+        "Kapasiteyi",
+        "Dalga boyunu"
+      ],
+      "topic": "09.04",
+      "critical": false,
+      "id": "09.04-pre-1"
+    },
+    {
+      "stem": "Kalibrasyon kaydında ne bulunur?",
+      "options": [
+        "Cihaz kimliği ve geçerlilik",
+        "Anten boyu",
+        "PCB rengi",
+        "Personel maaşı"
+      ],
+      "topic": "09.05",
+      "critical": false,
+      "id": "09.05-pre-1"
+    }
+  ],
+  "post": [
+    {
+      "stem": "12 V/1 kΩ akım?",
+      "options": [
+        "12 A",
+        "0,012 mA",
+        "12 mA",
+        "1 A"
+      ],
+      "topic": "09.01",
+      "critical": false,
+      "id": "09.01-post-1"
+    },
+    {
+      "stem": "Pens akım ölçümünde gidiş ve dönüş birlikteyse?",
+      "options": [
+        "Frekans sabit",
+        "İki kat ölçer zorunlu",
+        "Alanlar iptal olabilir",
+        "Daima 230 V"
+      ],
+      "topic": "09.01",
+      "critical": false,
+      "id": "09.01-post-2"
+    },
+    {
+      "stem": "DMM A girişi ile gerilim kaynağına paralel bağlantı?",
+      "options": [
+        "Standart yöntem",
+        "Kesinlikle yapılmaz",
+        "Kapasite ölçümü",
+        "Diyot ölçümü"
+      ],
+      "topic": "09.01",
+      "critical": true,
+      "id": "09.01-post-3"
+    },
+    {
+      "stem": "Prob 10×, kanal 1× ise ne olabilir?",
+      "options": [
+        "CAT artar",
+        "Daima doğru",
+        "Yanlış gerilim okuması",
+        "Sadece frekans değişir"
+      ],
+      "topic": "09.02",
+      "critical": false,
+      "id": "09.02-post-1"
+    },
+    {
+      "stem": "Sinyal jeneratörü 50 Ω/High-Z ayarı neden önemlidir?",
+      "options": [
+        "RF lisansı",
+        "Sadece ekran rengi",
+        "GND iptali",
+        "Yükteki gerçek genlik etkilenebilir"
+      ],
+      "topic": "09.02",
+      "critical": false,
+      "id": "09.02-post-2"
+    },
+    {
+      "stem": "Masaüstü osiloskop koruma toprağı kesilir mi?",
+      "options": [
+        "Evet",
+        "Sadece eğitimde",
+        "Hayır",
+        "Daha iyi ölçüm için"
+      ],
+      "topic": "09.02",
+      "critical": true,
+      "id": "09.02-post-3"
+    },
+    {
+      "stem": "2 A ve ESR 0,1 Ω kayıp?",
+      "options": [
+        "0,4 W",
+        "2 W",
+        "4 W",
+        "0,2 W"
+      ],
+      "topic": "09.03",
+      "critical": false,
+      "id": "09.03-post-1"
+    },
+    {
+      "stem": "Open/short kompanzasyonu nerede yapılır?",
+      "options": [
+        "Kılavuza göre boş fikstürde",
+        "Antenle",
+        "Yüklü kondansatörü kısa ederek",
+        "Canlı kartta"
+      ],
+      "topic": "09.03",
+      "critical": false,
+      "id": "09.03-post-2"
+    },
+    {
+      "stem": "Megohmmetre rastgele PCB'ye bağlanır mı?",
+      "options": [
+        "Hayır",
+        "C yüksekse olur",
+        "Her 5 V kartta",
+        "Evet"
+      ],
+      "topic": "09.03",
+      "critical": true,
+      "id": "09.03-post-3"
+    },
+    {
+      "stem": "5 V×0,5 A yük gücü?",
+      "options": [
+        "10 W",
+        "2,5 W",
+        "25 W",
+        "0,5 W"
+      ],
+      "topic": "09.04",
+      "critical": false,
+      "id": "09.04-post-1"
+    },
+    {
+      "stem": "Termal kamerada emissivity niçin önemli?",
+      "options": [
+        "Yüzeye göre sıcaklık okumasını etkiler",
+        "Sadece batarya",
+        "RF lisansı",
+        "Bant genişliği"
+      ],
+      "topic": "09.04",
+      "critical": false,
+      "id": "09.04-post-2"
+    },
+    {
+      "stem": "Akım sınırı güvenliği tek başına sağlar mı?",
+      "options": [
+        "Her bataryada",
+        "Evet",
+        "HV'de de yeterli",
+        "Hayır, enerji ve bağlantı riskleri ayrıca değerlendirilir"
+      ],
+      "topic": "09.04",
+      "critical": true,
+      "id": "09.04-post-3"
+    },
+    {
+      "stem": "10 V %0,5 + 2×0,01 V sınır?",
+      "options": [
+        "±0,02 V",
+        "±2 V",
+        "±0,07 V",
+        "±0,5 V"
+      ],
+      "topic": "09.05",
+      "critical": false,
+      "id": "09.05-post-1"
+    },
+    {
+      "stem": "Frekans sayıcı giriş koşulu önemi?",
+      "options": [
+        "Hiç önemli değil",
+        "Sadece renk",
+        "Yanlış tetikleme ve hasarı önler",
+        "Diyot Vf verir"
+      ],
+      "topic": "09.05",
+      "critical": false,
+      "id": "09.05-post-2"
+    },
+    {
+      "stem": "Hasarlı prob veya süresi geçmiş kalibrasyon varsa?",
+      "options": [
+        "İşaretleme sil",
+        "Görmezden gel",
+        "Kullanım dışı bırak ve doğrulat",
+        "Range artır"
+      ],
+      "topic": "09.05",
+      "critical": true,
+      "id": "09.05-post-3"
+    }
+  ],
+  "passScore": 80,
+  "prerequisites": [
+    "ELE-08"
+  ],
+  "sources": [
+    [
+      "Fluke — Diyot test yöntemi",
+      "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-diodes",
+      "Diyot modu ve yorum"
+    ],
+    [
+      "OSHA 1910.333 — Elektriksel enerji izolasyonu (uluslararası referans)",
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "Yerel İSG talimatı ve mevzuatın yerine geçmez"
+    ],
+    [
+      "Tektronix — Prob ve topraklama ilkeleri",
+      "https://www.tek.com/en/documents/whitepaper/abcs-of-probes-primer",
+      "Osiloskop ve prob güvenliği"
+    ],
+    [
+      "Fluke 87V MAX — Ürün ve kılavuz",
+      "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v-max",
+      "DMM"
+    ],
+    [
+      "Peak ESR70G — Kullanım kılavuzu",
+      "https://www.peakatlas.co.uk/downloads/esr70-user-guide-en.pdf",
+      "ESR"
+    ],
+    [
+      "HIOKI IM3533 — LCR metre",
+      "https://www.hioki.com/us-en/products/lcr-meters/10-mhz/id_6065",
+      "C, R, L ve ölçüm frekansı"
+    ],
+    [
+      "Tektronix TBS1102C — Ürün",
+      "https://www.tek.com/en/products/oscilloscopes/tbs1000-2-channel-digital-storage-oscilloscope/tbs1102c-oscilloscope-100mhz-2channels",
+      "Osiloskop"
+    ],
+    [
+      "HIOKI SM7110 — Kılavuz",
+      "https://www.hioki.com/download/30559",
+      "Uzman yüksek direnç ölçümü"
+    ]
+  ],
+  "objectives": [
+    "Ölçüm cihazı ve modlarını doğru seç",
+    "Belirsizlik, bağlantı ve referans etkisini yorumla",
+    "Düşük gerilim ölçümlerini karşılaştırılabilir kaydet",
+    "Enerjili/HV/RF ölçüm yetki sınırlarını bil"
+  ],
+  "practical": [
+    "DMM gerilim/direnç/diyot ve akım bağlantısı açıklaması",
+    "Scope örnek sinyalde Vpp ve frekans ölçümü",
+    "LCR/ESR ayarlarını kaydet",
+    "CC/CV, elektronik yük ve termal kontrol planı",
+    "Cihaz seri ve kalibrasyon bilgisini raporla"
+  ],
+  "revision": "1.0.0-pilot",
+  "durationMinutes": 305,
+  "minActiveSecondsPerLesson": 45,
+  "requiresPracticalApproval": true
+}
