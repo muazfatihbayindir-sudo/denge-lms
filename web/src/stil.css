@@ -89,6 +89,7 @@ small.soluk, .kucuk-yazi { font-size: 0.85rem; }
 .etiket { display: inline-block; white-space: nowrap; padding: 2px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; background: #e9edf1; color: var(--soluk); }
 .etiket.iyi { background: var(--iyi-acik); color: var(--iyi); }
 .etiket.uyari { background: var(--uyari-acik); color: var(--uyari); }
+.etiket.kotu { background: var(--uyari-acik); color: var(--uyari); }
 .bilgi { background: var(--ana-acik); border-color: #c9d6f0; margin-bottom: 12px; }
 
 .halka { flex: none; }

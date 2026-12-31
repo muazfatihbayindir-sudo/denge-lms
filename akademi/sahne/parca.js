@@ -3,10 +3,11 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 export { T };
 export const R = { mavi: 0x4f8dff, turkuaz: 0x3fd0c9, sari: 0xffc24a, kirmizi: 0xff6b57, yesil: 0x54d98c, mor: 0xb48cff, gri: 0x8b97ab, bakir: 0xd9874a, celik: 0xb9c2d0, siyah: 0x1c212b, beyaz: 0xf2f5fa, pcb: 0x11663f, turuncu: 0xff944d };
-const matOn = new Map();
+const matOn = new Map(); let _t; // ince yüzey taneciği: plastik ve metal düz boya gibi durmasın
+const tane = () => { if (_t) return _t; const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), d = x.createImageData(n, n); let s = 5; for (let i = 0; i < n * n; i++) { s = (s * 16807) % 2147483647; const g = 118 + (s % 40); d.data.set([g, g, g, 255], i * 4); } x.putImageData(d, 0, 0); _t = new T.CanvasTexture(c); _t.wrapS = _t.wrapT = T.RepeatWrapping; _t.repeat.set(3, 3); return _t; };
 export function mat(c, o = {}) {
   const k = c + JSON.stringify(o); if (matOn.has(k)) return matOn.get(k);
-  const m = new T.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.1, ...o }); matOn.set(k, m); return m;
+  const m = new T.MeshPhysicalMaterial({ color: c, roughness: 0.5, metalness: 0.02, bumpMap: tane(), bumpScale: 0.6, clearcoat: o.metalness > 0.6 ? 0 : 0.18, clearcoatRoughness: 0.5, ...o }); matOn.set(k, m); return m;
 }
 export const metal = (c = R.celik) => mat(c, { metalness: 0.85, roughness: 0.28 });
 export const parlak = (c, g = 1.4) => new T.MeshStandardMaterial({ color: new T.Color(c).multiplyScalar(0.45), emissive: c, emissiveIntensity: Math.min(1, 0.45 + g * 0.3) });
@@ -69,8 +70,16 @@ export function to220(c = 0x181c24) {
 const donukX = (o) => { o.rotation.x = Math.PI / 2; return o; };
 export function diyot(u = 1.2, c = 0x181c24, b = 0xd5dbe8) { const g = grup(); const s = sil(0.24, u * 0.6, mat(c)); s.rotation.z = Math.PI / 2; const h = sil(0.247, 0.1, mat(b)); h.rotation.z = Math.PI / 2; h.position.x = u * 0.2; g.add(s, h, donuk(sil(0.035, 0.9, metal()), u * 0.3 + 0.4), donuk(sil(0.035, 0.9, metal()), -u * 0.3 - 0.4)); return g; }
 export function led(c = R.kirmizi) { const m = new T.MeshPhysicalMaterial({ color: c, transparent: true, opacity: 0.75, emissive: c, emissiveIntensity: 0.1 }); const g = grup(sil(0.3, 0.5, m), yer(top(0.3, m), 0, 0.25), yer(sil(0.36, 0.08, m), 0, -0.25), yer(sil(0.03, 0.9, metal()), -0.12, -0.7), yer(sil(0.03, 0.7, metal()), 0.12, -0.6)); g.isik = m; return g; }
+// Kart yüzeyi: lehim maskesi altında ince yollar, geçiş delikleri, serigrafi
+function yuzey(w, d) {
+  const K = 170, W = Math.round(w * K), H = Math.round(d * K), p = pilot(W, H), x = p.x; let q = 11; const r = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; x.fillStyle = '#0f5a38'; x.fillRect(0, 0, W, H); x.lineCap = 'round';
+  for (let i = 0; i < 46; i++) { let a = Math.round(r() * W / 12) * 12, b = Math.round(r() * H / 12) * 12; x.strokeStyle = r() > 0.3 ? '#1a7a4c' : '#0b4a2d'; x.lineWidth = r() > 0.8 ? 7 : 2.5; const n = 1 + Math.floor(r() * 4); for (let j = 0; j < n; j++) { x.beginPath(); x.moveTo(a, b + j * 8); const u = 40 + r() * 150, k = (r() > 0.5 ? 1 : -1) * (15 + r() * 40); x.lineTo(a + u, b + j * 8); x.lineTo(a + u + Math.abs(k), b + j * 8 + k); x.lineTo(a + u + Math.abs(k) + 60, b + j * 8 + k); x.stroke(); } }
+  for (let i = 0; i < 90; i++) { const a = r() * W, b = r() * H; x.fillStyle = '#c9a553'; x.beginPath(); x.arc(a, b, 3.6, 0, 7); x.fill(); x.fillStyle = '#12251b'; x.beginPath(); x.arc(a, b, 1.7, 0, 7); x.fill(); }
+  x.strokeStyle = x.fillStyle = 'rgba(238,242,236,.82)'; x.lineWidth = 2; x.font = '600 13px Menlo,monospace'; for (let i = 0; i < 26; i++) { const a = 30 + r() * (W - 90), b = 26 + r() * (H - 50); x.strokeRect(a, b, 26, 13); x.fillText('RCUDQL'[Math.floor(r() * 6)] + (1 + Math.floor(r() * 48)), a, b - 4); } x.strokeRect(5, 5, W - 10, H - 10);
+  p.t.anisotropy = 8; p.t.needsUpdate = true; const m = new T.Mesh(new T.PlaneGeometry(w * 0.992, d * 0.992), new T.MeshPhysicalMaterial({ map: p.t, roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.4 })); m.rotation.x = -Math.PI / 2; m.position.y = 0.0607; m.receiveShadow = true; return m;
+}
 export function pcb(w = 5, d = 3.2, c = R.pcb) {
-  const g = grup(kutu(w, 0.12, d, mat(c, { roughness: 0.55 }), 0.03));
+  const g = grup(kutu(w, 0.12, d, mat(c, { roughness: 0.6 }), 0.03)); if (c === R.pcb) g.add(yuzey(w, d));
   [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => g.add(yer(sil(0.11, 0.13, metal(0xd8b04a)), a * (w / 2 - 0.22), 0, b * (d / 2 - 0.22))));
   g.yol = (p, k = 0.05, r = 0xd8a24a) => { for (let i = 1; i < p.length; i++) { const [a, b] = [p[i - 1], p[i]]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const m = kutu(L + k, 0.015, k, metal(r), 0.004); m.position.set((a[0] + b[0]) / 2, 0.066, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]); g.add(m); } return g; };
   g.koy = (o, x, z, y = 0.2, r = 0) => { o.position.set(x, y, z); o.rotation.y = r; g.add(o); return o; };
@@ -105,9 +114,13 @@ export function skop(ciz) {
     ciz(t, k).forEach(([f, c]) => { x.strokeStyle = c; x.lineWidth = 4; x.beginPath(); for (let i = 0; i <= 512; i += 2) { const y = 170 - f(i / 512) * 130; i ? x.lineTo(i, y) : x.moveTo(i, y); } x.stroke(); }); p.t.needsUpdate = true; }; g.guncel(0, 0); return g;
 }
 export function blok(ad, c = R.mavi, w = 1.5, h = 0.8, d = 0.5) {
-  const p = pilot(384, Math.round((384 * h) / w)); const x = p.x; const H = p.c.height; x.fillStyle = '#' + new T.Color(c).multiplyScalar(0.28).getHexString(); x.fillRect(0, 0, 384, H); x.strokeStyle = '#' + new T.Color(c).getHexString(); x.lineWidth = 14; x.strokeRect(0, 0, 384, H); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  const s = ad.split('\n'); let b = 62; const sig = () => { x.font = `700 ${b}px "Avenir Next",Helvetica,sans-serif`; return s.every((q) => x.measureText(q).width < 340) && b * 1.15 * s.length < H - 24; }; while (!sig() && b > 16) b -= 2; s.forEach((q, i) => x.fillText(q, 192, H / 2 + (i - (s.length - 1) / 2) * b * 1.15));
-  p.t.needsUpdate = true; p.t.anisotropy = 8; const g = grup(kutu(w, h, d, mat(new T.Color(c).multiplyScalar(0.45).getHex()))); const e = new T.Mesh(new T.PlaneGeometry(w * 0.97, h * 0.95), new T.MeshStandardMaterial({ map: p.t, emissiveMap: p.t, emissive: 0xffffff, emissiveIntensity: 0.55, color: 0x777777, roughness: 0.7 })); e.position.z = d / 2 + 0.006; g.add(e); g.yuz = e.material; return g;
+  // Eloksallı alüminyum modül kutusu: fırçalı koyu ön yüz, renkli şerit, köşelerde vida
+  const p = pilot(512, Math.round((512 * h) / w)); const x = p.x; const H = p.c.height; const rk = '#' + new T.Color(c).getHexString(); x.fillStyle = '#23282f'; x.fillRect(0, 0, 512, H);
+  let q = 7 + ad.length; for (let y = 0; y < H; y += 1.5) { q = (q * 16807) % 2147483647; x.fillStyle = `rgba(${q % 2 ? '255,255,255' : '0,0,0'},${0.02 + (q % 100) / 1800})`; x.fillRect(0, y, 512, 1.5); }
+  x.fillStyle = rk; x.fillRect(0, 0, 512, Math.max(16, H * 0.09)); const ust = Math.max(16, H * 0.09); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const s = ad.split('\n'); let b = 84; const sig = () => { x.font = `700 ${b}px "Avenir Next",Helvetica,sans-serif`; return s.every((k) => x.measureText(k).width < 440) && b * 1.12 * s.length < H - ust - 26; }; while (!sig() && b > 20) b -= 2; s.forEach((k, i) => x.fillText(k, 256, (H + ust) / 2 + (i - (s.length - 1) / 2) * b * 1.12));
+  p.t.needsUpdate = true; p.t.anisotropy = 8; const g = grup(kutu(w, h, d, metal(0x8d949d), 0.05)); const e = new T.Mesh(new T.PlaneGeometry(w * 0.95, h * 0.92), new T.MeshStandardMaterial({ map: p.t, emissiveMap: p.t, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.55, metalness: 0.1 })); e.position.z = d / 2 + 0.006; e.receiveShadow = true; g.add(e);
+  [-1, 1].forEach((i) => [-1, 1].forEach((j) => { const v1 = sil(0.035, 0.03, metal(0xc9ced6)); v1.rotation.x = Math.PI / 2; v1.position.set(i * (w / 2 - 0.09), j * (h / 2 - 0.09) - (j > 0 ? 0.07 : 0), d / 2 + 0.012); g.add(v1); })); g.yuz = e.material; return g;
 }
 export function dalgaHalka(n = 5, c = R.turkuaz) { const g = grup(); for (let i = 0; i < n; i++) g.add(new T.Mesh(new T.TorusGeometry(1, 0.018, 8, 80), new T.MeshBasicMaterial({ color: c, transparent: true }))); g.kos = (s, R0 = 3) => g.children.forEach((h, i) => { const u = (i / n + s) % 1; h.scale.setScalar(0.1 + u * R0); h.material.opacity = (1 - u) * 0.9; }); g.kos(0); return g; }
 export function telsiz() { const g = grup(kutu(0.9, 1.9, 0.5, mat(0x20252f)), yer(kutu(0.66, 0.5, 0.02, parlak(0x2f7fd8, 0.7)), 0, 0.35, 0.26), yer(sil(0.07, 1.3, mat(0x12151b), 0.05), -0.28, 1.55), yer(sil(0.1, 0.2, mat(0x3a4150)), 0.25, 1.02), yer(kutu(0.1, 0.5, 0.2, mat(R.turuncu)), -0.48, 0.3)); for (let i = 0; i < 9; i++) g.add(yer(kutu(0.17, 0.12, 0.03, mat(0x59647a)), -0.22 + (i % 3) * 0.22, -0.15 - Math.floor(i / 3) * 0.19, 0.26)); return g; }

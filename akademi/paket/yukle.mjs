@@ -1,8 +1,8 @@
-// node yukle.mjs KOD... : üretilen eğitimi siteye ekler. Adres ve hesap: LMS_ADRES, LMS_EPOSTA, LMS_SIFRE; verilmezse yerel örnek site.
+// node yukle.mjs KOD... : üretilen eğitimi siteye ekler. Adres ve hesap: LMS_ADRES, LMS_KULLANICI, LMS_SIFRE; verilmezse yerel örnek site.
 // Aynı kodlu eğitim varsa atlar; --yenile verilirse, kimse başlamamışsa silip yeniden ekler. LMS_DEPARTMAN: atanacak departman (boşsa atama yapılmaz).
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { CIK, YER, kodlar } from './derle.mjs';
 const gf = path.join(YER, '../../veri-ornek/GIRIS.txt'); const g = fs.existsSync(gf) ? fs.readFileSync(gf, 'utf8') : '';
-const adres = process.env.LMS_ADRES || 'http://localhost:3111'; const eposta = process.env.LMS_EPOSTA || g.match(/Yönetici:\s*(\S+)/)?.[1]; const sifre = process.env.LMS_SIFRE || g.match(/Şifre[^:]*:\s*(\S+)/)?.[1];
+const adres = process.env.LMS_ADRES || 'http://localhost:3111'; const kullaniciAdi = process.env.LMS_KULLANICI || g.match(/Yönetici:\s*(\S+)/)?.[1]; const sifre = process.env.LMS_SIFRE || g.match(/Şifre[^:]*:\s*(\S+)/)?.[1];
 let cerez = ''; const api = async (yol, yontem = 'GET', govde) => { const f = govde instanceof FormData; const r = await fetch(`${adres}/api${yol}`, { method: yontem, headers: { cookie: cerez, origin: adres, ...(govde && !f ? { 'content-type': 'application/json' } : {}) }, body: f ? govde : govde && JSON.stringify(govde) }); const c = r.headers.get('set-cookie'); if (c) cerez = c.split(';')[0]; const v = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${yontem} ${yol}: ${v.hata || r.status}`); return v; };
 const kar = (n) => { const s = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [s[i], s[j]] = [s[j], s[i]]; } return s; };
 const sik = (q) => { const s = kar(q.o.length); return { metin: q.s, secenekler: s.map((i) => q.o[i]), dogru: s.indexOf(0), aciklama: q.a }; };
@@ -19,8 +19,8 @@ export function sureHesap(d, plan) {
 }
 if (process.argv[1].endsWith('yukle.mjs')) {
   const arg = process.argv.slice(2); const yenile = arg.includes('--yenile'); const sec = kodlar(arg.filter((x) => !x.startsWith('--')));
-  await api('/giris', 'POST', { eposta, sifre }); const dep = process.env.LMS_DEPARTMAN; const depId = dep ? (await api('/yonetim/departmanlar')).find((x) => x.ad === dep)?.id : null; if (dep && !depId) throw new Error(`Departman yok: ${dep}`);
-  const ben = (await api('/yonetim/personel')).find((k) => k.eposta === eposta)?.id;
+  await api('/giris', 'POST', { kullaniciAdi, sifre }); const dep = process.env.LMS_DEPARTMAN; const depId = dep ? (await api('/yonetim/departmanlar')).find((x) => x.ad === dep)?.id : null; if (dep && !depId) throw new Error(`Departman yok: ${dep}`);
+  const ben = (await api('/yonetim/personel')).find((k) => k.kullaniciAdi === kullaniciAdi)?.id;
   for (const kod of sec) {
     const kl = path.join(CIK, kod); const d = JSON.parse(fs.readFileSync(path.join(kl, 'icerik.json'))); const plan = JSON.parse(fs.readFileSync(path.join(kl, 'plan.json')));
     const eski = (await api('/yonetim/egitimler')).find((e) => e.kod === kod);

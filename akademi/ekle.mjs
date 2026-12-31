@@ -1,18 +1,18 @@
 // 13 modülü LMS'e ekler: video + ders slaytları + uygulama föyü + sınav. Aynı başlıklı eğitim varsa atlar.
-//   LMS_ADRES, LMS_EPOSTA, LMS_SIFRE ortam değişkenleri; verilmezse yerel örnek site (veri-ornek/GIRIS.txt).
+//   LMS_ADRES, LMS_KULLANICI, LMS_SIFRE ortam değişkenleri; verilmezse yerel örnek site (veri-ornek/GIRIS.txt).
 //   node akademi/ekle.mjs --video 5  : yalnız o modülün videosunu yeniler; sorular ve personel ilerlemesi kalır.
 //   Eğitimler, ekleyen hesaba da atanır ki kendi listesinde görünsün.
 //   LMS_DEPARTMAN: atanacak departman adı (varsayılan Teknik Servis; boş bırakılırsa atama yapılmaz).
 import fs from 'node:fs'; import path from 'node:path'; import { MODUL, CIKTI, KOK } from './ortak.mjs';
 const giris = path.join(KOK, '../veri-ornek/GIRIS.txt'); const g = fs.existsSync(giris) ? fs.readFileSync(giris, 'utf8') : '';
-const adres = process.env.LMS_ADRES || 'http://localhost:3111'; const eposta = process.env.LMS_EPOSTA || g.match(/Yönetici:\s*(\S+)/)?.[1]; const sifre = process.env.LMS_SIFRE || g.match(/Şifre[^:]*:\s*(\S+)/)?.[1]; const dep = process.env.LMS_DEPARTMAN ?? 'Teknik Servis';
+const adres = process.env.LMS_ADRES || 'http://localhost:3111'; const kullaniciAdi = process.env.LMS_KULLANICI || g.match(/Yönetici:\s*(\S+)/)?.[1]; const sifre = process.env.LMS_SIFRE || g.match(/Şifre[^:]*:\s*(\S+)/)?.[1]; const dep = process.env.LMS_DEPARTMAN ?? 'Teknik Servis';
 let cerez = ''; const api = async (yol, yontem = 'GET', govde) => { const f = govde instanceof FormData; const r = await fetch(adres + '/api' + yol, { method: yontem, headers: { cookie: cerez, origin: adres, ...(govde && !f ? { 'content-type': 'application/json' } : {}) }, body: f ? govde : govde && JSON.stringify(govde) }); const v = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${yontem} ${yol}: ${r.status} ${v.hata || JSON.stringify(v)}`); if (yol === '/giris') cerez = r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; '); return v; };
 const dosya = (ad) => path.join(CIKTI, ad); const nn = (m) => String(m.no).padStart(2, '0');
 const vno = process.argv.includes('--video') ? process.argv.slice(process.argv.indexOf('--video') + 1).map(Number) : null; if (vno && (!vno.length || vno.some((n) => !MODUL.find((m) => m.no === n)))) throw new Error('Modül numarası verin: --video 5');
 // Eksik dosya varsa hiçbir şey ekleme.
 const eksik = vno ? vno.flatMap((n) => [`modul-${nn({ no: n })}.mp4`, `modul-${nn({ no: n })}.json`]).filter((f) => !fs.existsSync(dosya(f))) : MODUL.flatMap((m) => [`modul-${nn(m)}.mp4`, `modul-${nn(m)}.json`, `foy-${nn(m)}.pdf`, ...m.lessons.map((l) => `ders-${l.id}.pdf`)]).filter((f) => !fs.existsSync(dosya(f))); if (eksik.length) { console.error('Eksik dosyalar:', eksik.join(', ')); process.exit(1); }
-await api('/giris', 'POST', { eposta, sifre }); const var_ = new Map((await api('/yonetim/egitimler')).map((e) => [e.baslik, e.id])); const depId = dep ? (await api('/yonetim/departmanlar')).find((d) => d.ad === dep)?.id : null; if (dep && !depId) throw new Error(`Departman yok: ${dep}`);
-const ben = (await api('/yonetim/personel')).find((k) => k.eposta === eposta)?.id; const kendime = async (id) => { if (ben) await api(`/yonetim/egitimler/${id}/atamalar`, 'POST', { kisiId: ben }).catch((h) => { if (!/zaten var/.test(h.message)) throw h; }); };
+await api('/giris', 'POST', { kullaniciAdi, sifre }); const var_ = new Map((await api('/yonetim/egitimler')).map((e) => [e.baslik, e.id])); const depId = dep ? (await api('/yonetim/departmanlar')).find((d) => d.ad === dep)?.id : null; if (dep && !depId) throw new Error(`Departman yok: ${dep}`);
+const ben = (await api('/yonetim/personel')).find((k) => k.kullaniciAdi === kullaniciAdi)?.id; const kendime = async (id) => { if (ben) await api(`/yonetim/egitimler/${id}/atamalar`, 'POST', { kisiId: ben }).catch((h) => { if (!/zaten var/.test(h.message)) throw h; }); };
 if (vno) { for (const m of MODUL.filter((x) => vno.includes(x.no))) { const id = var_.get(`Modül ${m.no}: ${m.title}`); if (!id) throw new Error(`Modül ${m.no} sitede yok.`);
     const d = (await api(`/yonetim/egitimler/${id}`)).dersler.find((x) => x.tur === 'video' && x.baslik === 'Modül videosu'); if (!d) throw new Error('Modül videosu bulunamadı.'); const { plan } = JSON.parse(fs.readFileSync(dosya(`modul-${nn(m)}.json`)));
     const konum = d.sorular.map((s) => { const q = m.pre.find((x) => x.stem === s.metin); return q && Math.floor(plan.find((p) => p.id === q.topic).son + 0.35); });

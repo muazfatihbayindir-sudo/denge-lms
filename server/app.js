@@ -8,9 +8,11 @@ import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
 import { courseState, lessonState, icerikYuzdesi, birimSayisi, birimSn, asgariSn, jsonOku, NABIZ_EN_COK, SURE_PAYI } from './ilerleme.js';
+import { listeyiDenetle, sifreUret, kucuk } from './excel.js';
 import { icerikDenetle, adimAcik, adimDegerlendir, karisim, SORULU } from './adim.js';
 
 const calistir = promisify(execFile);
+const scrypt = promisify(crypto.scrypt);
 const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const CEREZ = 'lms_oturum';
 const OTURUM_MS = 12 * 60 * 60 * 1000;
@@ -56,9 +58,9 @@ function tarih(v) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) throw new Hata(400, 'Son tarih geçersiz.');
   return v;
 }
-function eposta(v) {
-  const s = metin(v, 'E-posta', { max: 120 }).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) throw new Hata(400, 'E-posta adresi geçersiz.');
+function kullaniciAdiKural(v) {
+  const s = metin(v, 'Kullanıcı adı', { max: 120 }).toLowerCase();
+  if (!/^[a-z0-9._@-]{3,}$/.test(s)) throw new Hata(400, 'Kullanıcı adı en az 3 karakter olmalı; yalnız harf (ç, ğ, ı, ö, ş, ü olmadan), rakam, nokta, tire ve alt çizgi kullanın.');
   return s;
 }
 function sifreKural(v) {
@@ -153,7 +155,7 @@ export function createApp({ dataDir = process.env.LMS_VERI || path.join(KOK, 've
     const token = cerezOku(req);
     if (token) {
       const u = db.get(
-        `SELECT u.id, u.name, u.email, u.role, u.department_id FROM sessions s JOIN users u ON u.id = s.user_id
+        `SELECT u.id, u.name, u.email AS username, u.role, u.department_id FROM sessions s JOIN users u ON u.id = s.user_id
          WHERE s.token_hash = ? AND s.expires_at > ? AND u.active = 1`, sha(token), Date.now());
       if (u) req.user = u;
     }
@@ -183,18 +185,18 @@ export function createApp({ dataDir = process.env.LMS_VERI || path.join(KOK, 've
   app.post('/api/kurulum', (req, res) => {
     if (kullaniciSayisi() > 0) throw new Hata(403, 'Kurulum zaten yapılmış.');
     const r = db.run("INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, 'yonetici')",
-      metin(req.body.ad, 'Ad soyad', { max: 100 }), eposta(req.body.eposta), sifrele(sifreKural(req.body.sifre)));
+      metin(req.body.ad, 'Ad soyad', { max: 100 }), kullaniciAdiKural(req.body.kullaniciAdi), sifrele(sifreKural(req.body.sifre)));
     oturumAc(res, Number(r.lastInsertRowid));
     res.json({ tamam: true });
   });
   app.post('/api/giris', (req, res) => {
-    const e = String(req.body.eposta || '').trim().toLowerCase();
+    const e = String(req.body.kullaniciAdi || '').trim().toLowerCase();
     const anahtar = `${req.ip}|${e}`;
     denemeKontrol(anahtar);
     const u = db.get('SELECT id, password, active FROM users WHERE email = ?', e);
     if (!u || !u.active || !sifreDogru(String(req.body.sifre || ''), u.password)) {
       denemeYaz(anahtar);
-      throw new Hata(401, 'E-posta veya şifre hatalı.');
+      throw new Hata(401, 'Kullanıcı adı veya şifre hatalı.');
     }
     denemeler.delete(anahtar);
     oturumAc(res, u.id);
@@ -500,7 +502,7 @@ export function createApp({ dataDir = process.env.LMS_VERI || path.join(KOK, 've
 
   y.get('/personel', (req, res) => {
     res.json(db.all(
-      `SELECT u.id, u.name AS ad, u.email AS eposta, u.role AS rol, u.department_id AS departmanId, d.name AS departman, u.active AS aktif
+      `SELECT u.id, u.name AS ad, u.email AS kullaniciAdi, u.role AS rol, u.department_id AS departmanId, d.name AS departman, u.active AS aktif
        FROM users u LEFT JOIN departments d ON d.id = u.department_id ORDER BY u.active DESC, u.name`));
   });
   const departmanId = (v) => {
@@ -510,8 +512,8 @@ export function createApp({ dataDir = process.env.LMS_VERI || path.join(KOK, 've
   };
   const rol = (v) => (v === 'yonetici' ? 'yonetici' : 'personel');
   y.post('/personel', (req, res) => {
-    const e = eposta(req.body.eposta);
-    if (db.get('SELECT 1 AS x FROM users WHERE email = ?', e)) throw new Hata(400, 'Bu e-posta ile kayıtlı biri var.');
+    const e = kullaniciAdiKural(req.body.kullaniciAdi);
+    if (db.get('SELECT 1 AS x FROM users WHERE email = ?', e)) throw new Hata(400, 'Bu kullanıcı adı başkasında kayıtlı.');
     const r = db.run('INSERT INTO users (name, email, password, role, department_id) VALUES (?, ?, ?, ?, ?)',
       metin(req.body.ad, 'Ad soyad', { max: 100 }), e, sifrele(sifreKural(req.body.sifre)), rol(req.body.rol), departmanId(req.body.departmanId));
     res.json({ id: Number(r.lastInsertRowid) });
@@ -523,13 +525,50 @@ export function createApp({ dataDir = process.env.LMS_VERI || path.join(KOK, 've
     const yeniRol = rol(req.body.rol);
     const aktif = req.body.aktif ? 1 : 0;
     if (id === req.user.id && (yeniRol !== 'yonetici' || !aktif)) throw new Hata(400, 'Kendi yönetici yetkinizi kaldıramazsınız.');
-    const e = eposta(req.body.eposta);
-    if (db.get('SELECT 1 AS x FROM users WHERE email = ? AND id <> ?', e, id)) throw new Hata(400, 'Bu e-posta ile kayıtlı biri var.');
+    const e = kullaniciAdiKural(req.body.kullaniciAdi);
+    if (db.get('SELECT 1 AS x FROM users WHERE email = ? AND id <> ?', e, id)) throw new Hata(400, 'Bu kullanıcı adı başkasında kayıtlı.');
     db.run('UPDATE users SET name = ?, email = ?, role = ?, department_id = ?, active = ? WHERE id = ?',
       metin(req.body.ad, 'Ad soyad', { max: 100 }), e, yeniRol, departmanId(req.body.departmanId), aktif, id);
     if (req.body.sifre) db.run('UPDATE users SET password = ? WHERE id = ?', sifrele(sifreKural(req.body.sifre)), id);
     if (!aktif || req.body.sifre) db.run('DELETE FROM sessions WHERE user_id = ?', id);
     res.json({ tamam: true });
+  });
+
+  // Excel'den toplu ekleme. onay=1 gelmedikçe yalnız denetler; kayıtlı kişilere dokunmaz, hatalı satırları atlar.
+  const excelYukle = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1 } });
+  y.post('/personel/excel', excelYukle.single('dosya'), async (req, res) => {
+    if (!req.file) throw new Hata(400, 'Bir Excel dosyası seçin.');
+    const denetle = () => {
+      try {
+        return listeyiDenetle(req.file.buffer, {
+          kullanicilar: db.all('SELECT u.name AS ad, u.email AS kullaniciAdi, d.name AS departman FROM users u LEFT JOIN departments d ON d.id = u.department_id'),
+          departmanlar: db.all('SELECT name FROM departments').map((d) => d.name),
+          adKural: kullaniciAdiKural,
+        });
+      } catch (e) { throw new Hata(400, e.message); }
+    };
+    const { kisiler, yeniDepartmanlar } = denetle();
+    const goster = ({ sifre, ...k }) => ({ ...k, sifreVar: !!sifre });
+    if (req.body.onay !== '1') return res.json({ kisiler: kisiler.map(goster), yeniDepartmanlar });
+    const yeni = kisiler.filter((k) => k.durum === 'yeni');
+    if (!yeni.length) throw new Hata(400, 'Eklenecek yeni kişi yok.');
+    // Şifreleme bilerek yavaştır; site bu sırada yanıt vermeye devam etsin diye sırayla ve arka planda yapılır.
+    for (const k of yeni) {
+      k.uretilen = k.sifre ? null : sifreUret();
+      const tuz = crypto.randomBytes(16).toString('hex');
+      k.kayit = `${tuz}:${(await scrypt(k.sifre || k.uretilen, tuz, 64)).toString('hex')}`;
+    }
+    db.raw.exec('BEGIN IMMEDIATE');
+    try {
+      const dep = new Map(db.all('SELECT id, name FROM departments').map((d) => [kucuk(d.name), d.id]));
+      for (const k of yeni) {
+        if (k.departman && !dep.has(kucuk(k.departman))) dep.set(kucuk(k.departman), Number(db.run('INSERT INTO departments (name) VALUES (?)', k.departman).lastInsertRowid));
+        if (db.get('SELECT 1 AS x FROM users WHERE email = ?', k.kullaniciAdi)) throw new Hata(409, 'Liste bu sırada değişti. Dosyayı yeniden denetleyin.');
+        db.run('INSERT INTO users (name, email, password, role, department_id) VALUES (?, ?, ?, ?, ?)', k.ad, k.kullaniciAdi, k.kayit, k.rol, k.departman ? dep.get(kucuk(k.departman)) : null);
+      }
+      db.raw.exec('COMMIT');
+    } catch (e) { db.raw.exec('ROLLBACK'); throw e; }
+    res.json({ eklenen: yeni.map((k) => ({ ad: k.ad, kullaniciAdi: k.kullaniciAdi, departman: k.departman, sifre: k.uretilen })) });
   });
 
   // Eğitimin hedef kitlesi: atananlar (kişi + departman) ya da herkes.

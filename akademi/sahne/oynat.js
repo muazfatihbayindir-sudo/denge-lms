@@ -1,17 +1,11 @@
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { v } from './parca.js';
+import { v } from './parca.js'; import { atolye } from './atolye.js';
 import { DERS } from './dersler.js';
 
 const W = 1280, H = 720; export const FPS = 24;
-const tuval = document.getElementById('c'); const c = tuval.getContext('2d');
-const gl = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); gl.setPixelRatio(1); gl.setSize(W, H);
-gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 1.05;
-const sahne = new T.Scene(); sahne.background = new T.Color(0x0d1626); sahne.fog = new T.Fog(0x0d1626, 14, 34);
-sahne.environment = new T.PMREMGenerator(gl).fromScene(new RoomEnvironment(), 0.04).texture; sahne.environmentIntensity = 0.38;
-const gunes = new T.DirectionalLight(0xffffff, 1.75); gunes.position.set(5, 9, 7); gunes.castShadow = true; gunes.shadow.mapSize.set(1024, 1024); Object.assign(gunes.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); gunes.shadow.bias = -0.0008; gunes.shadow.normalBias = 0.03;
-const dolgu = new T.DirectionalLight(0x6fa0ff, 0.8); dolgu.position.set(-6, 3, -4); sahne.add(gunes, dolgu);
-const zemin = new T.Mesh(new T.CircleGeometry(30, 64), new T.MeshStandardMaterial({ color: 0x142038, roughness: 0.95 })); zemin.rotation.x = -Math.PI / 2; zemin.receiveShadow = true; sahne.add(zemin);
+const tuval = document.getElementById('c'); const c = tuval.getContext('2d'); const O = 1.5; tuval.width = W * O; tuval.height = H * O; c.setTransform(O, 0, 0, O, 0, 0);
+const { gl, sahne, zemin, arka, cek } = atolye(W * O, H * O);
 const kamera = new T.PerspectiveCamera(36, W / H, 0.1, 100);
 const F = '"Avenir Next","Helvetica Neue",Helvetica,sans-serif';
 
@@ -48,14 +42,13 @@ function grafikCiz(g, t, x0, y0, w, h) {
 const gecici = v(0, 0, 0);
 export function ciz(S, t, m) {
   let i = S.alt.findIndex((a) => t < a.son); if (i < 0) i = S.alt.length - 1; const A = S.alt[i]; S.a = i; S.ak = (t - A.bas) / (A.son - A.bas);
-  const k = t / S.sure; S.kos.forEach((f) => f(t, k)); zemin.position.y = S.taban;
+  const k = t / S.sure; S.kos.forEach((f) => f(t, k)); if (S.yer === undefined) { S.g.updateMatrixWorld(true); const kb = new T.Box3().setFromObject(S.g); S.yer = Math.max(S.taban, Math.min(-0.4, kb.min.y - 0.02)); } zemin.position.y = S.yer;
   const b = v(...S.bak); const p = v(...S.konum).sub(b); p.applyAxisAngle(v(0, 1, 0), Math.sin((k - 0.5) * Math.PI) * S.don); p.multiplyScalar((1.1 - 0.1 * yum(t / 2.5)) * (S.grafikler || S.formuller ? 1.13 : 1.02)); kamera.position.copy(b).add(p); kamera.lookAt(b);
-  const sag = S.grafikler || S.formuller; kamera.setViewOffset(W, H, sag ? W * 0.17 : 0, 34, W, H); kamera.updateMatrixWorld(); S.g.updateMatrixWorld(true);
-  gl.render(sahne, kamera); c.globalAlpha = 1; c.drawImage(gl.domElement, 0, 0);
+  const sag = S.grafikler || S.formuller; S.g.updateMatrixWorld(true); cek(kamera, sag ? 0.17 : 0, 34 / H, p.length()); c.globalAlpha = 1; c.drawImage(gl.domElement, 0, 0, W, H);
   // etiketler
-  S.etiketler.forEach((e) => { const bas = e.a !== undefined ? S.alt[Math.min(e.a, S.alt.length - 1)].bas : 0.5; const son = e.z !== undefined ? S.alt[Math.min(e.z, S.alt.length - 1)].son : 1e9; const o = yum((t - bas) / 0.5) * yum((son - t) / 0.3); if (o <= 0) return;
+  const dolu = []; S.etiketler.forEach((e) => { const bas = e.a !== undefined ? S.alt[Math.min(e.a, S.alt.length - 1)].bas : 0.5; const son = e.z !== undefined ? S.alt[Math.min(e.z, S.alt.length - 1)].son : 1e9; const o = yum((t - bas) / 0.5) * yum((son - t) / 0.3); if (o <= 0) return;
     if (e.h.isVector3) gecici.copy(e.h).applyMatrix4(S.g.matrixWorld); else e.h.getWorldPosition(gecici); gecici.project(kamera); if (gecici.z > 1) return; const x = (gecici.x * 0.5 + 0.5) * W, y = (-gecici.y * 0.5 + 0.5) * H; const dx = e.dx || 0, dy = e.dy ?? -46; const y1 = typeof e.y === 'function' ? e.y(t, k) : e.y;
-    c.globalAlpha = o; c.font = `700 ${e.b || 18}px ${F}`; const w = c.measureText(y1).width + 22; let X = x + dx - w / 2; X = Math.max(8, Math.min(X, (S.grafikler || S.formuller ? 788 : W - 8) - w)); const Y = Math.max(92, Math.min(570, y + dy)) - 15; if (dy || dx) { c.strokeStyle = 'rgba(200,215,245,.65)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X + w / 2, Y + 15); c.lineTo(x, y); c.stroke(); } yuvarlak(X, Y, w, 31, 8, 'rgba(12,21,40,.9)', e.r || '#5c7fbf'); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(y1, X + w / 2, Y + 16.5); c.globalAlpha = 1; });
+    c.globalAlpha = o; c.font = `700 ${e.b || 18}px ${F}`; const w = c.measureText(y1).width + 22; let X = x + dx - w / 2; X = Math.max(8, Math.min(X, (S.grafikler || S.formuller ? 788 : W - 8) - w)); let Y = Math.max(101, Math.min(570, y + dy)) - 15; for (let n = 0; n < 4; n++) { const q = dolu.find((r) => X < r[0] + r[2] + 5 && r[0] < X + w + 5 && Math.abs(r[1] - Y) < 34); if (!q) break; Y = q[1] + (Y >= q[1] && q[1] < 480 ? 36 : -36); if (Y < 86) Y = q[1] + 36; } dolu.push([X, Y, w]); { const kk = Y - (Math.max(101, Math.min(570, y + dy)) - 15); e.kk = e.kk === undefined ? kk : e.kk + (kk - e.kk) * 0.14; Y += e.kk - kk; } if (dy || dx) { c.strokeStyle = 'rgba(200,215,245,.65)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X + w / 2, Y + 15); c.lineTo(x, y); c.stroke(); } yuvarlak(X, Y, w, 31, 8, 'rgba(12,21,40,.9)', e.r || '#5c7fbf'); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(y1, X + w / 2, Y + 16.5); c.globalAlpha = 1; });
   c.textBaseline = 'alphabetic';
   if (S.grafikler) grafikCiz(S.grafikler, t, 806, 104, 446, S.formuller ? 340 : 430);
   if (S.formuller) { const ust = S.grafikler ? 458 : 210; const n = S.formuller.length; const hh = S.grafikler ? 106 : 60 + n * 58; c.globalAlpha = yum((t - 1) / 0.6); yuvarlak(806, ust, 446, hh, 14, 'rgba(9,16,30,.86)', '#2c3d5e'); c.fillStyle = '#ffd27a'; c.textAlign = 'center'; S.formuller.forEach((f, j) => { let bb = S.grafikler ? (n > 1 ? 25 : 34) : 34; do { c.font = `700 ${bb}px ${F}`; bb--; } while (c.measureText(f).width > 412); c.fillText(f, 1029, ust + (hh / (n + 1)) * (j + 1) + 10); }); c.globalAlpha = 1; }
@@ -68,8 +61,7 @@ export function ciz(S, t, m) {
   c.fillStyle = '#1d2c49'; c.fillRect(0, 714, W, 6); c.fillStyle = '#4f8dff'; c.fillRect(0, 714, W * (m.ilerleme ? m.ilerleme(t) : k), 6);
 }
 function kart(ust, ad, alt, t, sure) {
-  const o = yum(t / 0.5) * yum((sure - t) / 0.4); const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0d1a33'); g.addColorStop(1, '#17408b'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.strokeStyle = 'rgba(127,176,255,.22)'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { const y = 90 + i * 68; const u = yum((t - i * 0.08) / 1.6); c.beginPath(); c.moveTo(W, y); c.lineTo(W - 180 * u - i * 22 * u, y); c.lineTo(W - 180 * u - i * 22 * u - 40 * u, y + 30 * u); c.stroke(); c.beginPath(); c.arc(W - 180 * u - i * 22 * u - 40 * u, y + 30 * u, 5, 0, 7); c.stroke(); }
+  const o = yum(t / 0.5) * yum((sure - t) / 0.4); c.globalAlpha = 1; { const z = 1.06 + 0.05 * Math.min(1, t / 7); c.drawImage(arka, 0, 0, arka.width / 2, arka.height * 0.62, W / 2 - W * z / 2, H / 2 - H * z / 2, W * z, H * z); } const g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(8,16,32,.93)'); g.addColorStop(0.6, 'rgba(8,16,32,.72)'); g.addColorStop(1, 'rgba(8,16,32,.3)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   c.globalAlpha = o; c.textAlign = 'left'; c.fillStyle = '#8fb8ff'; c.font = `800 24px ${F}`; c.fillText(ust, 90, 250); c.fillStyle = '#fff'; const st = sar(ad, `800 52px ${F}`, 860); st.forEach((s, j) => c.fillText(s, 90, 320 + j * 62)); c.fillStyle = '#c9d8f5'; const s2 = sar(alt, `500 25px ${F}`, 820); s2.forEach((s, j) => c.fillText(s, 90, 320 + st.length * 62 + 12 + j * 36)); c.globalAlpha = 1;
 }
 let aktif = null; const temizle = () => { if (aktif) { sahne.remove(aktif.g); aktif.g.traverse((o) => { o.geometry?.dispose(); }); aktif = null; } };

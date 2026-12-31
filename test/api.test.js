@@ -57,20 +57,20 @@ let egitimId; let pdfDers; let soruDers; let dersSorusu; let sinavSorulari; let 
 
 test('kurulum: ilk yönetici bir kez oluşturulur', async () => {
   assert.equal((await yon('GET', '/api/ben')).veri.kurulumGerekli, true);
-  assert.equal((await yon('POST', '/api/kurulum', { ad: 'Yönetici', eposta: 'y@denge.test', sifre: 'kisa' })).durum, 400);
-  assert.equal((await yon('POST', '/api/kurulum', { ad: 'Yönetici', eposta: 'y@denge.test', sifre: 'uzun-sifre-1' })).durum, 200);
+  assert.equal((await yon('POST', '/api/kurulum', { ad: 'Yönetici', kullaniciAdi: 'y@denge.test', sifre: 'kisa' })).durum, 400);
+  assert.equal((await yon('POST', '/api/kurulum', { ad: 'Yönetici', kullaniciAdi: 'y@denge.test', sifre: 'uzun-sifre-1' })).durum, 200);
   assert.equal((await yon('GET', '/api/ben')).veri.kullanici.role, 'yonetici');
-  assert.equal((await istemci()('POST', '/api/kurulum', { ad: 'X', eposta: 'x@denge.test', sifre: 'uzun-sifre-1' })).durum, 403);
+  assert.equal((await istemci()('POST', '/api/kurulum', { ad: 'X', kullaniciAdi: 'x@denge.test', sifre: 'uzun-sifre-1' })).durum, 403);
 });
 
 test('personel ve departman; yetkisiz erişim reddedilir', async () => {
   satisId = (await yon('POST', '/api/yonetim/departmanlar', { ad: 'Satış' })).veri.id;
   assert.equal((await yon('POST', '/api/yonetim/departmanlar', { ad: 'satış' })).durum, 400);
-  await yon('POST', '/api/yonetim/personel', { ad: 'Ali', eposta: 'ali@denge.test', sifre: 'ali-sifre-1', departmanId: satisId });
-  await yon('POST', '/api/yonetim/personel', { ad: 'Veli', eposta: 'veli@denge.test', sifre: 'veli-sifre-1' });
-  assert.equal((await ali('POST', '/api/giris', { eposta: 'ali@denge.test', sifre: 'yanlis' })).durum, 401);
-  assert.equal((await ali('POST', '/api/giris', { eposta: 'ALI@denge.test', sifre: 'ali-sifre-1' })).durum, 200);
-  assert.equal((await veli('POST', '/api/giris', { eposta: 'veli@denge.test', sifre: 'veli-sifre-1' })).durum, 200);
+  await yon('POST', '/api/yonetim/personel', { ad: 'Ali', kullaniciAdi: 'ali@denge.test', sifre: 'ali-sifre-1', departmanId: satisId });
+  await yon('POST', '/api/yonetim/personel', { ad: 'Veli', kullaniciAdi: 'veli@denge.test', sifre: 'veli-sifre-1' });
+  assert.equal((await ali('POST', '/api/giris', { kullaniciAdi: 'ali@denge.test', sifre: 'yanlis' })).durum, 401);
+  assert.equal((await ali('POST', '/api/giris', { kullaniciAdi: 'ALI@denge.test', sifre: 'ali-sifre-1' })).durum, 200);
+  assert.equal((await veli('POST', '/api/giris', { kullaniciAdi: 'veli@denge.test', sifre: 'veli-sifre-1' })).durum, 200);
   assert.equal((await ali('GET', '/api/yonetim/personel')).durum, 403);
   assert.equal((await istemci()('GET', '/api/egitimler')).durum, 401);
   const liste = (await yon('GET', '/api/yonetim/personel')).veri;
@@ -292,10 +292,10 @@ test('güvenlik: başka kaynaktan istek, pasif kullanıcı, silme', async () => 
   const veliKayit = (await yon('GET', '/api/yonetim/personel')).veri.find((u) => u.ad === 'Veli');
   await yon('PUT', `/api/yonetim/personel/${veliKayit.id}`, { ...veliKayit, aktif: false });
   assert.equal((await veli('GET', '/api/egitimler')).durum, 401);
-  assert.equal((await veli('POST', '/api/giris', { eposta: 'veli@denge.test', sifre: 'veli-sifre-1' })).durum, 401);
+  assert.equal((await veli('POST', '/api/giris', { kullaniciAdi: 'veli@denge.test', sifre: 'veli-sifre-1' })).durum, 401);
 
   const ben = (await yon('GET', '/api/ben')).veri.kullanici;
-  assert.equal((await yon('PUT', `/api/yonetim/personel/${ben.id}`, { ad: 'Y', eposta: ben.email, rol: 'personel', aktif: true })).durum, 400);
+  assert.equal((await yon('PUT', `/api/yonetim/personel/${ben.id}`, { ad: 'Y', kullaniciAdi: ben.username, rol: 'personel', aktif: true })).durum, 400);
 
   await yon('DELETE', `/api/yonetim/egitimler/${egitimId}`);
   await new Promise((c) => setTimeout(c, 50));

@@ -18,7 +18,7 @@ function useYol() {
 }
 
 function Giris({ kurulum, tamam }) {
-  const [f, setF] = useState({ ad: '', eposta: '', sifre: '' });
+  const [f, setF] = useState({ ad: '', kullaniciAdi: '', sifre: '' });
   const [hata, setHata] = useState('');
   const [bekle, setBekle] = useState(false);
   const [goster, setGoster] = useState(false);
@@ -38,7 +38,7 @@ function Giris({ kurulum, tamam }) {
             <p className="soluk">{kurulum ? 'Sistemde henüz kullanıcı yok. İlk yönetici hesabını oluşturun; personeli sonra yönetim panelinden eklersiniz.' : 'Size atanan eğitimlere devam etmek için giriş yapın.'}</p>
           </header>
           {kurulum ? <label>Ad soyad<input value={f.ad} onChange={(e) => setF({ ...f, ad: e.target.value })} required autoFocus /></label> : null}
-          <label>E-posta<input type="email" value={f.eposta} onChange={(e) => setF({ ...f, eposta: e.target.value })} required autoFocus={!kurulum} autoComplete="username" /></label>
+          <label>Kullanıcı adı<input value={f.kullaniciAdi} onChange={(e) => setF({ ...f, kullaniciAdi: e.target.value })} required maxLength={120} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoFocus={!kurulum} autoComplete="username" /></label>
           <label htmlFor="sifre">Şifre{kurulum ? ' (en az 8 karakter)' : ''}
             <span className="sifre-kutu">
               <input id="sifre" type={goster ? 'text' : 'password'} value={f.sifre} onChange={(e) => setF({ ...f, sifre: e.target.value })} required minLength={kurulum ? 8 : undefined} autoComplete={kurulum ? 'new-password' : 'current-password'} />

@@ -10,7 +10,7 @@ npm run build     # arayüzü derler (web/dist)
 npm start         # http://localhost:3100
 ```
 
-İlk açılışta sistem ilk yönetici hesabını oluşturmanızı ister. Personel ve departmanlar yönetim panelinden eklenir.
+İlk açılışta sistem ilk yönetici hesabını oluşturmanızı ister. Giriş kullanıcı adı ve şifreyledir. Personel ve departmanlar yönetim panelinden tek tek ya da Personel > Excel’den ekle ile toplu eklenir (şablon: `web/public/sablon/`, üreten betik: `scripts/kullanici-sablonu.py`).
 
 - `PORT`: sunucu portu (varsayılan 3100)
 - `LMS_VERI`: veritabanı ve yüklenen dosyaların klasörü (varsayılan `./veri`). Yedeklenecek tek yer burasıdır.
@@ -59,7 +59,7 @@ node yukle.mjs KOD [--yenile]             # siteye ekler; başlayan varsa dokunm
 - `sahne/` Three.js sahneleri. `parca.js` 3B parçalar, `dNN.js` dosyalarında ders başına bir sahne ve altyazı, `oynat.js` oynatıcı.
 - `npm run akademi:video` modül videolarını üretir (tek modül: `node akademi/uret.mjs 5`). Playwright'ın Chromium'u ve `ffmpeg` gerekir.
 - `npm run akademi:materyal` ders slaytlarını ve uygulama föylerini PDF olarak üretir.
-- `npm run akademi:ekle` 13 eğitimi siteye ekler; aynı başlıklı eğitim varsa atlar. Başka bir site için `LMS_ADRES`, `LMS_EPOSTA`, `LMS_SIFRE`, `LMS_DEPARTMAN` ortam değişkenlerini verin.
+- `npm run akademi:ekle` 13 eğitimi siteye ekler; aynı başlıklı eğitim varsa atlar. Başka bir site için `LMS_ADRES`, `LMS_KULLANICI`, `LMS_SIFRE`, `LMS_DEPARTMAN` ortam değişkenlerini verin.
 - `node akademi/onizle.mjs pano.jpg 01.05 03.02@0.4` sahnelerden denetim karesi çıkarır.
 
 ### Seslendirme

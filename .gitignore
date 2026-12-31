@@ -9,3 +9,4 @@ paket-cikti
 .DS_Store
 __pycache__
 *.log
+paylasim/*-dolu.xlsx

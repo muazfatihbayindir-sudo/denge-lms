@@ -34,7 +34,7 @@ Veri paketi yalnız ilk kurulumda açılır. Sonradan açarsanız personelin kay
 sudo /opt/denge-lms/deploy/kur.sh
 ```
 
-İmajı derler (ilk seferde birkaç dakika sürer), uygulamayı başlatır ve ilk yönetici hesabının adını, e-postasını, şifresini sorar. Site bu sırada dışarıya kapalıdır.
+İmajı derler (ilk seferde birkaç dakika sürer), uygulamayı başlatır ve ilk yönetici hesabının adını, kullanıcı adını ve şifresini sorar. Site bu sırada dışarıya kapalıdır.
 
 Yedek parolası `/root/.denge_lms_yedek_parolasi` dosyasına yazılır. **Bu parolayı şirketin parola kasasına da kaydedin;** sunucu bozulursa onsuz yedek açılamaz.
 
@@ -94,6 +94,14 @@ Yeni kod paketi geldiğinde:
 
 ```bash
 sudo /opt/denge-lms/deploy/guncelle.sh /tmp/denge-lms-kod-TARIH.tar.gz
+```
+
+Paketi GitHub'daki son koddan sunucuda üretmek için:
+
+```bash
+rm -rf /tmp/lms-yeni && git clone --depth 1 https://github.com/muazfatihbayindir-sudo/denge-lms.git /tmp/lms-yeni
+git -C /tmp/lms-yeni archive --format=tar.gz -o /tmp/denge-lms-kod.tar.gz HEAD
+sudo /opt/denge-lms/deploy/guncelle.sh /tmp/denge-lms-kod.tar.gz
 ```
 
 Önce yedek alır; yeni sürüm açılmazsa kendiliğinden eskisine döner. Personel kayıtları kalır.

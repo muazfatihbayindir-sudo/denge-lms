@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS departments (
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,
-  email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  email TEXT NOT NULL UNIQUE COLLATE NOCASE, -- kullanıcı adı; eski sürüme dönülebilsin diye sütunun adı değişmedi
   password TEXT NOT NULL,
   role TEXT NOT NULL DEFAULT 'personel' CHECK (role IN ('yonetici','personel')),
   department_id INTEGER REFERENCES departments(id) ON DELETE SET NULL,

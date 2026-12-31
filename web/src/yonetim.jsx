@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { api, dosyaGonder, git, sureYaz, tarihYaz, TUR, dkYaz, anYaz } from './api.js';
 import { useVeri, Bekle, Cubuk, useSuzgec } from './ogrenci.jsx';
 import { Kapak } from './kapak.jsx';
@@ -186,6 +186,27 @@ function DersEkle({ egitimId, yenile }) {
   );
 }
 
+// Dersin dosyasını yerinde yeniler; sorular ve personelin ilerlemesi kalır.
+function DosyaDegistir({ d, egitimId, is }) {
+  const giris = useRef(null);
+  const [oran, setOran] = useState(null);
+  function sec(ev) {
+    const dosya = ev.target.files[0];
+    ev.target.value = '';
+    if (!dosya || !window.confirm(`"${d.baslik}" dersinin dosyası "${dosya.name}" ile değiştirilsin mi? Sorular ve personelin ilerlemesi kalır.`)) return;
+    const f = new FormData();
+    f.set('baslik', d.baslik); f.set('tur', d.tur); f.set('degistir', String(d.id)); f.set('dosya', dosya);
+    setOran(0);
+    is.calistir(() => dosyaGonder(`/yonetim/egitimler/${egitimId}/dersler`, f, setOran)).finally(() => setOran(null));
+  }
+  return (
+    <>
+      <input ref={giris} type="file" accept={KABUL[d.tur]} onChange={sec} hidden aria-label={`${d.baslik}: yeni dosya`} />
+      <button type="button" className="dugme kucuk" disabled={is.bekle} onClick={() => giris.current.click()}>{oran === null ? 'Dosyayı değiştir' : oran < 1 ? `Yükleniyor %${Math.round(oran * 100)}` : 'İşleniyor…'}</button>
+    </>
+  );
+}
+
 function Dersler({ e, yenile }) {
   const is = useIslem(yenile);
   const [acik, setAcik] = useState(null);
@@ -205,6 +226,7 @@ function Dersler({ e, yenile }) {
                 <button type="button" className="dugme kucuk" disabled={i === e.dersler.length - 1 || is.bekle} onClick={() => is.calistir(() => api(`/yonetim/dersler/${d.id}`, 'PUT', { yon: 'asagi' }))} aria-label="Aşağı taşı">↓</button>
                 <button type="button" className="dugme kucuk" onClick={() => setAcik(acik === d.id ? null : d.id)} aria-expanded={acik === d.id}>Sorular</button>
                 <a className="dugme kucuk" href={`#/ders/${d.id}`}>Önizle</a>
+                {KABUL[d.tur] ? <DosyaDegistir d={d} egitimId={e.id} is={is} /> : null}
                 <button type="button" className="dugme kucuk tehlike" onClick={() => window.confirm(`"${d.baslik}" dersi, dosyası ve personelin bu dersteki ilerlemesi silinsin mi?`) && is.calistir(() => api(`/yonetim/dersler/${d.id}`, 'DELETE'))}>Sil</button>
               </span>
             </div>
@@ -375,8 +397,60 @@ export function YonetimEgitim({ id }) {
   );
 }
 
+const DURUM = { yeni: ['iyi', 'Eklenecek'], var: ['', 'Zaten kayıtlı'], hata: ['kotu', 'Hatalı'] };
+const csvHucre = (v) => `"${String(v ?? '').replace(/^[=+@-]/, "'$&").replaceAll('"', '""')}"`;
+function girisListesiIndir(kisiler) {
+  const satir = [['Ad soyad', 'Kullanıcı adı', 'Şifre', 'Departman'], ...kisiler.map((k) => [k.ad, k.kullaniciAdi, k.sifre || 'Excel listesindeki şifre', k.departman])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + satir.map((s) => s.map(csvHucre).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'denge-akademi-giris-bilgileri.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function ExceldenEkle({ kapat, yenile }) {
+  const [dosya, setDosya] = useState(null);
+  const [liste, setListe] = useState(null);
+  const [eklenen, setEklenen] = useState(null);
+  const is = useIslem();
+  const gonder = (d, onay) => { const f = new FormData(); if (onay) f.append('onay', '1'); f.append('dosya', d); return dosyaGonder('/yonetim/personel/excel', f, () => {}); };
+  async function sec(d) {
+    setListe(null); setDosya(d);
+    if (d) await is.calistir(async () => setListe(await gonder(d)));
+  }
+  if (eklenen) return (
+    <section className="kart dikey-form" style={{ marginBottom: 16 }} aria-live="polite">
+      <h3>{eklenen.length} kişi eklendi</h3>
+      <p>Giriş bilgilerini şimdi indirin. Sistemin ürettiği şifreler bu sayfadan çıkınca bir daha gösterilmez; unutulan şifreyi kişinin “Düzenle” sayfasından yenilersiniz.</p>
+      <p className="satir"><button type="button" className="dugme birincil" onClick={() => girisListesiIndir(eklenen)}>Giriş bilgilerini indir</button><button type="button" className="dugme" onClick={kapat}>Kapat</button></p>
+    </section>);
+  const say = (d) => liste.kisiler.filter((k) => k.durum === d).length;
+  return (
+    <section className="kart dikey-form" style={{ marginBottom: 16 }}>
+      <h3>Excel’den kişi ekle</h3>
+      <p>Şablonu indirip doldurun, sonra dosyayı seçin. Eklenmeden önce liste burada gösterilir. <a href="/sablon/denge-akademi-kullanici-listesi.xlsx" download>Excel şablonunu indir</a></p>
+      <label>Doldurulmuş liste (.xlsx)<input type="file" accept=".xlsx" onChange={(e) => sec(e.target.files[0] || null)} disabled={is.bekle} /></label>
+      {is.hata ? <p className="hata" role="alert">{is.hata}</p> : null}
+      {liste ? (
+        <>
+          <p><strong>{say('yeni')} kişi eklenecek.</strong>{say('var') ? ` ${say('var')} kişi zaten kayıtlı, değişmeyecek.` : ''}{say('hata') ? ` ${say('hata')} satır hatalı, eklenmeyecek.` : ''}</p>
+          {liste.yeniDepartmanlar.length ? <p className="uyari-yazi">Yeni açılacak departmanlar: <strong>{liste.yeniDepartmanlar.join(', ')}</strong>. Yazım hatası varsa Excel’de düzeltip dosyayı yeniden seçin.</p> : null}
+          <div className="tablo-kutu"><table>
+            <thead><tr><th>Satır</th><th>Ad soyad</th><th>Kullanıcı adı</th><th>Şifre</th><th>Departman</th><th>Yetki</th><th>Durum</th></tr></thead>
+            <tbody>{[...liste.kisiler].sort((a, b) => (b.durum === 'hata') - (a.durum === 'hata')).map((k) => (
+              <tr key={k.satir}><td>{k.satir}</td><td><strong>{k.ad}</strong></td><td>{k.kullaniciAdi}</td><td>{k.durum !== 'yeni' ? '' : k.sifreVar ? 'Listeden' : 'Üretilecek'}</td><td>{k.departman}</td><td>{k.rol === 'yonetici' ? 'Yönetici' : 'Personel'}</td>
+                <td><span className={`etiket ${DURUM[k.durum][0]}`}>{DURUM[k.durum][1]}</span>{k.durum === 'hata' ? <small className="hata"> {k.neden}</small> : null}</td></tr>))}</tbody>
+          </table></div>
+        </>) : null}
+      <p className="satir">
+        {liste && say('yeni') ? <button type="button" className="dugme birincil" disabled={is.bekle} onClick={() => is.calistir(async () => { const s = await gonder(dosya, true); setEklenen(s.eklenen); await yenile(); })}>{is.bekle ? 'Ekleniyor…' : `${say('yeni')} kişiyi ekle`}</button> : null}
+        <button type="button" className="dugme" onClick={kapat} disabled={is.bekle}>Vazgeç</button></p>
+    </section>
+  );
+}
+
 function KisiFormu({ kisi, departmanlar, kapat, yenile }) {
-  const [f, setF] = useState(kisi ? { ...kisi, sifre: '' } : { ad: '', eposta: '', rol: 'personel', departmanId: '', aktif: 1, sifre: '' });
+  const [f, setF] = useState(kisi ? { ...kisi, sifre: '' } : { ad: '', kullaniciAdi: '', rol: 'personel', departmanId: '', aktif: 1, sifre: '' });
   const is = useIslem(yenile);
   async function kaydet(e) {
     e.preventDefault();
@@ -388,7 +462,7 @@ function KisiFormu({ kisi, departmanlar, kapat, yenile }) {
       <h3>{kisi ? `${kisi.ad} bilgileri` : 'Yeni kişi'}</h3>
       <div className="alanlar">
         <label className="buyur">Ad soyad<input value={f.ad} onChange={(e) => setF({ ...f, ad: e.target.value })} maxLength={100} required autoFocus /></label>
-        <label className="buyur">E-posta<input type="email" value={f.eposta} onChange={(e) => setF({ ...f, eposta: e.target.value })} maxLength={120} required /></label>
+        <label className="buyur">Kullanıcı adı<input value={f.kullaniciAdi} onChange={(e) => setF({ ...f, kullaniciAdi: e.target.value })} minLength={3} maxLength={120} placeholder="ayse.yilmaz" autoCapitalize="none" autoComplete="off" spellCheck={false} required /></label>
         <label>Departman<select value={f.departmanId ?? ''} onChange={(e) => setF({ ...f, departmanId: e.target.value ? Number(e.target.value) : '' })}>
           <option value="">Yok</option>{departmanlar.map((d) => <option key={d.id} value={d.id}>{d.ad}</option>)}</select></label>
         <label>Yetki<select value={f.rol} onChange={(e) => setF({ ...f, rol: e.target.value })}><option value="personel">Personel</option><option value="yonetici">Yönetici</option></select></label>
@@ -412,15 +486,16 @@ export function YonetimPersonel() {
   return (
     <>
       <header className="sayfa-bas satir arali"><h1>Personel</h1>
-        {acik === null ? <button type="button" className="dugme birincil" onClick={() => setAcik('yeni')}>Kişi ekle</button> : null}</header>
+        {acik === null ? <span className="satir"><button type="button" className="dugme" onClick={() => setAcik('excel')}>Excel’den ekle</button><button type="button" className="dugme birincil" onClick={() => setAcik('yeni')}>Kişi ekle</button></span> : null}</header>
       <Bekle v={dep}>{(departmanlar) => (
         <>
-          {acik !== null ? <KisiFormu key={acik} kisi={acik === 'yeni' ? null : kisiler.veri?.find((k) => k.id === acik)} departmanlar={departmanlar} kapat={() => setAcik(null)} yenile={yenile} /> : null}
+          {acik === 'excel' ? <ExceldenEkle kapat={() => setAcik(null)} yenile={yenile} /> : null}
+          {acik !== null && acik !== 'excel' ? <KisiFormu key={acik} kisi={acik === 'yeni' ? null : kisiler.veri?.find((k) => k.id === acik)} departmanlar={departmanlar} kapat={() => setAcik(null)} yenile={yenile} /> : null}
           <Bekle v={kisiler}>{(liste) => (
             <div className="kart tablo-kutu"><table>
-              <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Departman</th><th>Yetki</th><th>Durum</th><th /></tr></thead>
+              <thead><tr><th>Ad soyad</th><th>Kullanıcı adı</th><th>Departman</th><th>Yetki</th><th>Durum</th><th /></tr></thead>
               <tbody>{liste.map((k) => (
-                <tr key={k.id} className={k.aktif ? '' : 'pasif'}><td><strong>{k.ad}</strong></td><td>{k.eposta}</td><td>{k.departman || ''}</td>
+                <tr key={k.id} className={k.aktif ? '' : 'pasif'}><td><strong>{k.ad}</strong></td><td>{k.kullaniciAdi}</td><td>{k.departman || ''}</td>
                   <td>{k.rol === 'yonetici' ? 'Yönetici' : 'Personel'}</td><td><span className={`etiket ${k.aktif ? 'iyi' : ''}`}>{k.aktif ? 'Aktif' : 'Pasif'}</span></td>
                   <td className="sag"><button type="button" className="dugme kucuk" onClick={() => { setAcik(k.id); window.scrollTo(0, 0); }}>Düzenle</button></td></tr>))}</tbody>
             </table></div>)}</Bekle>

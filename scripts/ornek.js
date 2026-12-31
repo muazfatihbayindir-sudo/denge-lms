@@ -40,11 +40,11 @@ if (yeni) {
     const v = await r.json(); if (!r.ok) throw new Error(`${yol}: ${v.hata}`); return v;
   };
   const sifre = 'ornek-sifre-2026';
-  await iste('POST', '/kurulum', { ad: 'Örnek Yönetici', eposta: 'yonetici@ornek.test', sifre });
+  await iste('POST', '/kurulum', { ad: 'Örnek Yönetici', kullaniciAdi: 'yonetici', sifre });
   const teknik = (await iste('POST', '/yonetim/departmanlar', { ad: 'Teknik Servis' })).id;
   const satis = (await iste('POST', '/yonetim/departmanlar', { ad: 'Satış' })).id;
   for (const [ad, e, d] of [['Ayşe Örnek', 'ayse', teknik], ['Mehmet Örnek', 'mehmet', teknik], ['Zeynep Örnek', 'zeynep', satis]]) {
-    await iste('POST', '/yonetim/personel', { ad, eposta: `${e}@ornek.test`, sifre, departmanId: d });
+    await iste('POST', '/yonetim/personel', { ad, kullaniciAdi: e, sifre, departmanId: d });
   }
   const eg = (await iste('POST', '/yonetim/egitimler', { baslik: 'Örnek eğitim: Atölyede güvenli çalışma', aciklama: 'Sistemi denemek için hazırlanmış örnek içerik. Kısa bir video, altı sayfalık bir sunum ve sorular içerir.', baraj: 70, yayinda: true })).id;
   const ders = async (baslik, tur, dosya, ad) => {
@@ -83,7 +83,7 @@ if (yeni) {
     ['Acil stop düğmesi için hangisi doğrudur?', ['Yerini herkes bilmelidir', 'Yalnız ustabaşı bilir', 'Kilitli tutulur'], 0],
   ]) await soru(null, m, s, d, '');
   await iste('POST', `/yonetim/egitimler/${eg}/atamalar`, { departmanId: teknik, sonTarih: '2027-01-15' });
-  fs.writeFileSync(path.join(dataDir, 'GIRIS.txt'), `Örnek veri girişleri (yalnız deneme içindir)\nYönetici: yonetici@ornek.test\nPersonel: ayse@ornek.test, mehmet@ornek.test, zeynep@ornek.test\nŞifre (hepsi): ${sifre}\n`);
+  fs.writeFileSync(path.join(dataDir, 'GIRIS.txt'), `Örnek veri girişleri (yalnız deneme içindir)\nYönetici: yonetici\nPersonel: ayse, mehmet, zeynep\nŞifre (hepsi): ${sifre}\n`);
   console.log('Örnek veri hazır.');
 }
 console.log(`Örnek sunucu http://localhost:${port}  (giriş bilgileri: veri-ornek/GIRIS.txt)`);
